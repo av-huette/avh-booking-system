@@ -247,6 +247,13 @@ export const useSocketStore = defineStore("notificationStore", {
             //console.debug(msg)
             this.wsClient.send(msg)
         },
+        queryRights() {
+            let payload = {
+                "table": "rights",
+            }
+            let msg = {type: "query", payload: payload}
+            this.wsClient.send(msg)
+        },
         getAllFromDb() {
             this.queryCategories()
             this.queryAccounts()
@@ -256,6 +263,7 @@ export const useSocketStore = defineStore("notificationStore", {
             this.queryProducts()
             this.queryLocations()
             this.queryProductVisibilities()
+            this.queryRights()
         }
     }
 })

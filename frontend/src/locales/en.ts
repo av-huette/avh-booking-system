@@ -168,6 +168,11 @@ const en = {
     "type":"Type",
     "enabled":"Enabled"
   },
+  "productFilter":{
+    "count":"{shown} of {total} products",
+    "showHidden":"Show hidden products",
+    "hidden":"Hidden (no visibility)"
+  },
   "user":{
     "user":"User",
     "status":"Status",

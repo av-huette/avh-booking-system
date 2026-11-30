@@ -34,7 +34,9 @@
             <span class="tag" v-if="product.productGroup != 0">{{ product.getGroup()?.name }}</span>
           </td>
           <td>
-            
+            <span v-if="visibility$.categoriesOf(product.id!).length == 0" class="tag is-warning" :title="$t('productFilter.hidden')">
+              <span class="icon"><icon :icon="['fas', 'eye-slash']" /></span>
+            </span>
             <button v-for="categoryId in visibility$.categoriesOf(product.id!)" class="tag">
               <span class="icon"><icon :icon="category$.byId(categoryId)?.icon"/></span>
               <span>{{ category$.byId(categoryId)?.title }}</span>

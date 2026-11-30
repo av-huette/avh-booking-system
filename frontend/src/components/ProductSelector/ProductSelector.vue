@@ -16,6 +16,26 @@
       <span>{{ category.name }}</span>
     </button>
   </div>
+  <!-- Location / Visibility Filter (administration only) -->
+  <template v-if="showFilters">
+    <div v-if="canSeeAllLocations" class="tags is-flex is-justify-content-space-around location-filter">
+      <button v-for="location in location$.all" class="tag is-hoverable" :class="selectedLocationIds.includes(location.id!) ? 'is-primary' : ''" @click="toggleLocation(location.id!)">
+        <span class="icon"><icon :icon="['fas', 'location-dot']"/></span>
+        <span>{{ location.name }}</span>
+      </button>
+    </div>
+    <div class="level is-mobile product-filter">
+      <div class="level-left">
+        <p class="help">{{ $t('productFilter.count', { shown: products.length, total: candidateProducts.length }) }}</p>
+      </div>
+      <div class="level-right">
+        <label class="checkbox">
+          <input type="checkbox" v-model="showHidden" />
+          {{ $t('productFilter.showHidden') }}
+        </label>
+      </div>
+    </div>
+  </template>
   <hr>
 
   <ShowProductButton v-if="show=='button'" :products="products" />
@@ -31,6 +51,13 @@
   margin-bottom: 0;
   margin-top:.5rem;
 }
+.location-filter{
+  margin-bottom: 0;
+  margin-top:.5rem;
+}
+.product-filter{
+  margin-top:.5rem;
+}
 hr{
   margin:.5rem;
 }
@@ -43,6 +70,11 @@ import ShowProductList from './ShowProductList.vue';
 import { useProductStore } from '../../store/ProductStore';
 import { useAccountStore } from '../../store/AccountStore';
 import { useProductGroupStore } from '../../store/ProductGroupStore.ts';
+import { useProductVisibilityStore } from '../../store/ProductVisibilityStore';
+import { useLocationStore } from '../../store/LocationStore';
+import { useTillStore } from '../../store/TillStore';
+import { useRolePermissionStore } from '../../store/RolePermissionStore';
+import type { Product } from '../../composables/product';
 
 export default {
   components: {
@@ -59,20 +91,57 @@ export default {
       productGroup$: useProductGroupStore(),
       category$: useCategoryStore(),
       account$: useAccountStore(),
+      visibility$: useProductVisibilityStore(),
+      location$: useLocationStore(),
+      till$: useTillStore(),
+      rolePermission$: useRolePermissionStore(),
       selectedCategory: 0 as number,
-      search: "" as string
+      search: "" as string,
+      showHidden: false as boolean,
+      selectedLocationIds: [useTillStore().locationId].filter((id) => id != null) as number[]
     }
   },
   methods: {
     selectCategory(categoryId: number){
       this.selectedCategory = categoryId;
     },
+    toggleLocation(locationId: number){
+      if (this.selectedLocationIds.includes(locationId)) {
+        this.selectedLocationIds = this.selectedLocationIds.filter((id) => id != locationId);
+      } else {
+        this.selectedLocationIds.push(locationId);
+      }
+    },
+    // A product without any visibility is hidden (it can not be booked anywhere)
+    isHidden(product: Product): boolean {
+      return this.visibility$.byProductId(product.id ?? -1).length == 0;
+    }
   },
   computed: {
-    products(){
+    // Location and visibility filters are only used in the administration list
+    showFilters(): boolean {
+      return this.all && this.show == 'list';
+    },
+    canSeeAllLocations(): boolean {
+      return this.rolePermission$.canSeeAllLocations;
+    },
+    effectiveLocationIds(): (number | null)[] {
+      return this.canSeeAllLocations ? this.selectedLocationIds : [this.till$.locationId];
+    },
+    baseProducts(): Product[] {
       let selectedAccountCategorys = [...new Set(this.account$.selected.map(a => a.category))] as number[];
-      // return this.product$.products;
       return this.product$.getBySearchAndCategory(this.search, this.selectedCategory, selectedAccountCategorys, this.all);
+    },
+    // Products of the selected locations plus hidden products (all products that could be shown)
+    candidateProducts(): Product[] {
+      if (!this.showFilters) return this.baseProducts;
+      return this.baseProducts.filter((prod) => {
+        return this.isHidden(prod) || this.effectiveLocationIds.some((locId) => this.visibility$.isVisibleAtLocation(prod.id ?? -1, locId));
+      });
+    },
+    products(): Product[] {
+      if (!this.showFilters || this.showHidden) return this.candidateProducts;
+      return this.candidateProducts.filter((prod) => !this.isHidden(prod));
     },
     categories(){
       if (this.all) return this.category$.productCategories;

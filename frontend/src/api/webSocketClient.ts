@@ -9,6 +9,7 @@ import {useVatStore} from "../store/VatStore.ts";
 import {useProductStore} from "../store/ProductStore.ts";
 import {useLocationStore} from "../store/LocationStore.ts";
 import {useProductVisibilityStore} from "../store/ProductVisibilityStore.ts";
+import {useRolePermissionStore} from "../store/RolePermissionStore.ts";
 import type { ProductVisibility } from "../composables/productVisibility.ts";
 import type { Unit } from "../composables/unit.ts";
 import type { Vat } from "../composables/vat.ts";
@@ -207,6 +208,11 @@ export class WebSocketClient {
 
                         case 'product_visibility': {
                             useProductVisibilityStore().patchVisibilities(result.data);
+                            return;
+                        }
+
+                        case 'role_permission': {
+                            useRolePermissionStore().patchRolePermissions(result.data);
                             return;
                         }
 

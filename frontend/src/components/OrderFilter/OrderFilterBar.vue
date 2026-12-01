@@ -1,21 +1,25 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useAccountStore } from '../../store/AccountStore'
+import { useLocationStore } from '../../store/LocationStore'
 import type { Account } from '../../composables/account'
 
 const props = defineProps<{
   accountId: number | null
+  locationId: number | null
   dateFrom: string
   dateTo: string
 }>()
 
 const emit = defineEmits<{
   'update:accountId': [value: number | null]
+  'update:locationId': [value: number | null]
   'update:dateFrom': [value: string]
   'update:dateTo': [value: string]
 }>()
 
 const account$ = useAccountStore()
+const location$ = useLocationStore()
 const accountSearch = ref('')
 const dropdownOpen = ref(false)
 const dropdownEl = ref<HTMLElement | null>(null)
@@ -36,7 +40,7 @@ const selectedAccount = computed<Account | null>(() =>
 )
 
 const hasActiveFilters = computed(() =>
-  props.accountId !== null || props.dateFrom !== '' || props.dateTo !== ''
+  props.accountId !== null || props.locationId !== null || props.dateFrom !== '' || props.dateTo !== ''
 )
 
 function selectAccount(acc: Account | null) {
@@ -45,8 +49,14 @@ function selectAccount(acc: Account | null) {
   accountSearch.value = ''
 }
 
+function selectLocation(e: Event) {
+  const value = (e.target as HTMLSelectElement).value
+  emit('update:locationId', value === '' ? null : Number(value))
+}
+
 function clearAll() {
   emit('update:accountId', null)
+  emit('update:locationId', null)
   emit('update:dateFrom', '')
   emit('update:dateTo', '')
 }
@@ -111,6 +121,20 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- Location Filter -->
+      <div class="control has-icons-left">
+        <div class="select" :class="{ 'is-primary': locationId !== null }">
+          <select
+            :value="locationId ?? ''"
+            @change="selectLocation"
+          >
+            <option value="">Alle Orte</option>
+            <option v-for="loc in location$.all" :key="loc.id" :value="loc.id">{{ loc.name }}</option>
+          </select>
+        </div>
+        <span class="icon is-small is-left"><icon :icon="['fas', 'location-dot']" /></span>
       </div>
 
       <!-- Date From -->

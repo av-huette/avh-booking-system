@@ -3,6 +3,7 @@ import { Booking } from '../composables/booking';
 import type { CartContent } from '../composables/cartContent';
 import type { BookingType } from '../composables/booking';
 import type { Account } from '../composables/account';
+import { useSettingStore } from './SettingStore';
 
 export const useBookingStore = defineStore('booking', {
   state: () => {
@@ -19,6 +20,7 @@ export const useBookingStore = defineStore('booking', {
         account: account,
         timestamp: timestamp,
         type: type,
+        locationId: useSettingStore().locationId ?? undefined,
         reference: reference,
       } as Booking);
 

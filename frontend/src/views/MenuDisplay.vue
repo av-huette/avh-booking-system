@@ -16,6 +16,13 @@ const productGroup$ = useProductGroupStore()
 
 const setting$ = useSettingStore()
 
+const compTitle = computed(() => {
+  const cT = setting$.get('compTitle')
+  return cT == -1 ? null : cT.value
+})
+
+const locationName = computed(() => setting$.currentLocation?.name)
+
 // A product is active if it has at least one visibility (at the current location)
 const activeProductIds = computed(() => new Set(
   visibility$.visibilities
@@ -58,6 +65,11 @@ const sections = computed(() => {
 
 <template>
   <div class="menu-display">
+    <header v-if="compTitle || locationName" class="has-text-centered mb-6">
+      <h1 v-if="compTitle" class="title is-1">{{ compTitle }}</h1>
+      <p v-if="locationName" class="subtitle is-3">{{ locationName }}</p>
+    </header>
+
     <section v-for="{ category, ungrouped, groups } in sections" :key="category.id" class="menu-category">
       <h1 class="title is-2">
         <span v-if="category.icon" class="icon mr-3"><icon :icon="category.icon" /></span>

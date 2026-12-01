@@ -27,5 +27,5 @@ python/
 
 .notes/
 
-.CLAUDE.md
-./frontend/CLAUDE.md
+CLAUDE.md
+/frontend/CLAUDE.md

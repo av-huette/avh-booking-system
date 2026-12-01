@@ -18,6 +18,7 @@ export interface Booking {
   account: Account,
   timestamp: string,
   type: BookingType,
+  locationId?: number,  // Location the booking was placed at
   reference?: Booking  // When a booking gets cancelled the original booking should get the canellation booking as a reference so that it can be marked as cancelled. The cancellation order will handle the rest.
 }
 
@@ -28,6 +29,7 @@ export class Booking implements Booking{
     this.timestamp = booking.timestamp;
     this.account = booking.account;
     this.type = booking.type
+    this.locationId = booking.locationId;
     this.reference = booking.reference;
   }
 

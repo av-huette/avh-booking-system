@@ -6,6 +6,10 @@
         <icon :class="showOrderDetails ? 'showDetails' : ''" class="order-icon details" :icon="['fas', 'arrow-up-short-wide']" />
         <icon :class="showOrderDetails ? 'showDetails' : ''" class="order-icon" :icon="['fas', 'arrow-down-short-wide']" />
         {{ $t('transaction.cart') }} {{ dateString }}
+        <span v-if="locationName" class="tag is-light ml-2">
+          <span class="icon is-small"><icon :icon="['fas', 'location-dot']" /></span>
+          <span>{{ locationName }}</span>
+        </span>
       </span>
       <button v-if="!allowEdit" class="button is-small is-ghost receipt-btn" @click.stop="showReceiptModal = true" :title="$t('transaction.showReceipt', 'Kassenbon anzeigen')">
           <span class="icon"><icon :icon="['fas', 'receipt']" /></span>
@@ -139,6 +143,7 @@ const props = defineProps<{
   allowEdit: boolean,
   timestamp?: string,
   bookingId?: number,
+  locationName?: string,
 }>()
 
 const dateString = computed(() => {

@@ -123,20 +123,22 @@ export const useSocketStore = defineStore("notificationStore", {
             }
             this.wsClient.send({ type: "mutation", payload: payload })
         },
-        addVat(rate: number) {
+        addVat(rate: number, buKey: string) {
             let payload = {
                 "operation": "insert",
                 "table": "vat",
-                "values": { "rate": rate }
+                //ToDo: column name 'bu_key' to be agreed with Matthi, backend/DB column does not exist yet
+                "values": { "rate": rate, "bu_key": buKey }
             }
             this.wsClient.send({ type: "mutation", payload: payload })
         },
-        updateVat(id: number, rate: number) {
+        updateVat(id: number, rate: number, buKey: string) {
             let payload = {
                 "operation": "update",
                 "table": "vat",
                 "where": { "vat_id": id.toString() },
-                "values": { "rate": rate }
+                //ToDo: column name 'bu_key' to be agreed with Matthi, backend/DB column does not exist yet
+                "values": { "rate": rate, "bu_key": buKey }
             }
             this.wsClient.send({ type: "mutation", payload: payload })
         },

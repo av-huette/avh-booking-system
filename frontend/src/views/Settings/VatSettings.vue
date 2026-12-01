@@ -18,12 +18,15 @@ const vat$ = useVatStore()
         <thead>
           <tr>
             <th>Steuersatz</th>
+            <th>BU-Schlüssel</th>
             <th class="has-text-right">Edit</th>
           </tr>
         </thead>
         <tbody>
           <tr v-for="vat in vat$.all" :key="vat.id">
             <td>{{ vat.rate }} %</td>
+            <!-- ToDo: remove '–' fallback once the backend always delivers buKey -->
+            <td>{{ vat.buKey ?? '–' }}</td>
             <td class="has-text-right">
               <button
                 class="button is-small"
@@ -33,12 +36,12 @@ const vat$ = useVatStore()
             </td>
           </tr>
           <tr v-if="vat$.all.length === 0">
-            <td colspan="2" class="has-text-grey has-text-centered is-italic">
+            <td colspan="3" class="has-text-grey has-text-centered is-italic">
               Keine Steuersätze vorhanden
             </td>
           </tr>
           <tr>
-            <td colspan="2" class="has-text-centered">
+            <td colspan="3" class="has-text-centered">
               <button class="button" @click="router.push({ name: 'VatSettingsAdd' })">
                 <span class="icon"><icon :icon="['fas', 'plus']" /></span>
                 <span>Steuersatz hinzufügen</span>

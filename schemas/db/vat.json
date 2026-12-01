@@ -12,6 +12,12 @@
     "rate": {
       "type": "integer",
       "description": "The rate as a percentage"
+    },
+    "buKey": {
+      "type": "string",
+      "pattern": "^[0-9]{1,4}$",
+      "description": "The DATEV BU key (SKR 42) assigned to this rate",
+      "$comment": "ToDo: add buKey to required once backend/DB provide the column"
     }
   },
   "required": [

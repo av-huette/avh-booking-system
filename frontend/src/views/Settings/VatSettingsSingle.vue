@@ -19,6 +19,10 @@ const editId = computed(() => isEdit.value ? parseInt(route.params.vatId as stri
 const rate = ref<number | ''>('')
 const rateIsValid = computed(() => typeof rate.value === 'number' && Number.isInteger(rate.value) && rate.value >= 0)
 
+// DATEV BU key (SKR 42): 1-4 digits, kept as string to preserve leading zeros
+const buKey = ref('')
+const buKeyIsValid = computed(() => /^[0-9]{1,4}$/.test(buKey.value))
+
 const saveStatus = ref<'idle' | 'pending' | 'success' | 'error'>('idle')
 const errorModalVisible = ref(false)
 const currentError = ref<{ code: string, message: string, details?: string } | null>(null)
@@ -31,7 +35,11 @@ let wsErrorHandler: ((err: any) => void) | null = null
 onMounted(() => {
   if (isEdit.value && editId.value !== null) {
     const vat = vat$.byId(editId.value)
-    if (vat) rate.value = vat.rate
+    if (vat) {
+      rate.value = vat.rate
+      //ToDo: fallback to '' can be removed once the backend always delivers buKey
+      buKey.value = vat.buKey ?? ''
+    }
   }
 })
 
@@ -55,8 +63,9 @@ function cleanupSaveListeners() {
 }
 
 function save() {
-  if (!rateIsValid.value) return
+  if (!rateIsValid.value || !buKeyIsValid.value) return
   const newRate = rate.value as number
+  const newBuKey = buKey.value
 
   saveStatus.value = 'pending'
   saveStartTime = Date.now()
@@ -91,10 +100,11 @@ function save() {
     window.setTimeout(() => { saveStatus.value = 'idle' }, 500)
   }, 5000)
 
+  //ToDo: saving fails until the backend supports the bu_key column
   if (isEdit.value && editId.value !== null) {
-    socket$.updateVat(editId.value, newRate)
+    socket$.updateVat(editId.value, newRate, newBuKey)
   } else {
-    socket$.addVat(newRate)
+    socket$.addVat(newRate, newBuKey)
   }
 }
 </script>
@@ -115,6 +125,21 @@ function save() {
     </div>
   </div>
 
+  <div class="columns">
+    <div class="column is-3">BU-Schlüssel:</div>
+    <div class="column is-3">
+      <input
+        type="text"
+        class="input"
+        :class="{ 'is-danger': buKey !== '' && !buKeyIsValid }"
+        v-model.trim="buKey"
+        inputmode="numeric"
+        maxlength="4"
+        placeholder="z.B. 9"
+      >
+    </div>
+  </div>
+
   <hr class="divider">
   <div class="columns">
     <div class="column is-3"></div>
@@ -129,7 +154,7 @@ function save() {
             @click="save"
             :fa-icon="['fas', 'save']"
             icon-position="right"
-            :disabled="saveStatus === 'pending' || !rateIsValid"
+            :disabled="saveStatus === 'pending' || !rateIsValid || !buKeyIsValid"
           >
             {{ isEdit ? 'Speichern' : 'Erstellen' }}
           </Button>

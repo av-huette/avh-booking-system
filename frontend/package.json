@@ -17,7 +17,7 @@
     "@vueuse/core": "^15.1.0",
     "bulma": "^1.0.4",
     "canvas-confetti": "^1.9.3",
-    "json-schema-library": "^10.5.2",
+    "json-schema-library": "^11.6.16",
     "pinia": "^4.1.0",
     "pinia-plugin-persistedstate": "^4.7.1",
     "qrcode": "^1.5.4",

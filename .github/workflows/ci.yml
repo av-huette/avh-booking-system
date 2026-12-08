@@ -55,6 +55,7 @@ jobs:
               - '.github/workflows/ci.yml'
             workflows:
               - '.github/workflows/**'
+              - '.github/dependabot.yml'
 
   backend:
     name: backend
@@ -136,4 +137,5 @@ jobs:
       - name: actionlint
         run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
       - name: zizmor
-        run: pipx run --spec zizmor==1.33.1 zizmor .github/workflows
+        # .github covers the workflows and dependabot.yml.
+        run: pipx run --spec zizmor==1.33.1 zizmor .github

@@ -49,7 +49,8 @@ Requirements: Go 1.27 or newer, Node.js 22, and PostgreSQL 17 (or Docker to run 
    npm run dev                # then open the address Vite prints, usually http://localhost:5173
    ```
 
-How to contribute, including the checks to run before a pull request, is described in [CONTRIBUTING.md](CONTRIBUTING.md).
+Before a pull request, run `make check` at the repository root; it also needs [golangci-lint](https://golangci-lint.run/docs/welcome/install/) 2.x.
+How to contribute is described in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Documentation
 

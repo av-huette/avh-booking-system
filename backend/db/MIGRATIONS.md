@@ -30,5 +30,5 @@ We fix forward: a mistake is corrected by the next migration.
 ## Tests
 
 The integration tests in `internal/repo` build their schema by running the migrations, then insert `internal/repo/testdata/insert_test_data.sql`.
-A migration that fails therefore fails `go test ./...`.
+A migration that fails therefore fails `make test-integration`.
 If a migration ever inserts data, the test data may collide with it.

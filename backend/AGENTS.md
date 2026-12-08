@@ -9,17 +9,19 @@ Cross-cutting rules are in the root `AGENTS.md`; the contribution process is in 
 go run ./cmd/server           # Run the server
 go run ./cmd/migrate status   # Show applied and pending migrations
 go run ./cmd/migrate up       # Apply pending migrations (ask first: there are no down migrations)
-go test ./...                 # Run the integration tests (need a database)
+go test ./...                 # Run the unit tests (no database needed)
 ```
 
 ## Checks
 
-Before suggesting a commit: `gofmt -l .` (must print nothing), `go vet ./...`, `go test ./...`.
-The tests are integration tests and need a running Postgres configured in `internal/repo/.env`; without one, report them as skipped.
+Before suggesting a commit, from the repository root: `make check-backend` (`gofmt`, `go vet`, `golangci-lint`, `go test`).
+It needs [`golangci-lint`](https://golangci-lint.run/docs/welcome/install/) 2.x.
+After changes to `internal/models`, `internal/repo` or `db/migrations`, also `make test-integration`: it starts a throwaway Postgres in Docker on port 5433, runs the integration tests against it and removes it; without Docker, report them as skipped.
+The integration tests carry the build tag `integration`; editors need `-tags=integration` in their gopls build flags to analyze them.
 
 ## Environment
 
-The server reads `.env` (template: `.env.template`); the integration tests read `internal/repo/.env`.
+The server reads `.env` (template: `.env.template`); the integration tests read the `DB_*` variables from the environment, or else from `internal/repo/.env`.
 Variables:
 
 - `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`

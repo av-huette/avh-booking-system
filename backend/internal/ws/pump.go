@@ -12,7 +12,7 @@ func (s *Service) ReadPump(c *Client) {
 	defer func() {
 		c.Cancel()
 		c.Hub.Unregister <- c
-		c.Conn.Close()
+		_ = c.Conn.Close() // WritePump may have closed it already
 	}()
 
 	c.Conn.SetReadLimit(512 * 1024) // 512KB max message size
@@ -99,16 +99,12 @@ func (s *Service) ReadPump(c *Client) {
 
 // WritePump pumps messages from the hub to the ws connection
 func (s *Service) WritePump(c *Client) {
-	defer c.Conn.Close()
+	defer func() { _ = c.Conn.Close() }() // ReadPump may have closed it already
 
-	for {
-		select {
-		case msg, ok := <-c.Send:
-			if !ok {
-				c.Conn.WriteMessage(websocket.CloseMessage, websocket.FormatCloseMessage(websocket.CloseNormalClosure, ""))
-				return
-			}
-			c.Conn.WriteMessage(websocket.TextMessage, msg)
-		}
+	// Write errors are not handled yet: a broken connection ends ReadPump, and the hub then closes Send.
+	for msg := range c.Send {
+		_ = c.Conn.WriteMessage(websocket.TextMessage, msg)
 	}
+
+	_ = c.Conn.WriteMessage(websocket.CloseMessage, websocket.FormatCloseMessage(websocket.CloseNormalClosure, ""))
 }

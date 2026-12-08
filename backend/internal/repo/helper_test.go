@@ -80,7 +80,7 @@ func execQueries(queries []string) {
 // setUp creates the tables with the migrations, as `migrate up` does, and inserts test data.
 func setUp() {
 	db := stdlib.OpenDBFromPool(dbPool.Pool)
-	defer db.Close()
+	defer func() { _ = db.Close() }()
 	if err := goose.SetDialect("postgres"); err != nil {
 		panic(err)
 	}

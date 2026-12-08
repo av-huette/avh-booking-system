@@ -10,9 +10,9 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
-      '~': path.resolve(__dirname, './node_modules/'),
-      '@schemas': path.resolve(__dirname, '../schemas'),
+      '@': path.resolve(import.meta.dirname, './src'),
+      '~': path.resolve(import.meta.dirname, './node_modules/'),
+      '@schemas': path.resolve(import.meta.dirname, '../schemas'),
     }
   },
   css: {

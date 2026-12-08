@@ -37,6 +37,7 @@ Details are in the `AGENTS.md` of each area:
 
 - One logical change per pull request, usually a few commits.
 - Before opening it, review the whole branch: are the commits consistent, are the conventions followed, and is documentation that mentions the change still correct?
+  In Claude Code, the skill `review-branch` runs this review.
 - The description gives a short summary and a test plan: how a reviewer can check that the change works.
   For a point-of-sale system that usually means walking through booking, payment and order views, not only tests.
 - Every pull request is reviewed by one of the code owners (see [`.github/CODEOWNERS`](.github/CODEOWNERS)).

@@ -33,6 +33,10 @@ Details are in the `AGENTS.md` of each area:
 - Backend: [`backend/AGENTS.md`](backend/AGENTS.md), section "Checks".
 - Frontend: [`frontend/AGENTS.md`](frontend/AGENTS.md), section "Checks".
 
+On every pull request to `v3/main`, GitHub Actions runs the same checks (`make check-backend`, `make test-integration`, `make check-frontend`), plus `go mod tidy -diff`, `govulncheck`, a Docker image build, a lint of the workflows, CodeQL and a dependency review (`.github/workflows/`).
+Jobs for areas a pull request doesn't touch are skipped.
+A failing check blocks the merge, except CodeQL, whose findings show on the pull request and in the Security tab.
+
 ## Pull requests
 
 - One logical change per pull request, usually a few commits.

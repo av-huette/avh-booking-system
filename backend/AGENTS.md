@@ -96,4 +96,4 @@ A new table needs all of these, in this order:
 ### Testing
 
 - Tests use testify and a real Postgres; no mocks, no mocking libraries, no testcontainers.
-  Don't assume a database in CI.
+  Only tests with the build tag `integration` may need a database; CI runs them with `make test-integration`, all other tests without a database.

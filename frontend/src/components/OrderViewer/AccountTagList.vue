@@ -2,6 +2,7 @@
 import { Account } from '../../composables/account';
 
 const  props = defineProps(['accounts', 'allowEdit'])
+defineEmits<{ unselect: [account: Account] }>()
 
 </script>
 

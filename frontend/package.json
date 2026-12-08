@@ -29,10 +29,10 @@
     "@types/node": "^24.1.0",
     "@types/qrcode": "^1.5.6",
     "@vitejs/plugin-vue": "^6.0.0",
-    "@vue/tsconfig": "^0.7.0",
+    "@vue/tsconfig": "^0.9.1",
     "sass": "^1.93.2",
-    "typescript": "~5.8.3",
+    "typescript": "~6.0.3",
     "vite": "^7.0.0",
-    "vue-tsc": "^2.2.10"
+    "vue-tsc": "^3.4.1"
   }
 }

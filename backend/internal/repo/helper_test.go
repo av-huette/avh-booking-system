@@ -1,3 +1,5 @@
+//go:build integration
+
 package repo_test
 
 import (
@@ -19,19 +21,22 @@ import (
 var dbPool *database.DB
 
 // run sets up the database before executing tests and tears it down after.
+// DB_* variables set in the environment take precedence over internal/repo/.env.
 func run(m *testing.M) (code int, err error) {
-	currentWorkDirectory, _ := os.Getwd()
-	if err := config.LoadEnvFromFile(currentWorkDirectory + `/.env`); err != nil {
-		panic(err)
+	if _, err := os.Stat(".env"); err == nil {
+		if err := config.LoadEnvFromFile(".env"); err != nil {
+			return 0, err
+		}
 	}
+
 	dbConf, err := config.LoadDBConfig()
 	if err != nil {
-		panic(err)
+		return 0, fmt.Errorf("set the DB_* variables or create internal/repo/.env: %w", err)
 	}
 
 	dbPool, err = database.New(dbConf.DBUser, dbConf.DBPassword, dbConf.DBHost, dbConf.DBPort, dbConf.DBName)
 	if err != nil {
-		panic(err)
+		return 0, fmt.Errorf("no database at %s:%d/%s: %w", dbConf.DBHost, dbConf.DBPort, dbConf.DBName, err)
 	}
 
 	setUp()

@@ -1,3 +1,5 @@
+//go:build integration
+
 package repo_test
 
 import (
@@ -18,7 +20,8 @@ import (
 func TestMain(m *testing.M) {
 	code, err := run(m)
 	if err != nil {
-		fmt.Println(err)
+		fmt.Fprintln(os.Stderr, "integration tests:", err)
+		os.Exit(1)
 	}
 
 	os.Exit(code)

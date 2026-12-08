@@ -40,6 +40,7 @@ Details are in the `AGENTS.md` of each area:
   In Claude Code, the skill `review-branch` runs this review.
 - The description gives a short summary and a test plan: how a reviewer can check that the change works.
   For a point-of-sale system that usually means walking through booking, payment and order views, not only tests.
+  The pull request template (`.github/pull_request_template.md`) gives the structure and a checklist of the areas a change can affect.
 - Every pull request is reviewed by one of the code owners (see [`.github/CODEOWNERS`](.github/CODEOWNERS)).
 
 ## AI-assisted contributions

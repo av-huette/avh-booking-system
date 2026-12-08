@@ -34,6 +34,7 @@ python/
 !.claude/skills/
 .claude/skills/*
 !.claude/skills/review-branch/
+!.claude/skills/change-schema/
 
 .CLAUDE.md
 ./frontend/CLAUDE.md

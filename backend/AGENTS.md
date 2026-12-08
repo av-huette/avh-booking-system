@@ -49,7 +49,8 @@ A new table needs all of these, in this order:
    Without `prepareBroadcast`, other clients never see changes.
 5. The table name in `schemas/db/_tableNames.json`; without it, the schema rejects every query.
    A result schema in `schemas/db/`, its case in both `schemas/sql/queryResult.json` and `queryResultList.json`, and a row in `internal/ws/schema_test.go`.
-6. The frontend side (`frontend/AGENTS.md`).
+6. Rows in `internal/repo/testdata/insert_test_data.sql` (referenced rows first) and store tests in `internal/repo/integration_test.go`.
+7. The frontend side (`frontend/AGENTS.md`).
 
 ## Rules
 

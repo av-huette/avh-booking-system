@@ -27,7 +27,8 @@ It applies to everyone, whether you write the code yourself or with a coding age
 ## Checks
 
 Before opening a pull request, run the checks of every area you changed and say in the pull request which ran and which you had to skip.
-The commands are in the `AGENTS.md` of each area:
+`make check` at the repository root runs the checks of both areas; `make test-integration` runs the database tests (needs Docker).
+Details are in the `AGENTS.md` of each area:
 
 - Backend: [`backend/AGENTS.md`](backend/AGENTS.md), section "Checks".
 - Frontend: [`frontend/AGENTS.md`](frontend/AGENTS.md), section "Checks".

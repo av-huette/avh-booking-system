@@ -12,7 +12,7 @@ npm run build    # Type-check (vue-tsc), then build
 
 ## Checks
 
-Before suggesting a commit: `npm run build` passes (type check, then build).
+Before suggesting a commit, from the repository root: `make check-frontend` (runs `npm run build`: type check, then build).
 
 ## Environment
 

@@ -23,6 +23,7 @@ It applies to everyone, whether you write the code yourself or with a coding age
 - Write a title of under 50 characters in imperative mood ("Add code owners", not "Added code owners"), followed by a description of one or two sentences that says what changed and why.
   Like the Markdown files, the description has one sentence per line and is not wrapped otherwise.
 - The commit message records what changed; lasting knowledge belongs in the documentation (see [`docs/README.md`](docs/README.md)).
+- Dependabot's pull requests keep their generated titles, even when they break these rules.
 
 ## Checks
 
@@ -33,9 +34,12 @@ Details are in the `AGENTS.md` of each area:
 - Backend: [`backend/AGENTS.md`](backend/AGENTS.md), section "Checks".
 - Frontend: [`frontend/AGENTS.md`](frontend/AGENTS.md), section "Checks".
 
-On every pull request to `v3/main`, GitHub Actions runs the same checks (`make check-backend`, `make test-integration`, `make check-frontend`), plus `go mod tidy -diff`, `govulncheck`, a Docker image build, a lint of the workflows, CodeQL and a dependency review (`.github/workflows/`).
+On every pull request to `v3/main`, GitHub Actions runs the same checks (`make check-backend`, `make test-integration`, `make check-frontend`), plus `go mod tidy -diff`, `govulncheck`, a Docker image build, a lint of the workflows and the Dependabot configuration, CodeQL and a dependency review (`.github/workflows/`).
 Jobs for areas a pull request doesn't touch are skipped.
 A failing check blocks the merge, except CodeQL, whose findings show on the pull request and in the Security tab.
+
+Dependabot proposes weekly dependency updates as pull requests to `v3/main` (`.github/dependabot.yml`); they go through the same checks and review.
+A weekly vulnerability scan runs `govulncheck` and `npm audit` on `v3/main` and reports in the Actions tab, so newly published vulnerabilities show without a pull request.
 
 ## Pull requests
 

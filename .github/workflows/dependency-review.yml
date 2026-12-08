@@ -1,5 +1,5 @@
 # Fails a pull request to v3/main that adds a dependency with a known high or critical vulnerability.
-# Dependencies that were already there don't count; Dependabot alerts cover those.
+# Dependencies that were already there don't count; the weekly vulnerability scan covers those.
 name: Dependency review
 
 on:

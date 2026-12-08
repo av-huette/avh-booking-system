@@ -39,7 +39,7 @@ A new table needs, after the backend side (`backend/AGENTS.md`):
 1. Domain type and store with a `patch<Entities>` action.
 2. Query and mutation actions in `src/store/socketStore.ts`; the query also in `getAllFromDb()`.
 3. Cases for the table in both the `queryResultList` and the `broadcast` switch of `src/api/webSocketClient.ts`; without the `broadcast` case, changes from other clients are dropped silently.
-4. Settings pages and routes, if the table is editable.
+4. Settings pages, routes and the menu entry in `src/components/SettingsLayout.vue`, if the table is editable.
 
 ## Rules
 

@@ -69,7 +69,7 @@ func main() {
 	if appConf.LogFormat == config.LogFormatJSON {
 		handler = slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: appConf.LogLevel})
 	} else {
-		handler = tint.NewHandler(os.Stdout, &tint.Options{Level: appConf.LogLevel, TimeFormat: time.DateTime})
+		handler = tint.NewTextHandler(os.Stdout, &tint.Options{Level: appConf.LogLevel, TimeFormat: time.DateTime})
 	}
 	log := slog.New(handler)
 	log.Debug("Logger initialised", slog.Any("level", appConf.LogLevel), slog.Any("format", appConf.LogFormat))

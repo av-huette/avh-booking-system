@@ -182,7 +182,7 @@ watch(() => props.accounts, (newList) => {
           <td>{{ new Date(account.createdAt!).toLocaleString() }}</td>
           <td v-show="hasEditAccountRights">
             <button class="button">
-              <router-link :to="{ name: 'AccountSettingsSingle', params: { accountId: account.id } }">
+              <router-link :to="{ name: 'AccountAdminSingle', params: { accountId: account.id } }">
                 <span class="icon"><icon :icon="['fas', 'pen']"/></span>
               </router-link>
               </button>

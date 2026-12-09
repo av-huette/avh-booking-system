@@ -1,45 +1,37 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { CategoryType, CategoryTypeToString, StringToCategoryType } from '../../composables/category'
-import { useCategoryStore } from '../../store/CategoryStore'
+import { useVatStore } from '../../store/VatStore'
+import { useSocketStore } from '../../store/socketStore'
 import Buttons from '../../composables/elements/Buttons.vue'
 import Button from '../../composables/elements/Button.vue'
-import { useSocketStore } from '../../store/socketStore'
 import ErrorModal from '../../components/ErrorModal.vue'
 
 const route = useRoute()
 const router = useRouter()
+const vat$ = useVatStore()
 const socket$ = useSocketStore()
-const category$ = useCategoryStore()
 
-const categoryType = computed(() => StringToCategoryType[route.params.type as string])
-const typeLabel = computed(() => categoryType.value === CategoryType.ACCOUNT ? 'Account' : 'Produkt')
-const isEdit = computed(() => !!route.params.categoryId)
-const editId = computed(() => isEdit.value ? parseInt(route.params.categoryId as string) : null)
-const backRoute = computed(() => ({ name: 'CategorySettings', params: { type: CategoryTypeToString[categoryType.value] } }))
+const isEdit = computed(() => !!route.params.vatId)
+const editId = computed(() => isEdit.value ? parseInt(route.params.vatId as string) : null)
 
-const name = ref('')
-const iconName = ref('')
-const iconPreview = computed<[string, string]>(() => ['fas', iconName.value.trim() || 'circle-question'])
+// v-model.number yields '' for an empty input
+const rate = ref<number | ''>('')
+const rateIsValid = computed(() => typeof rate.value === 'number' && Number.isInteger(rate.value) && rate.value >= 0)
 
 const saveStatus = ref<'idle' | 'pending' | 'success' | 'error'>('idle')
+const errorModalVisible = ref(false)
+const currentError = ref<{ code: string, message: string, details?: string } | null>(null)
 
 let saveStartTime = 0
 let saveTimeoutId: number | null = null
 let mutationHandler: ((res: any) => void) | null = null
 let wsErrorHandler: ((err: any) => void) | null = null
 
-const errorModalVisible = ref(false)
-const currentError = ref<{ code: string, message: string, details?: string } | null>(null)
-
 onMounted(() => {
   if (isEdit.value && editId.value !== null) {
-    const cat = category$.byId(editId.value)
-    if (cat) {
-      name.value = cat.title
-      iconName.value = Array.isArray(cat.icon) ? cat.icon[1] : (typeof cat.icon === 'string' ? cat.icon : '')
-    }
+    const vat = vat$.byId(editId.value)
+    if (vat) rate.value = vat.rate
   }
 })
 
@@ -63,11 +55,14 @@ function cleanupSaveListeners() {
 }
 
 function save() {
+  if (!rateIsValid.value) return
+  const newRate = rate.value as number
+
   saveStatus.value = 'pending'
   saveStartTime = Date.now()
 
   mutationHandler = (res: any) => {
-    if (res.table !== 'category') return
+    if (res.table !== 'vat') return
     if (isEdit.value && res.id !== editId.value) return
     cleanupSaveListeners()
 
@@ -75,7 +70,7 @@ function save() {
     window.setTimeout(() => {
       saveStatus.value = 'success'
       window.setTimeout(() => {
-        router.push(backRoute.value)
+        router.push({ name: 'VatAdmin' })
       }, 500)
     }, Math.max(0, 500 - elapsed))
   }
@@ -97,52 +92,26 @@ function save() {
   }, 5000)
 
   if (isEdit.value && editId.value !== null) {
-    socket$.updateCategory({
-      id: editId.value,
-      name: name.value.trim(),
-      icon: ['fas', iconName.value.trim()],
-      type: CategoryTypeToString[categoryType.value]
-    })
+    socket$.updateVat(editId.value, newRate)
   } else {
-    socket$.addCategory({
-      name: name.value.trim(),
-      icon: ['fas', iconName.value.trim()],
-      type: CategoryTypeToString[categoryType.value]
-    })
+    socket$.addVat(newRate)
   }
 }
 </script>
 
 <template>
-  <h1 class="title" v-if="isEdit">{{ typeLabel }}-Kategorie bearbeiten</h1>
-  <h1 class="title" v-else>Neue {{ typeLabel }}-Kategorie erstellen</h1>
+  <h1 class="title" v-if="isEdit">Steuersatz bearbeiten</h1>
+  <h1 class="title" v-else>Neuen Steuersatz erstellen</h1>
 
   <div class="columns">
-    <div class="column is-3">Name:</div>
-    <div class="column">
+    <div class="column is-3">Steuersatz (%):</div>
+    <div class="column is-3">
       <p class="control has-icons-left">
-        <input type="text" class="input" v-model="name" placeholder="Kategoriename">
+        <input type="number" class="input" v-model.number="rate" step="1" min="0" placeholder="z.B. 19">
         <span class="icon is-small is-left">
-          <icon :icon="['fas', 'tag']" />
+          <icon :icon="['fas', 'percent']" />
         </span>
       </p>
-    </div>
-  </div>
-
-  <div class="columns">
-    <div class="column is-3">Icon:</div>
-    <div class="column">
-      <div class="is-flex is-align-items-center">
-        <div class="control has-icons-left">
-          <input type="text" class="input" v-model="iconName" placeholder="z.B. user, star, home">
-          <span class="icon is-small is-left">
-            <icon :icon="['fas', 'image']" />
-          </span>
-        </div>
-        <span class="ml-4 icon is-large" :class="iconName.trim() ? 'has-text-primary' : 'has-text-grey-light'">
-          <icon :icon="iconPreview" size="2x" />
-        </span>
-      </div>
     </div>
   </div>
 
@@ -152,7 +121,7 @@ function save() {
     <div class="column">
       <div class="is-flex is-align-items-center">
         <Buttons>
-          <Button :fa-icon="['fas', 'times']" icon-position="left" @click="router.push(backRoute)">
+          <Button :fa-icon="['fas', 'times']" icon-position="left" @click="router.push({ name: 'VatAdmin' })">
             Cancel
           </Button>
           <Button
@@ -160,7 +129,7 @@ function save() {
             @click="save"
             :fa-icon="['fas', 'save']"
             icon-position="right"
-            :disabled="saveStatus === 'pending' || !name.trim() || !iconName.trim()"
+            :disabled="saveStatus === 'pending' || !rateIsValid"
           >
             {{ isEdit ? 'Speichern' : 'Erstellen' }}
           </Button>

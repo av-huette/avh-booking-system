@@ -17,14 +17,14 @@ Before suggesting a commit, from the repository root: `make check-frontend` (run
 ## Environment
 
 No environment variables are read.
-The WebSocket client ID is set in the app (client setup) and persisted.
+The WebSocket client ID is the till's name, set in the till setup and persisted in the browser (`src/store/TillStore.ts`).
 
 ## Where code goes
 
 | New …               | Goes into                                                                                     |
 |---------------------|-----------------------------------------------------------------------------------------------|
 | Page                | `src/views/<Name>View.vue`, route in `src/router/router.ts`                                   |
-| Settings page       | `src/views/Settings/<Entity>Settings.vue` (list), `<Entity>SettingsSingle.vue` (add and edit) |
+| Admin page          | `src/views/Admin/<Entity>Admin.vue` (list), `<Entity>AdminSingle.vue` (add and edit)          |
 | Component           | `src/components/<Feature>/<Name>.vue`                                                         |
 | Reusable UI element | `src/composables/elements/<Name>.vue`                                                         |
 | Domain type         | `src/composables/<entity>.ts`: interface and class of the same name                           |
@@ -39,7 +39,7 @@ A new table needs, after the backend side (`backend/AGENTS.md`):
 1. Domain type and store with a `patch<Entities>` action.
 2. Query and mutation actions in `src/store/socketStore.ts`; the query also in `getAllFromDb()`.
 3. Cases for the table in both the `queryResultList` and the `broadcast` switch of `src/api/webSocketClient.ts`; without the `broadcast` case, changes from other clients are dropped silently.
-4. Settings pages, routes and the menu entry in `src/components/SettingsLayout.vue`, if the table is editable.
+4. Admin pages, routes and the menu entry in `src/components/AdminLayout.vue`, if the table is editable.
 
 ## Rules
 

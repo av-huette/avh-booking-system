@@ -2,9 +2,9 @@
 import { ref, computed } from 'vue'
 import type { RouteLocationRaw } from 'vue-router'
 
-type SettingsArea = 'product' | 'account' | 'payment' | 'system'
+type AdminArea = 'product' | 'account' | 'payment' | 'system'
 
-const props = defineProps<{ area: SettingsArea }>()
+const props = defineProps<{ area: AdminArea }>()
 
 interface MenuLink {
   label: string
@@ -12,29 +12,29 @@ interface MenuLink {
   to: RouteLocationRaw
 }
 
-const menus: Record<SettingsArea, { title: string, links: MenuLink[] }> = {
+const menus: Record<AdminArea, { title: string, links: MenuLink[] }> = {
   product: {
     title: 'Wareneinstellungen',
     links: [
-      { label: 'Produkte', icon: ['fas', 'cart-shopping'], to: { name: 'ProductSettings' } },
-      { label: 'Kategorien', icon: ['fas', 'tags'], to: { name: 'CategorySettings', params: { type: 'product' } } },
-      { label: 'Produktgruppen', icon: ['fas', 'list'], to: { name: 'ProductGroupSettings' } },
-      { label: 'Einheiten', icon: ['fas', 'ruler'], to: { name: 'UnitSettings' } },
+      { label: 'Produkte', icon: ['fas', 'cart-shopping'], to: { name: 'ProductAdmin' } },
+      { label: 'Kategorien', icon: ['fas', 'tags'], to: { name: 'CategoryAdmin', params: { type: 'product' } } },
+      { label: 'Produktgruppen', icon: ['fas', 'list'], to: { name: 'ProductGroupAdmin' } },
+      { label: 'Einheiten', icon: ['fas', 'ruler'], to: { name: 'UnitAdmin' } },
     ],
   },
   account: {
     title: 'Accounteinstellungen',
     links: [
-      { label: 'Accounts', icon: ['fas', 'users'], to: { name: 'AccountSettings' } },
-      { label: 'Kategorien', icon: ['fas', 'tags'], to: { name: 'CategorySettings', params: { type: 'account' } } },
+      { label: 'Accounts', icon: ['fas', 'users'], to: { name: 'AccountAdmin' } },
+      { label: 'Kategorien', icon: ['fas', 'tags'], to: { name: 'CategoryAdmin', params: { type: 'account' } } },
     ],
   },
   payment: {
     title: 'Zahlungseinstellungen',
     links: [
       { label: 'Stripe', icon: ['fas', 'credit-card'], to: { name: 'PaymentSettings' } },
-      { label: 'Terminals', icon: ['fas', 'cash-register'], to: { name: 'TerminalSettings' } },
-      { label: 'Steuersätze', icon: ['fas', 'percent'], to: { name: 'VatSettings' } },
+      { label: 'Terminals', icon: ['fas', 'cash-register'], to: { name: 'CardReaderAdmin' } },
+      { label: 'Steuersätze', icon: ['fas', 'percent'], to: { name: 'VatAdmin' } },
     ],
   },
   system: {
@@ -43,7 +43,7 @@ const menus: Record<SettingsArea, { title: string, links: MenuLink[] }> = {
       { label: 'Firma', icon: ['fas', 'building'], to: { name: 'ApplicationSettings', params: { section: 'company' } } },
       { label: 'Darstellung', icon: ['fas', 'palette'], to: { name: 'ApplicationSettings', params: { section: 'look' } } },
       { label: 'Lokalisierung', icon: ['fas', 'language'], to: { name: 'ApplicationSettings', params: { section: 'localisation' } } },
-      { label: 'Client', icon: ['fas', 'desktop'], to: { name: 'ClientSettings' } },
+      { label: 'Client', icon: ['fas', 'desktop'], to: { name: 'TillAdmin' } },
     ],
   },
 }

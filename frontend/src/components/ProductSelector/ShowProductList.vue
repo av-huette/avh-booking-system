@@ -47,7 +47,7 @@
           <td>{{product.getVat()?.rate}}%</td>
           <td v-show="hasEditProductRights">
             <button class="tag">
-              <router-link :to="{ name: 'ProductSettingsSingle', params: { productId: product.id } }">
+              <router-link :to="{ name: 'ProductAdminSingle', params: { productId: product.id } }">
                 <span class="icon"><icon :icon="['fas', 'pen']"/></span>
               </router-link>
               </button>  

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
-import SettingsLayout from '../../components/SettingsLayout.vue';
+import AdminLayout from '../../components/AdminLayout.vue';
 import Buttons from '../../composables/elements/Buttons.vue';
 import Button from '../../composables/elements/Button.vue';
 import { useLocationStore } from '../../store/LocationStore';
 
-interface StripeTerminal {
+interface CardReader {
   id: string        // Stripe reader ID (tmr_...)
   label: string
   deviceType: string
@@ -14,18 +14,18 @@ interface StripeTerminal {
 
 const location$ = useLocationStore();
 
-// Dummy: The terminals have to be read from Stripe by the backend.
-// ToDo: query the terminals via WS once the message type is agreed on with the backend
-const terminals = ref<StripeTerminal[]>([
+// Dummy: The card readers have to be read from Stripe by the backend.
+// ToDo: query the card readers via WS once the message type is agreed on with the backend
+const cardReaders = ref<CardReader[]>([
   { id: 'tmr_DUMMY0001', label: 'Theke', deviceType: 'bbpos_wisepos_e', status: 'online' },
   { id: 'tmr_DUMMY0002', label: 'Mobil', deviceType: 'stripe_m2', status: 'offline' },
 ]);
 
-// Assignment terminal ID -> location ID (null = not used). One terminal per location.
+// Assignment card reader ID -> location ID (null = not used). One card reader per location.
 function assignmentsFromLocations(): Record<string, number | null> {
   const result: Record<string, number | null> = {};
-  terminals.value.forEach((terminal) => {
-    result[terminal.id] = location$.all.find((loc) => loc.stripeTerminalId == terminal.id)?.id ?? null;
+  cardReaders.value.forEach((cardReader) => {
+    result[cardReader.id] = location$.all.find((loc) => loc.stripeReaderId == cardReader.id)?.id ?? null;
   });
   return result;
 }
@@ -35,17 +35,17 @@ const draft = ref({ ...saved.value });
 const saveStatus = ref<'idle' | 'pending' | 'success'>('idle');
 
 const isDirty = computed(() =>
-  terminals.value.some((terminal) => draft.value[terminal.id] !== saved.value[terminal.id])
+  cardReaders.value.some((cardReader) => draft.value[cardReader.id] !== saved.value[cardReader.id])
 );
 
-// A location can only be assigned to one terminal
-function isTakenByOtherTerminal(locationId: number, terminalId: string): boolean {
-  return Object.entries(draft.value).some(([id, locId]) => id != terminalId && locId == locationId);
+// A location can only be assigned to one card reader
+function isTakenByOtherCardReader(locationId: number, cardReaderId: string): boolean {
+  return Object.entries(draft.value).some(([id, locId]) => id != cardReaderId && locId == locationId);
 }
 
 function save() {
   saveStatus.value = 'pending';
-  // ToDo: send an update mutation for each changed location (stripeTerminalId) once the backend supports it
+  // ToDo: send an update mutation for each changed location (stripeReaderId) once the backend supports it
   window.setTimeout(() => {
     saved.value = { ...draft.value };
     saveStatus.value = 'success';
@@ -59,7 +59,7 @@ function reset() {
 </script>
 
 <template>
-<SettingsLayout area="payment">
+<AdminLayout area="payment">
 <h1 class="title">Terminals</h1>
 <h2 class="subtitle">Stripe-Terminals den Standorten zuordnen</h2>
 
@@ -81,22 +81,22 @@ function reset() {
         </tr>
       </thead>
       <tbody>
-        <tr v-for="terminal in terminals" :key="terminal.id">
-          <td>{{ terminal.label }}</td>
-          <td><code>{{ terminal.id }}</code></td>
-          <td>{{ terminal.deviceType }}</td>
+        <tr v-for="cardReader in cardReaders" :key="cardReader.id">
+          <td>{{ cardReader.label }}</td>
+          <td><code>{{ cardReader.id }}</code></td>
+          <td>{{ cardReader.deviceType }}</td>
           <td>
-            <span class="tag" :class="terminal.status == 'online' ? 'is-success' : 'is-warning'">{{ terminal.status }}</span>
+            <span class="tag" :class="cardReader.status == 'online' ? 'is-success' : 'is-warning'">{{ cardReader.status }}</span>
           </td>
           <td>
             <div class="select is-small">
-              <select v-model="draft[terminal.id]">
+              <select v-model="draft[cardReader.id]">
                 <option :value="null">Nicht genutzt</option>
                 <option
                   v-for="loc in location$.all"
                   :key="loc.id"
                   :value="loc.id"
-                  :disabled="isTakenByOtherTerminal(loc.id!, terminal.id)">
+                  :disabled="isTakenByOtherCardReader(loc.id!, cardReader.id)">
                   {{ loc.name }}
                 </option>
               </select>
@@ -125,5 +125,5 @@ function reset() {
     <span>Saved</span>
   </span>
 </div>
-</SettingsLayout>
+</AdminLayout>
 </template>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { useVatStore } from '../../store/VatStore'
+import { useUnitStore } from '../../store/UnitStore'
 import { useSocketStore } from '../../store/socketStore'
 import Buttons from '../../composables/elements/Buttons.vue'
 import Button from '../../composables/elements/Button.vue'
@@ -9,15 +9,13 @@ import ErrorModal from '../../components/ErrorModal.vue'
 
 const route = useRoute()
 const router = useRouter()
-const vat$ = useVatStore()
+const unit$ = useUnitStore()
 const socket$ = useSocketStore()
 
-const isEdit = computed(() => !!route.params.vatId)
-const editId = computed(() => isEdit.value ? parseInt(route.params.vatId as string) : null)
+const isEdit = computed(() => !!route.params.unitId)
+const editId = computed(() => isEdit.value ? parseInt(route.params.unitId as string) : null)
 
-// v-model.number yields '' for an empty input
-const rate = ref<number | ''>('')
-const rateIsValid = computed(() => typeof rate.value === 'number' && Number.isInteger(rate.value) && rate.value >= 0)
+const name = ref('')
 
 const saveStatus = ref<'idle' | 'pending' | 'success' | 'error'>('idle')
 const errorModalVisible = ref(false)
@@ -30,8 +28,8 @@ let wsErrorHandler: ((err: any) => void) | null = null
 
 onMounted(() => {
   if (isEdit.value && editId.value !== null) {
-    const vat = vat$.byId(editId.value)
-    if (vat) rate.value = vat.rate
+    const unit = unit$.byId(editId.value)
+    if (unit) name.value = unit.name
   }
 })
 
@@ -55,14 +53,11 @@ function cleanupSaveListeners() {
 }
 
 function save() {
-  if (!rateIsValid.value) return
-  const newRate = rate.value as number
-
   saveStatus.value = 'pending'
   saveStartTime = Date.now()
 
   mutationHandler = (res: any) => {
-    if (res.table !== 'vat') return
+    if (res.table !== 'unit') return
     if (isEdit.value && res.id !== editId.value) return
     cleanupSaveListeners()
 
@@ -70,7 +65,7 @@ function save() {
     window.setTimeout(() => {
       saveStatus.value = 'success'
       window.setTimeout(() => {
-        router.push({ name: 'VatSettings' })
+        router.push({ name: 'UnitAdmin' })
       }, 500)
     }, Math.max(0, 500 - elapsed))
   }
@@ -92,24 +87,24 @@ function save() {
   }, 5000)
 
   if (isEdit.value && editId.value !== null) {
-    socket$.updateVat(editId.value, newRate)
+    socket$.updateUnit(editId.value, name.value.trim())
   } else {
-    socket$.addVat(newRate)
+    socket$.addUnit(name.value.trim())
   }
 }
 </script>
 
 <template>
-  <h1 class="title" v-if="isEdit">Steuersatz bearbeiten</h1>
-  <h1 class="title" v-else>Neuen Steuersatz erstellen</h1>
+  <h1 class="title" v-if="isEdit">Einheit bearbeiten</h1>
+  <h1 class="title" v-else>Neue Einheit erstellen</h1>
 
   <div class="columns">
-    <div class="column is-3">Steuersatz (%):</div>
-    <div class="column is-3">
+    <div class="column is-3">Name:</div>
+    <div class="column">
       <p class="control has-icons-left">
-        <input type="number" class="input" v-model.number="rate" step="1" min="0" placeholder="z.B. 19">
+        <input type="text" class="input" v-model="name" placeholder="z.B. l, cl, Stück">
         <span class="icon is-small is-left">
-          <icon :icon="['fas', 'percent']" />
+          <icon :icon="['fas', 'ruler']" />
         </span>
       </p>
     </div>
@@ -121,7 +116,7 @@ function save() {
     <div class="column">
       <div class="is-flex is-align-items-center">
         <Buttons>
-          <Button :fa-icon="['fas', 'times']" icon-position="left" @click="router.push({ name: 'VatSettings' })">
+          <Button :fa-icon="['fas', 'times']" icon-position="left" @click="router.push({ name: 'UnitAdmin' })">
             Cancel
           </Button>
           <Button
@@ -129,7 +124,7 @@ function save() {
             @click="save"
             :fa-icon="['fas', 'save']"
             icon-position="right"
-            :disabled="saveStatus === 'pending' || !rateIsValid"
+            :disabled="saveStatus === 'pending' || !name.trim()"
           >
             {{ isEdit ? 'Speichern' : 'Erstellen' }}
           </Button>

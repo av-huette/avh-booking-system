@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
-import SettingsLayout from '../../components/SettingsLayout.vue';
+import AdminLayout from '../../components/AdminLayout.vue';
 import Buttons from '../../composables/elements/Buttons.vue';
 import Button from '../../composables/elements/Button.vue';
 
@@ -30,7 +30,7 @@ function reset() {
 </script>
 
 <template>
-<SettingsLayout area="payment">
+<AdminLayout area="payment">
 <h1 class="title">Stripe</h1>
 <h2 class="subtitle">Zahlungsdienstleister</h2>
 <div class="columns">
@@ -78,7 +78,7 @@ function reset() {
     </div>
   </div>
 </div>
-</SettingsLayout>
+</AdminLayout>
 </template>
 
 <style scoped>

@@ -2,55 +2,55 @@ import { createWebHistory, createRouter } from 'vue-router'
 
 import HomeView from '../views/HomeView.vue'
 import BookingView from '../views/BookingView.vue'
-import PaymentView from '../views/PaymentView.vue'
-import ProductSettings from '../views/Settings/ProductSettings.vue'
-import ProductSettingsSingle from '../views/Settings/ProductSettingsSingle.vue'
-import ProductGroupSettings from '../views/Settings/ProductGroupSettings.vue'
-import ProductGroupSettingsSingle from '../views/Settings/ProductGroupSettingsSingle.vue'
-import AccountSettings from '../views/Settings/AccountSettings.vue'
-import AccountSettingsSingle from '../views/Settings/AccountSettingsSingle.vue'
-import CategorySettingsSingle from '../views/Settings/CategorySettingsSingle.vue'
-import CategorySettings from '../views/Settings/CategorySettings.vue'
-import PaymentSettings from '../views/Settings/PaymentSettings.vue'
-import TerminalSettings from '../views/Settings/TerminalSettings.vue'
-import ClientSettings from '../views/Settings/ClientSettings.vue'
+import TopUpView from '../views/TopUpView.vue'
+import ProductAdmin from '../views/Admin/ProductAdmin.vue'
+import ProductAdminSingle from '../views/Admin/ProductAdminSingle.vue'
+import ProductGroupAdmin from '../views/Admin/ProductGroupAdmin.vue'
+import ProductGroupAdminSingle from '../views/Admin/ProductGroupAdminSingle.vue'
+import AccountAdmin from '../views/Admin/AccountAdmin.vue'
+import AccountAdminSingle from '../views/Admin/AccountAdminSingle.vue'
+import CategoryAdminSingle from '../views/Admin/CategoryAdminSingle.vue'
+import CategoryAdmin from '../views/Admin/CategoryAdmin.vue'
+import PaymentSettings from '../views/Admin/PaymentSettings.vue'
+import CardReaderAdmin from '../views/Admin/CardReaderAdmin.vue'
+import TillAdmin from '../views/Admin/TillAdmin.vue'
 import OrderView from '../views/OrderView.vue'
-import ApplicationSettings from '../views/Settings/ApplicationSettings.vue'
-import UnitSettings from '../views/Settings/UnitSettings.vue'
-import UnitSettingsSingle from '../views/Settings/UnitSettingsSingle.vue'
-import VatSettings from '../views/Settings/VatSettings.vue'
-import VatSettingsSingle from '../views/Settings/VatSettingsSingle.vue'
+import ApplicationSettings from '../views/Admin/ApplicationSettings.vue'
+import UnitAdmin from '../views/Admin/UnitAdmin.vue'
+import UnitAdminSingle from '../views/Admin/UnitAdminSingle.vue'
+import VatAdmin from '../views/Admin/VatAdmin.vue'
+import VatAdminSingle from '../views/Admin/VatAdminSingle.vue'
 import MenuDisplay from '../views/MenuDisplay.vue'
 
 const routes = [
   { path: '/', component: HomeView },
   { path: '/booking', component: BookingView },
-  { path: '/payment', component: PaymentView },
-  { name: 'ProductSettings', path: '/settings/products', component: ProductSettings},
-  { name: 'ProductSettingsSingle', path: '/settings/products/:productId', component: ProductSettingsSingle},
-  { name: 'ProductSettingsAdd', path: '/settings/products/add', component: ProductSettingsSingle},
-  { name: 'ProductGroupSettings', path: '/settings/product-groups', component: ProductGroupSettings },
-  { name: 'ProductGroupSettingsAdd', path: '/settings/product-groups/add', component: ProductGroupSettingsSingle },
-  { name: 'ProductGroupSettingsEdit', path: '/settings/product-groups/:groupId', component: ProductGroupSettingsSingle },
-  { name: 'CategorySettings', path: '/settings/categories/:type', component: CategorySettings },
-  { name: 'CategorySettingsAdd', path: '/settings/categories/:type/add', component: CategorySettingsSingle },
-  { name: 'CategorySettingsSingleEdit', path: '/settings/categories/:type/:categoryId', component: CategorySettingsSingle },
-  { name: 'AccountSettings', path: '/settings/accounts', component: AccountSettings},
-  { name: 'AccountSettingsSingle', path: '/settings/accounts/:accountId', component: AccountSettingsSingle},
-  { name: 'AccountSettingsAdd', path: '/settings/accounts/add', component: AccountSettingsSingle},
-  { name: 'UnitSettings', path: '/settings/units', component: UnitSettings },
-  { name: 'UnitSettingsAdd', path: '/settings/units/add', component: UnitSettingsSingle },
-  { name: 'UnitSettingsEdit', path: '/settings/units/:unitId', component: UnitSettingsSingle },
-  { name: 'PaymentSettings', path: '/settings/payments', component: PaymentSettings},
-  { name: 'TerminalSettings', path: '/settings/terminals', component: TerminalSettings},
-  { name: 'VatSettings', path: '/settings/vats', component: VatSettings },
-  { name: 'VatSettingsAdd', path: '/settings/vats/add', component: VatSettingsSingle },
-  { name: 'VatSettingsEdit', path: '/settings/vats/:vatId', component: VatSettingsSingle },
-  { name: 'ClientSettings', path: '/settings/client', component: ClientSettings},
+  { path: '/top-up', component: TopUpView },
+  { name: 'ProductAdmin', path: '/admin/products', component: ProductAdmin},
+  { name: 'ProductAdminSingle', path: '/admin/products/:productId', component: ProductAdminSingle},
+  { name: 'ProductAdminAdd', path: '/admin/products/add', component: ProductAdminSingle},
+  { name: 'ProductGroupAdmin', path: '/admin/product-groups', component: ProductGroupAdmin },
+  { name: 'ProductGroupAdminAdd', path: '/admin/product-groups/add', component: ProductGroupAdminSingle },
+  { name: 'ProductGroupAdminEdit', path: '/admin/product-groups/:groupId', component: ProductGroupAdminSingle },
+  { name: 'CategoryAdmin', path: '/admin/categories/:type', component: CategoryAdmin },
+  { name: 'CategoryAdminAdd', path: '/admin/categories/:type/add', component: CategoryAdminSingle },
+  { name: 'CategoryAdminSingleEdit', path: '/admin/categories/:type/:categoryId', component: CategoryAdminSingle },
+  { name: 'AccountAdmin', path: '/admin/accounts', component: AccountAdmin},
+  { name: 'AccountAdminSingle', path: '/admin/accounts/:accountId', component: AccountAdminSingle},
+  { name: 'AccountAdminAdd', path: '/admin/accounts/add', component: AccountAdminSingle},
+  { name: 'UnitAdmin', path: '/admin/units', component: UnitAdmin },
+  { name: 'UnitAdminAdd', path: '/admin/units/add', component: UnitAdminSingle },
+  { name: 'UnitAdminEdit', path: '/admin/units/:unitId', component: UnitAdminSingle },
+  { name: 'PaymentSettings', path: '/admin/payments', component: PaymentSettings},
+  { name: 'CardReaderAdmin', path: '/admin/card-readers', component: CardReaderAdmin},
+  { name: 'VatAdmin', path: '/admin/vats', component: VatAdmin },
+  { name: 'VatAdminAdd', path: '/admin/vats/add', component: VatAdminSingle },
+  { name: 'VatAdminEdit', path: '/admin/vats/:vatId', component: VatAdminSingle },
+  { name: 'TillAdmin', path: '/admin/till', component: TillAdmin},
   { name: 'Orders', path: '/orders/', component: OrderView},
   { name: 'MenuDisplay', path: '/display', component: MenuDisplay, meta: { fullscreen: true } },
-  { path: '/settings/application', redirect: { name: 'ApplicationSettings', params: { section: 'company' } } },
-  { name: 'ApplicationSettings', path: '/settings/application/:section', component: ApplicationSettings}
+  { path: '/admin/application', redirect: { name: 'ApplicationSettings', params: { section: 'company' } } },
+  { name: 'ApplicationSettings', path: '/admin/application/:section', component: ApplicationSettings}
 ]
 
 const router = createRouter({

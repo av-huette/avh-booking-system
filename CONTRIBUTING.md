@@ -32,11 +32,20 @@ It applies to everyone, whether you write the code yourself or with a coding age
 | `dependencies` | Set by Dependabot. |
 
 - Whoever opens an issue gives it its labels and the milestone of the release it is meant for; an issue opened by someone else is triaged by a code owner.
-  An issue is ready when it is clear enough to start: a bug can be reproduced, a feature or task has acceptance criteria.
-- Whoever starts an issue assigns themselves.
+- Every open issue is on the [project board](https://github.com/orgs/av-huette/projects/2), in one of these columns:
+
+| Status | Meaning | Set |
+|---|---|---|
+| Backlog | Reported, not yet clear enough to start | automatically, when an issue is opened or reopened |
+| Ready | Clear enough to start: a bug can be reproduced, a feature or task has acceptance criteria | by hand, after triage |
+| In Progress | Someone is working on it | by hand, by whoever starts it |
+| In Review | A pull request names the issue | automatically |
+| Done | Completed | automatically, when the issue is closed; moving the card to Done also closes the issue |
+
+- Whoever starts an issue assigns themselves and moves it to In Progress.
 - A goal that needs several pull requests gets one sub-issue per pull request, one level deep.
 - A pull request names its issue with `Closes #123`.
-  Until version 3 is merged into `master`, GitHub doesn't close issues for pull requests into `v3/main`, so whoever merges closes the issue as completed.
+  Until version 3 is merged into `master`, GitHub doesn't close issues for pull requests into `v3/main`, so whoever merges moves the issue's card to Done, which closes it.
 - An issue that won't be done is closed as "not planned", with a one-line reason; a duplicate is closed as "duplicate", with a link to the original.
 
 ## Branches

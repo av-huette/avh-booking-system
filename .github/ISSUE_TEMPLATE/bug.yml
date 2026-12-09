@@ -1,0 +1,37 @@
+name: Bug
+description: Something behaves differently than it is meant to.
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Give the issue a title that describes the symptom, e.g. "Editing a product group always edits ID 0".
+        Please don't report security problems here; report them privately instead: https://github.com/av-huette/avh-booking-system/security/advisories/new
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you saw, including error messages.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Where it happens (e.g. the till or the settings) and the steps that lead to it.
+      placeholder: |
+        1. Open ...
+        2. Click ...
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Optional. Version or commit, browser, log output, screenshots.

@@ -3,7 +3,7 @@ If this pull request does several unrelated things, split it (CONTRIBUTING.md, "
 Remove the sections marked "Optional" that you don't need.
 -->
 
-<!-- Optional: "Closes #123" links the issue and closes it on merge. -->
+<!-- "Closes #123" links the issue (CONTRIBUTING.md, "Issues"). -->
 
 <!--
 Summary: what changes and why, in a few sentences.

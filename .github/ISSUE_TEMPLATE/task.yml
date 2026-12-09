@@ -1,0 +1,22 @@
+name: Task
+description: Work that changes no behavior, such as refactoring, cleanup or tooling.
+type: Task
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Give the issue a title in imperative mood, e.g. "Split the WebSocket processor by message type".
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should change, and why.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How we know it is done.
+      placeholder: |
+        - [ ] ...

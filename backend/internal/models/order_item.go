@@ -1,20 +1,20 @@
 package models
 
-// ProductOrder represents a line item within an order.
+// OrderItem is a product in an order, with its quantity.
 // ProductPrice captures the product price at the time the order was placed.
-type ProductOrder struct {
+type OrderItem struct {
 	OrderID      int `json:"orderId" db:"order_id"`
 	ProductID    int `json:"productId" db:"product"`
-	Amount       int `json:"amount" db:"amount"`
+	Quantity     int `json:"quantity" db:"quantity"`
 	ProductPrice int `json:"productPrice" db:"product_price"`
 }
 
-// CreateProductOrder creates a new ProductOrder line item.
-func CreateProductOrder(orderID, productID, amount, productPrice int) ProductOrder {
-	return ProductOrder{
+// CreateOrderItem creates a new OrderItem.
+func CreateOrderItem(orderID, productID, quantity, productPrice int) OrderItem {
+	return OrderItem{
 		OrderID:      orderID,
 		ProductID:    productID,
-		Amount:       amount,
+		Quantity:     quantity,
 		ProductPrice: productPrice,
 	}
 }

@@ -85,7 +85,7 @@
       "if": {
         "properties": {
           "table": {
-            "const": "favorites"
+            "const": "favorite"
           }
         },
         "required": [
@@ -190,7 +190,7 @@
       "if": {
         "properties": {
           "table": {
-            "const": "product_order"
+            "const": "order_item"
           }
         },
         "required": [
@@ -201,7 +201,7 @@
         "properties": {
           "data": {
             "items": {
-              "$ref": "../db/productOrder.json"
+              "$ref": "../db/orderItem.json"
             }
           }
         }
@@ -232,7 +232,7 @@
       "if": {
         "properties": {
           "table": {
-            "const": "rights"
+            "const": "role_permission"
           }
         },
         "required": [
@@ -243,7 +243,7 @@
         "properties": {
           "data": {
             "items": {
-              "$ref": "../db/rights.json"
+              "$ref": "../db/rolePermission.json"
             }
           }
         }
@@ -316,7 +316,7 @@
       "if": {
         "properties": {
           "table": {
-            "const": "settings_email"
+            "const": "setting_email"
           }
         },
         "required": [
@@ -337,7 +337,7 @@
       "if": {
         "properties": {
           "table": {
-            "const": "settings_frontend"
+            "const": "setting_frontend"
           }
         },
         "required": [
@@ -358,7 +358,7 @@
       "if": {
         "properties": {
           "table": {
-            "const": "settings_payment"
+            "const": "setting_payment"
           }
         },
         "required": [

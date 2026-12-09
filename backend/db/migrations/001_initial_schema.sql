@@ -103,12 +103,12 @@ CREATE TABLE IF NOT EXISTS role
     name    VARCHAR(40) NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS rights
+CREATE TABLE IF NOT EXISTS role_permission
 (
-    rights_id  SERIAL PRIMARY KEY,
-    role       INTEGER     NOT NULL,
-    permission VARCHAR(40) NOT NULL,
-    allowed    BOOL        NOT NULL,
+    role_permission_id SERIAL PRIMARY KEY,
+    role               INTEGER     NOT NULL,
+    permission         VARCHAR(40) NOT NULL,
+    allowed            BOOL        NOT NULL,
     FOREIGN KEY (role) REFERENCES role (role_id)
 );
 
@@ -141,25 +141,25 @@ CREATE TABLE IF NOT EXISTS service_link
     FOREIGN KEY (service_sewobe) REFERENCES service_sewobe (service_sewobe_id)
 );
 
-CREATE TABLE IF NOT EXISTS settings_frontend
+CREATE TABLE IF NOT EXISTS setting_frontend
 (
     key   VARCHAR(40) PRIMARY KEY,
     value VARCHAR(200) NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS settings_payment
+CREATE TABLE IF NOT EXISTS setting_payment
 (
     key   VARCHAR(40) PRIMARY KEY,
     value VARCHAR(200) NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS settings_email
+CREATE TABLE IF NOT EXISTS setting_email
 (
     key   VARCHAR(40) PRIMARY KEY,
     value VARCHAR(200) NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS favorites
+CREATE TABLE IF NOT EXISTS favorite
 (
     product INTEGER NOT NULL,
     account INTEGER NOT NULL,
@@ -177,11 +177,11 @@ CREATE TABLE IF NOT EXISTS "order"
     FOREIGN KEY (account) REFERENCES account (account_id)
 );
 
-CREATE TABLE IF NOT EXISTS product_order
+CREATE TABLE IF NOT EXISTS order_item
 (
     order_id      INTEGER NOT NULL,
     product       INTEGER NOT NULL,
-    amount        INTEGER NOT NULL,
+    quantity      INTEGER NOT NULL,
     product_price INTEGER NOT NULL,
     PRIMARY KEY (order_id, product),
     FOREIGN KEY (order_id) REFERENCES "order" (order_id),

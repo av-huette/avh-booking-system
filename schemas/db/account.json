@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "account.json",
-  "title": "Account",  "description": "An account that that issues bookings",
+  "title": "Account",  "description": "The account of a person who orders at a till",
   "type": "object",
   "properties": {
     "id": {
@@ -30,11 +30,11 @@
     },
     "balance": {
       "type": "number",
-      "description": "The current credit available"
+      "description": "The balance in cents; negative while the account is in debt"
     },
     "maxDebt": {
       "type": "number",
-      "description": "The maximum debts for this account"
+      "description": "How far the balance may go below zero, in cents"
     },
     "category": {
       "type": "number",

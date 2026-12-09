@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "location.json",
   "title": "Location",
-  "description": "The a location of a client",
+  "description": "The physical place where a till stands",
   "type": "object",
   "properties": {
     "id": {

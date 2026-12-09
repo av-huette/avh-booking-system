@@ -1,6 +1,6 @@
 <template>
   <AdminLayout area="product">
-    <h1 class="title">Product Settings</h1>
+    <h1 class="title">Products</h1>
     <Buttons :addons="true">
       <Button
         icon-position="left"

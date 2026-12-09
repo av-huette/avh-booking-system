@@ -25,7 +25,7 @@
     <div class="column is-3">
       Category: 
       <router-link :to="{name: 'CategoryAdmin', params: { type: 'product' }}" class="tag">
-        <icon :icon="['fas', 'gear']" title="Category Settings"/>
+        <icon :icon="['fas', 'gear']" title="Categories"/>
       </router-link>
     </div>
     <div class="column">
@@ -48,7 +48,7 @@
     <div class="column is-3">
       Produktgruppe:
       <router-link :to="{ name: 'ProductGroupAdmin' }" class="tag">
-        <icon :icon="['fas', 'gear']" title="Produktgruppen-Einstellungen"/>
+        <icon :icon="['fas', 'gear']" title="Produktgruppen"/>
       </router-link>
     </div>
     <div class="column">
@@ -72,7 +72,7 @@
     <div class="column is-3">
       Size and Unit:
       <router-link :to="{ name: 'UnitAdmin' }" class="tag">
-        <icon :icon="['fas', 'gear']" title="Unit Settings"/>
+        <icon :icon="['fas', 'gear']" title="Units"/>
       </router-link>
     </div>
       <div class="column is-1">
@@ -107,7 +107,7 @@
     <div class="column is-3">
       Vat:
       <router-link :to="{ name: 'VatAdmin' }" class="tag">
-        <icon :icon="['fas', 'gear']" title="Vat Settings"/>
+        <icon :icon="['fas', 'gear']" title="VAT Rates"/>
       </router-link>
     </div>
     <div class="column is-3">

@@ -138,7 +138,7 @@ watch(() => props.accounts, (newList) => {
             Balance
           {{ sortedTo == "bal" ? "⯆" : "" }}</th>
           <th @click="sortFor('md')" class="has-text-right">
-            MaxDebt
+            Maximum Debt
           {{ sortedTo == "md" ? "⯆" : "" }}</th>
           <th @click="sortFor('cat')">
             Category

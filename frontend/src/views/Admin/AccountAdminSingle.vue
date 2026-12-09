@@ -197,7 +197,7 @@ function startSave() {
     <div class="column is-3">
       Category:
       <router-link :to="{ name: 'CategoryAdmin', params: { type: 'account' } }" class="tag">
-        <icon :icon="['fas', 'gear']" title="Category Settings"/>
+        <icon :icon="['fas', 'gear']" title="Categories"/>
       </router-link>
     </div>
     <div class="column">
@@ -217,7 +217,7 @@ function startSave() {
   </div>
 
   <div class="columns">
-    <div class="column is-3">Max Debt Allowance:</div>
+    <div class="column is-3">Maximum Debt:</div>
     <div class="column">
       <p class="control has-icons-left">
         <input type="number" class="input" v-model="maxDebt" step="1">

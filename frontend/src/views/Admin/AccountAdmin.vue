@@ -1,6 +1,6 @@
 <template>
   <AdminLayout area="account">
-    <h1 class="title">Account Settings</h1>
+    <h1 class="title">Accounts</h1>
     <Buttons :addons="true">
       <Button
         icon-position="left"

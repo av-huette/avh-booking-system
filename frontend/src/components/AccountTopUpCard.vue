@@ -10,7 +10,7 @@
           <icon class="" :icon="['fas', 'user-secret']" /><span>{{ account$.selected[0].nickname }}</span>
           <icon class="" :icon="['fas', 'user']" /><span>{{ account$.selected[0].firstName }}</span>
           <icon class="" :icon="['fas', 'id-card']" /><span>{{ account$.selected[0].lastName }}</span>
-          <icon class="" :icon="categoryIcon" /><span>{{ category$.byId(account$.selected[0].category)?.title }}</span>
+          <icon class="" :icon="categoryIcon" /><span>{{ category$.byId(account$.selected[0].category)?.name }}</span>
         </div>
         <div class="balance-area">
           <span>Balance</span><br>

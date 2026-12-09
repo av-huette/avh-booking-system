@@ -2,32 +2,32 @@ import { Product } from "./product"
 import type { Account } from "./account"
 import type { Category } from "./category"
 
-export interface CartContent {
+export interface CartItem {
   product: Product
   account: Account
   quantity: number
   price: number
-  tax: number
+  vatRate: number
 }
-//ToDo: Save Tax like Price individually
+//ToDo: Save the VAT rate like the price individually
 
-// Display row of the cart: all CartContents of one product, combined over the accounts
+// Display row of the cart: all CartItems of one product, combined over the accounts
 export interface CartRow {
   product: Product
   quantity: number
   price: number
-  tax: number
+  vatRate: number
   categories?: Category[] // only set if the row is not for all accounts
 }
 
-export function aggregateCartContents(contents: CartContent[], accounts: Account[]): CartRow[] {
+export function aggregateCartItems(contents: CartItem[], accounts: Account[]): CartRow[] {
   const rows: CartRow[] = [];
   const rowAccounts = new Map<CartRow, Account[]>();
 
   contents.forEach((cont) => {
     let row = rows.find((r) => r.product.id == cont.product.id);
     if (!row) {
-      row = { product: cont.product, quantity: cont.quantity, price: cont.price, tax: cont.tax };
+      row = { product: cont.product, quantity: cont.quantity, price: cont.price, vatRate: cont.vatRate };
       rows.push(row);
       rowAccounts.set(row, []);
     }

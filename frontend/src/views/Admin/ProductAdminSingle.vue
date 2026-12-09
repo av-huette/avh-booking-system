@@ -33,7 +33,7 @@
         <div class="select">
           <select v-model="product.category">
             <option v-for="category in category$.productCategories" :value="category.id" class="has-icons-left">
-              {{ category.title }}
+              {{ category.name }}
             </option>
           </select>
         </div>
@@ -137,7 +137,7 @@
             <icon :icon="['fas', 'eye-slash']" v-if="!selectedCategoryIds.includes(category.id)"/>
           </div> 
           <input type="checkbox" :checked="selectedCategoryIds.includes(category.id)" @change="toggleVisibleCategory(category.id)" style="visibility:hidden; width:0;"/>
-          <span>{{ category.title }}</span>
+          <span>{{ category.name }}</span>
           <div class="icon is-small is-right">
             <icon :icon="category.icon" />
           </div>

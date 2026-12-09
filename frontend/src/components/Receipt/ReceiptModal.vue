@@ -2,12 +2,12 @@
 import { ref, computed, watchEffect } from 'vue'
 import QRCode from 'qrcode'
 import { buildKassenbelegV1, buildDigitalReceiptText, computeVatBreakdown } from '../../composables/useReceiptQrCode'
-import type { CartContent } from '../../composables/cartContent'
+import type { CartItem } from '../../composables/cartItem'
 import type { Account } from '../../composables/account'
 import { useSettingStore } from '../../store/SettingStore'
 
 const props = defineProps<{
-  products: CartContent[]
+  products: CartItem[]
   accounts: Account[]
   timestamp: string
   bookingId?: number
@@ -25,9 +25,9 @@ const digitalQrUrl = ref('')
 const isLoading    = ref(true)
 const hasError     = ref(false)
 
-const shopName = computed(() => {
-  const s = setting$.get('compTitle')
-  return s === -1 ? '[Shopname]' : String(s.value)
+const organizationName = computed(() => {
+  const s = setting$.get('organizationName')
+  return s === -1 ? '[Organisationsname]' : String(s.value)
 })
 
 watchEffect(async () => {
@@ -55,7 +55,7 @@ watchEffect(async () => {
       timestamp:    props.timestamp,
       id:           props.bookingId,
       accountNames: props.accounts.map(a => a.getFullName()),
-      shopName:     shopName.value,
+      organizationName:     organizationName.value,
     })
     digitalQrUrl.value = await QRCode.toDataURL(receiptText, {
       width:                256,
@@ -76,8 +76,8 @@ const totalGross = computed(() =>
   props.products.reduce((sum, item) => sum + item.price * item.quantity, 0)
 )
 
-const totalTax = computed(() =>
-  vatBreakdown.value.reduce((sum, e) => sum + e.taxCents, 0)
+const totalVat = computed(() =>
+  vatBreakdown.value.reduce((sum, e) => sum + e.vatCents, 0)
 )
 
 const dateString = computed(() => {
@@ -189,14 +189,14 @@ function formatEur(cents: number): string {
                   <td><strong>{{ entry.group }}</strong></td>
                   <td class="has-text-right">{{ entry.rate }} %</td>
                   <td class="has-text-right">{{ formatEur(entry.netCents) }}</td>
-                  <td class="has-text-right">{{ formatEur(entry.taxCents) }}</td>
+                  <td class="has-text-right">{{ formatEur(entry.vatCents) }}</td>
                   <td class="has-text-right">{{ formatEur(entry.grossCents) }}</td>
                 </tr>
               </tbody>
               <tfoot>
                 <tr>
                   <td colspan="3" class="has-text-grey is-size-7">inkl. MwSt. gesamt</td>
-                  <td class="has-text-right"><strong>{{ formatEur(totalTax) }}</strong></td>
+                  <td class="has-text-right"><strong>{{ formatEur(totalVat) }}</strong></td>
                   <td class="has-text-right"><strong>{{ formatEur(totalGross) }}</strong></td>
                 </tr>
               </tfoot>

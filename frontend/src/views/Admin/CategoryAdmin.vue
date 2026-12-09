@@ -90,7 +90,7 @@ onBeforeUnmount(() => {
             <td>
               <span class="tag is-medium">
                 <span class="icon is-small"><icon :icon="cat.icon" /></span>
-                <span>{{ cat.title }}</span>
+                <span>{{ cat.name }}</span>
               </span>
             </td>
             <td class="has-text-right">

@@ -11,9 +11,9 @@ const setting$ = useSettingStore();
 
 const section = computed(() => route.params.section as string);
 
-type DraftKey = 'compTitle' | 'compSlogan' | 'compLogo';
+type DraftKey = 'organizationName' | 'organizationSlogan' | 'organizationLogo';
 
-const draft = ref({ compTitle: '', compSlogan: '', compLogo: null as string | null });
+const draft = ref({ organizationName: '', organizationSlogan: '', organizationLogo: null as string | null });
 const saveStatus = ref<'idle' | 'success'>('idle');
 
 function storeValue(key: DraftKey): string | null {
@@ -23,9 +23,9 @@ function storeValue(key: DraftKey): string | null {
 
 function valuesFromStore() {
   return {
-    compTitle: storeValue('compTitle') ?? '',
-    compSlogan: storeValue('compSlogan') ?? '',
-    compLogo: storeValue('compLogo'),
+    organizationName: storeValue('organizationName') ?? '',
+    organizationSlogan: storeValue('organizationSlogan') ?? '',
+    organizationLogo: storeValue('organizationLogo'),
   };
 }
 
@@ -61,18 +61,18 @@ function changeLogo(e: Event){
       console.error("New Image uploaded with size (KB)", newValue.length / 1024, "This is too much. Reduce image Size so that is is below 200 KB.");
       return;
     }
-    draft.value.compLogo = newValue;
+    draft.value.organizationLogo = newValue;
   })
 
   reader.readAsDataURL((e.target as HTMLInputElement).files![0]);
 }
 
-const companyIcon = ref("");
+const organizationIcon = ref("");
 function changeIcon(e: Event){
   const reader = new FileReader();
   reader.addEventListener("load", () => {
-    companyIcon.value = reader.result as string;
-    console.log(companyIcon.value.length);
+    organizationIcon.value = reader.result as string;
+    console.log(organizationIcon.value.length);
   })
 
   reader.readAsDataURL((e.target as HTMLInputElement).files![0]);
@@ -83,7 +83,7 @@ function changeIcon(e: Event){
 
 <AdminLayout area="system">
 
-<template v-if="section === 'company'">
+<template v-if="section === 'organization'">
   <h1 class="title">Company Settings</h1>
 
   <div class="columns">
@@ -92,7 +92,7 @@ function changeIcon(e: Event){
     </div>
     <div class="column">
       <p class="control has-icons-left">
-          <input type="text" v-model="draft.compTitle" class="input" placeholder="SOS Children's Villages">
+          <input type="text" v-model="draft.organizationName" class="input" placeholder="SOS Children's Villages">
           <span class="icon is-small is-left">
             <icon :icon="['fas', 'id-card']" />
           </span>
@@ -106,7 +106,7 @@ function changeIcon(e: Event){
     </div>
     <div class="column">
       <p class="control has-icons-left">
-          <input type="text" v-model="draft.compSlogan" class="input" placeholder="Every child a home!">
+          <input type="text" v-model="draft.organizationSlogan" class="input" placeholder="Every child a home!">
           <span class="icon is-small is-left">
             <icon :icon="['fas', 'microphone']" />
           </span>
@@ -126,7 +126,7 @@ function changeIcon(e: Event){
         </span>
       </p>
       <!-- Logo Preview -->
-      <img width="150px" v-if="draft.compLogo" :src="draft.compLogo">
+      <img width="150px" v-if="draft.organizationLogo" :src="draft.organizationLogo">
 
     </div>
   </div>
@@ -143,7 +143,7 @@ function changeIcon(e: Event){
         </span>
       </p>
       <!-- Icon Preview -->
-      <img width="50px ":src="companyIcon.valueOf()">
+      <img width="50px ":src="organizationIcon.valueOf()">
     </div>
   </div>
 

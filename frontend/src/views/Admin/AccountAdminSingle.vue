@@ -205,7 +205,7 @@ function startSave() {
         <div class="select">
           <select v-model="account.category">
             <option v-for="category in category$.accountCategories" :value="category.id" class="has-icons-left">
-              {{ category.title }}
+              {{ category.name }}
             </option>
           </select>
           </div>

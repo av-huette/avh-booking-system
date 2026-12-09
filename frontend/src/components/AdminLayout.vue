@@ -40,7 +40,7 @@ const menus: Record<AdminArea, { title: string, links: MenuLink[] }> = {
   system: {
     title: 'Systemeinstellungen',
     links: [
-      { label: 'Firma', icon: ['fas', 'building'], to: { name: 'ApplicationSettings', params: { section: 'company' } } },
+      { label: 'Firma', icon: ['fas', 'building'], to: { name: 'ApplicationSettings', params: { section: 'organization' } } },
       { label: 'Darstellung', icon: ['fas', 'palette'], to: { name: 'ApplicationSettings', params: { section: 'look' } } },
       { label: 'Lokalisierung', icon: ['fas', 'language'], to: { name: 'ApplicationSettings', params: { section: 'localisation' } } },
       { label: 'Client', icon: ['fas', 'desktop'], to: { name: 'TillAdmin' } },

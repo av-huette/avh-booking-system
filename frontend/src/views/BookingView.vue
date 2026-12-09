@@ -2,9 +2,9 @@
   <section class="fixed-grid has-1-cols-mobile has-3-cols-tablet">
     <div class="grid">
       <div style="position:absolute; z-index:-50; left:50%; transform: translateX(-50%); opacity:.6;">
-        <img v-if="companyLogo != null" :src="companyLogo"></img>
+        <img v-if="organizationLogo != null" :src="organizationLogo"></img>
       </div>
-    <OrderViewer :allowEdit="true" :accounts="account$.selected" :totals="cart$.getTotals" :categoryTotals="cart$.totalsByCategory" :contents="cart$.cartContents"/>
+    <OrderViewer :allowEdit="true" :accounts="account$.selected" :totals="cart$.getTotals" :categoryTotals="cart$.totalsByCategory" :contents="cart$.cartItems"/>
 
     <!-- ToDo? Do this as a own component? -->
     <!-- Only visible on mobile -->
@@ -102,8 +102,8 @@ import { useCartStore } from '../store/CartStore';
       }
     },
     computed: {
-      companyLogo(){
-        const logo = this.setting$.get("compLogo");
+      organizationLogo(){
+        const logo = this.setting$.get("organizationLogo");
         if (logo == -1){
           return null;
         }

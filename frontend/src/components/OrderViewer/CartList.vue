@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { useAccountStore } from '../../store/AccountStore';
-import { type CartContent, aggregateCartContents } from '../../composables/cartContent.ts';
+import { type CartItem, aggregateCartItems } from '../../composables/cartItem.ts';
 import type { Account } from '../../composables/account.ts';
 import CartProduct from './CartProduct.vue';
 import { computed } from 'vue';
@@ -8,12 +8,12 @@ import { computed } from 'vue';
 const account$ = useAccountStore();
 
 const props = defineProps<{
-  contents: CartContent[],
+  contents: CartItem[],
   accounts: Account[],
   allowEdit: boolean
 }>()
 
-const rows = computed(() => aggregateCartContents(props.contents, props.accounts));
+const rows = computed(() => aggregateCartItems(props.contents, props.accounts));
 
 </script>
 

@@ -51,7 +51,7 @@ func resultRows() map[repo.TableName]any {
 	user.ID = 1
 	vat := models.CreateVat(19)
 	vat.ID = 1
-	setting := models.CreateSetting("compTitle", "AVH")
+	setting := models.CreateSetting("organizationName", "AVH")
 
 	return map[repo.TableName]any{
 		repo.TableAccount:           account,

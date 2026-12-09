@@ -26,7 +26,7 @@ export const CategoryVisibility = {
 export type CategoryVisibility = (typeof CategoryVisibility)[keyof typeof CategoryVisibility];
 
 export interface Category {
-    title: string
+    name: string
     type: CategoryType
     enabled: boolean
     visibility?: CategoryVisibility
@@ -37,7 +37,7 @@ export interface Category {
 export class Category implements Category {
 
     constructor(cat: Category) {
-        this.title = cat.title;
+        this.name = cat.name;
         this.type = cat.type;
         this.enabled = cat.enabled;
         this.visibility = cat.visibility;
@@ -53,7 +53,7 @@ export class Category implements Category {
 export function createCategory(obj: any): Category {
     const cat = {} as Category;
     cat.id = obj.id;
-    cat.title = obj.name;
+    cat.name = obj.name;
     cat.enabled = obj.enabled;
     cat.icon = obj.icon;
     cat.type = StringToCategoryType[obj.type];

@@ -6,14 +6,44 @@ It applies to everyone, whether you write the code yourself or with a coding age
 
 ## Before you start
 
-- Report bugs and ask questions in [GitHub Issues](https://github.com/av-huette/avh-booking-system/issues).
+- Report bugs and ask questions in [GitHub Issues](https://github.com/av-huette/avh-booking-system/issues), as described in "Issues" below.
 - For the development setup, see the quick start in the [README](README.md).
 - Documentation, code comments, commit messages and pull requests are written in English.
+
+## Issues
+
+- Open an issue with one of the templates: **Bug** (something behaves differently than it is meant to), **Feature** (new behavior, or a change to how something is meant to work) or **Task** (work that changes no behavior, such as refactoring, cleanup or tooling).
+  The template sets the issue type; the type, not a label, says what kind of work an issue is.
+- Write in English, and use the terms from the [glossary](docs/glossary.md).
+  German terms are fine where they are the official name, e.g. a DATEV `Buchungsstapel`, with a short English explanation.
+- A bug's title describes the symptom ("Editing a product group always edits ID 0"); a feature's or task's title is in imperative mood, like a commit title.
+  Titles need no prefix such as "Bug:", because the type and the labels say that.
+- Labels say where an issue belongs, its state and its origin:
+
+| Label | Use for |
+|---|---|
+| `backend`, `frontend`, `docs`, `infra` | The area the work touches; `infra` is CI, Docker and deployment. A message change gets both `backend` and `frontend`. |
+| `database` | A schema change or a migration, which can't be undone. |
+| `security` | A security weakness, once it is safe to discuss in public. |
+| `on hold` | Work that waits for something; a comment says what. |
+| `question` | A question, not a request for work. |
+| `from feedback` | Imported from the in-app feedback form. |
+| `duplicate` | Closed as a duplicate of another issue. |
+| `dependencies` | Set by Dependabot. |
+
+- Whoever opens an issue gives it its labels and the milestone of the release it is meant for; an issue opened by someone else is triaged by a code owner.
+  An issue is ready when it is clear enough to start: a bug can be reproduced, a feature or task has acceptance criteria.
+- Whoever starts an issue assigns themselves.
+- A goal that needs several pull requests gets one sub-issue per pull request, one level deep.
+- A pull request names its issue with `Closes #123`.
+  Until version 3 is merged into `master`, GitHub doesn't close issues for pull requests into `v3/main`, so whoever merges closes the issue as completed.
+- An issue that won't be done is closed as "not planned", with a one-line reason; a duplicate is closed as "duplicate", with a link to the original.
 
 ## Branches
 
 - Start from `v3/main`, the development branch of version 3.
 - Name the branch `v3/<area>/<topic>` for work on one side (e.g. `v3/backend/monetary-values`), or `v3/<topic>` when it spans backend and frontend.
+- For work on an issue, the topic may start with its number, e.g. `v3/backend/165-no-rows-error`.
 - Topics are lowercase kebab-case, a short noun phrase, without suffixes such as `_2` or `-bkp`.
 - The `v3/` prefix applies while version 3 is in development; it changes once version 3 is merged into `master`.
 

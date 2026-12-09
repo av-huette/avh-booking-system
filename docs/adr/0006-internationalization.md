@@ -7,7 +7,7 @@
 
 Version 3 started with German texts: the older components show them through vue-i18n (`$t()`), newer components contain hard-coded German text.
 A language switcher exists in the application settings, and an English locale file existed with an older, unrelated set of keys.
-AVHBS is meant to be adopted by other associations, not all of them German-speaking.
+AVHBS is meant to be adopted by other organizations, not all of them German-speaking.
 
 ## Decision
 
@@ -19,7 +19,7 @@ AVHBS is meant to be adopted by other associations, not all of them German-speak
 
 ## Considered options
 
-- **German only, without internationalization:** simplest for today, but excludes associations that don't speak German, and the existing language switcher would switch nothing.
+- **German only, without internationalization:** simplest for today, but excludes organizations that don't speak German, and the existing language switcher would switch nothing.
   Not chosen.
 - **German as the reference language:** matches today's main use, but makes every further language a translation of German, which fewer contributors can read.
   Not chosen.

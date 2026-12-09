@@ -5,7 +5,7 @@
 
 ## Context
 
-AVHBS is meant to be installed by other associations, usually by a member who is comfortable with a terminal and Docker but is not a developer of the project.
+AVHBS is meant to be installed by other organizations, usually by a member who is comfortable with a terminal and Docker but is not a developer of the project.
 The installation has to be simple and the same everywhere.
 This ADR documents a decision made when the deployment setup was added.
 
@@ -26,6 +26,6 @@ AVHBS is deployed with Docker Compose (`docker-compose.yml`) as three services:
 
 ## Consequences
 
-- An adopting association needs Docker and, for HTTPS, a domain pointing to the server.
+- An adopting organization needs Docker and, for HTTPS, a domain pointing to the server.
 - The frontend is built into the backend image; frontend and backend are released together.
 - The frontend must reach the WebSocket through the page's own origin, so that it works behind the proxy.

@@ -60,15 +60,15 @@ function reset() {
 
 <template>
 <AdminLayout area="payment">
-<h1 class="title">Terminals</h1>
-<h2 class="subtitle">Stripe-Terminals den Standorten zuordnen</h2>
+<h1 class="title">Kartenlesegeräte</h1>
+<h2 class="subtitle">Stripe-Kartenlesegeräte den Standorten zuordnen</h2>
 
 <div class="notification is-warning is-light">
-  Die Terminals sind Beispieldaten. Das Auslesen aus Stripe und das Speichern folgen, sobald das Backend es unterstützt.
+  Die Kartenlesegeräte sind Beispieldaten. Das Auslesen aus Stripe und das Speichern folgen, sobald das Backend es unterstützt.
 </div>
 
 <div class="panel">
-  <p class="panel-heading has-text-primary-dark">Terminals</p>
+  <p class="panel-heading has-text-primary-dark">Kartenlesegeräte</p>
   <div class="panel-block">
     <table class="table is-fullwidth is-striped is-hoverable">
       <thead>

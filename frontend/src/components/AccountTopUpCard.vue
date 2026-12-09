@@ -24,7 +24,7 @@
         </Button>
 
         <Button class="is-success" :fa-icon="['fas', 'coins']" icon-position="right">
-          Pay now
+          Top up
         </Button>
       </Buttons>
     </div>
@@ -53,7 +53,7 @@
         </button>
         <button class="button is-skeleton">
           <span class="icon"><icon :icon="['fas', 'coins']"/></span>
-          <span>Pay Now</span>
+          <span>Top Up</span>
         </button>
       </div>
     </div>

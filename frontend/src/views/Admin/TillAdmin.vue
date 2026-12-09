@@ -1,9 +1,9 @@
 <template>
 <AdminLayout area="system">
-  <h1 class="title">Client</h1>
-  <h2 class="subtitle">Einstellungen dieses Geräts</h2>
+  <h1 class="title">Till</h1>
+  <h2 class="subtitle">Name und Standort dieser Kasse</h2>
   <div class="field">
-    <label class="label">Client Name</label>
+    <label class="label">Till Name</label>
     <div class="control">
       <input
         class="input"
@@ -12,7 +12,7 @@
         placeholder="e.g. Bar, Kitchen"
       />
     </div>
-    <p class="help">Identifies this client to the server. Changes take effect after saving and reloading.</p>
+    <p class="help">Identifies this till to the server. Changes take effect after saving and reloading.</p>
   </div>
   <div class="field">
     <div class="control">
@@ -31,8 +31,8 @@
       </div>
     </div>
     <p class="help">
-      Only products visible at this location are shown. Card payments use the terminal of this location.
-      <span v-if="till$.currentLocation && !till$.currentCardReaderId" class="has-text-warning">No terminal configured for this location.</span>
+      Only products visible at this location are shown. Card payments use the card reader of this location.
+      <span v-if="till$.currentLocation && !till$.currentCardReaderId" class="has-text-warning">No card reader configured for this location.</span>
     </p>
   </div>
 </AdminLayout>

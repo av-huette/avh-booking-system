@@ -14,7 +14,7 @@ interface MenuLink {
 
 const menus: Record<AdminArea, { title: string, links: MenuLink[] }> = {
   product: {
-    title: 'Wareneinstellungen',
+    title: 'Produkte',
     links: [
       { label: 'Produkte', icon: ['fas', 'cart-shopping'], to: { name: 'ProductAdmin' } },
       { label: 'Kategorien', icon: ['fas', 'tags'], to: { name: 'CategoryAdmin', params: { type: 'product' } } },
@@ -23,27 +23,27 @@ const menus: Record<AdminArea, { title: string, links: MenuLink[] }> = {
     ],
   },
   account: {
-    title: 'Accounteinstellungen',
+    title: 'Konten',
     links: [
-      { label: 'Accounts', icon: ['fas', 'users'], to: { name: 'AccountAdmin' } },
+      { label: 'Konten', icon: ['fas', 'users'], to: { name: 'AccountAdmin' } },
       { label: 'Kategorien', icon: ['fas', 'tags'], to: { name: 'CategoryAdmin', params: { type: 'account' } } },
     ],
   },
   payment: {
-    title: 'Zahlungseinstellungen',
+    title: 'Zahlung',
     links: [
       { label: 'Stripe', icon: ['fas', 'credit-card'], to: { name: 'PaymentSettings' } },
-      { label: 'Terminals', icon: ['fas', 'cash-register'], to: { name: 'CardReaderAdmin' } },
+      { label: 'Kartenlesegeräte', icon: ['fas', 'cash-register'], to: { name: 'CardReaderAdmin' } },
       { label: 'Steuersätze', icon: ['fas', 'percent'], to: { name: 'VatAdmin' } },
     ],
   },
   system: {
-    title: 'Systemeinstellungen',
+    title: 'System',
     links: [
-      { label: 'Firma', icon: ['fas', 'building'], to: { name: 'ApplicationSettings', params: { section: 'organization' } } },
+      { label: 'Organisation', icon: ['fas', 'building'], to: { name: 'ApplicationSettings', params: { section: 'organization' } } },
       { label: 'Darstellung', icon: ['fas', 'palette'], to: { name: 'ApplicationSettings', params: { section: 'look' } } },
       { label: 'Lokalisierung', icon: ['fas', 'language'], to: { name: 'ApplicationSettings', params: { section: 'localisation' } } },
-      { label: 'Client', icon: ['fas', 'desktop'], to: { name: 'TillAdmin' } },
+      { label: 'Kasse', icon: ['fas', 'desktop'], to: { name: 'TillAdmin' } },
     ],
   },
 }

@@ -84,7 +84,7 @@ function changeIcon(e: Event){
 <AdminLayout area="system">
 
 <template v-if="section === 'organization'">
-  <h1 class="title">Company Settings</h1>
+  <h1 class="title">Organization Settings</h1>
 
   <div class="columns">
     <div class="column is-3">

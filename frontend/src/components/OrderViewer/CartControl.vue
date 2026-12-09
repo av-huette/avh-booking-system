@@ -38,7 +38,7 @@
   v-if="cart$.exceedsMaxDebt" 
   >
     <icon :icon="['fas', 'warning']" />
-    {{ $t('transaction.allowanceExceeded') }} <br>
+    {{ $t('transaction.maxDebtExceeded') }} <br>
     <router-link to="/top-up">{{ $t('transaction.topUp') }}</router-link> {{ $t('transaction.orPayNow') }}
   </Message>
 </template>

@@ -5,10 +5,10 @@
         <div class="columns is-centered">
           <div class="column is-4">
             <div class="box">
-              <h1 class="title">Client Setup</h1>
-              <p class="subtitle">Set a name for this terminal and choose its location.</p>
+              <h1 class="title">Till Setup</h1>
+              <p class="subtitle">Set a name for this till and choose its location.</p>
               <div class="field">
-                <label class="label">Client Name</label>
+                <label class="label">Till Name</label>
                 <div class="control">
                   <input
                     class="input"

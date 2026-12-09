@@ -8,7 +8,7 @@ Before writing something down, find its place here; before searching for somethi
 | File | Holds | Does not hold |
 |---|---|---|
 | `README.md` | What AVHBS is, status, quick start, links | rules, architecture details |
-| `CONTRIBUTING.md` | Process: branches, commits, checks, pull requests, reviews | how the code works |
+| `CONTRIBUTING.md` | Process: issues, branches, commits, checks, pull requests, reviews | how the code works |
 | `.github/CODEOWNERS` | Who reviews which paths | anything else |
 | `docs/architecture.md` | How the system works: message protocol, layers, data flow | the why (ADRs) |
 | `docs/glossary.md` | What the domain terms mean (account, user, booking, ...) | implementation details |

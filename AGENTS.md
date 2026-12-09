@@ -16,6 +16,7 @@ The Go backend lives in `backend/`, the Vue 3 frontend in `frontend/`; each has 
 
 - Never run `git commit` or `git push`, and never open a PR.
   A human reviews every AI-generated diff and commits it.
+- Create or change GitHub issues only when asked, and follow `CONTRIBUTING.md`, "Issues" (type, labels, title).
 - Keep changes minimal: touch only the files the task requires, and add no abstractions, config or error handling beyond what the task needs.
 - Ask before any action git cannot undo: applying migrations (there are no down migrations), changing or deleting data in a database, deleting untracked or ignored files (e.g. `.env`), discarding uncommitted changes (`git reset --hard`, `git checkout --`, `git clean`), removing Docker volumes, and changes outside the repository.
 - Before suggesting a commit, run the checks of every area you changed (see that area's `AGENTS.md`) and report which checks ran and which were skipped.

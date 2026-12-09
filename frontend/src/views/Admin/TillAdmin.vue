@@ -1,5 +1,5 @@
 <template>
-<SettingsLayout area="system">
+<AdminLayout area="system">
   <h1 class="title">Client</h1>
   <h2 class="subtitle">Einstellungen dieses Geräts</h2>
   <div class="field">
@@ -8,7 +8,7 @@
       <input
         class="input"
         type="text"
-        v-model="clientName"
+        v-model="tillName"
         placeholder="e.g. Bar, Kitchen"
       />
     </div>
@@ -16,7 +16,7 @@
   </div>
   <div class="field">
     <div class="control">
-      <button class="button is-primary" :disabled="!clientName.trim() || clientName.trim() == setting$.clientId" @click="save">
+      <button class="button is-primary" :disabled="!tillName.trim() || tillName.trim() == till$.tillName" @click="save">
         Save &amp; Reload
       </button>
     </div>
@@ -25,48 +25,48 @@
     <label class="label">Location</label>
     <div class="control">
       <div class="select">
-        <select :value="setting$.locationId" @change="setLocation">
+        <select :value="till$.locationId" @change="setLocation">
           <option v-for="loc in location$.all" :key="loc.id" :value="loc.id">{{ loc.name }}</option>
         </select>
       </div>
     </div>
     <p class="help">
       Only products visible at this location are shown. Card payments use the terminal of this location.
-      <span v-if="setting$.currentLocation && !setting$.currentTerminalId" class="has-text-warning">No terminal configured for this location.</span>
+      <span v-if="till$.currentLocation && !till$.currentCardReaderId" class="has-text-warning">No terminal configured for this location.</span>
     </p>
   </div>
-</SettingsLayout>
+</AdminLayout>
 </template>
 
 <script lang="ts">
-import SettingsLayout from '../../components/SettingsLayout.vue';
-import { useSettingStore } from '../../store/SettingStore';
+import AdminLayout from '../../components/AdminLayout.vue';
+import { useTillStore } from '../../store/TillStore';
 import { useLocationStore } from '../../store/LocationStore';
 
 export default {
   components: {
-    SettingsLayout,
+    AdminLayout,
   },
   data() {
-    const setting$ = useSettingStore();
+    const till$ = useTillStore();
     return {
-      clientName: setting$.clientId,
-      setting$,
+      tillName: till$.tillName,
+      till$,
       location$: useLocationStore(),
     };
   },
   methods: {
     save() {
-      const name = this.clientName.trim();
+      const name = this.tillName.trim();
       if (!name) return;
-      // Persisted by the SettingStore; the reload reconnects the socket with the new client id
-      this.setting$.clientId = name;
-      this.setting$.$persist(); // write to localStorage before reloading
+      // Persisted by the TillStore; the reload reconnects the socket with the new client ID
+      this.till$.tillName = name;
+      this.till$.$persist(); // write to localStorage before reloading
       location.reload();
     },
     setLocation(e: Event) {
       // Takes effect immediately, no reload needed
-      this.setting$.locationId = parseInt((e.target as HTMLSelectElement).value);
+      this.till$.locationId = parseInt((e.target as HTMLSelectElement).value);
     },
   },
 };

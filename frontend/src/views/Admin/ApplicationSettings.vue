@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { ref, computed, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
-import SettingsLayout from '../../components/SettingsLayout.vue';
+import AdminLayout from '../../components/AdminLayout.vue';
 import { useSettingStore } from '../../store/SettingStore';
 import Buttons from '../../composables/elements/Buttons.vue';
 import Button from '../../composables/elements/Button.vue';
@@ -81,7 +81,7 @@ function changeIcon(e: Event){
 
 <template>
 
-<SettingsLayout area="system">
+<AdminLayout area="system">
 
 <template v-if="section === 'company'">
   <h1 class="title">Company Settings</h1>
@@ -231,7 +231,7 @@ function changeIcon(e: Event){
 
 </template>
 
-</SettingsLayout>
+</AdminLayout>
 
 
 

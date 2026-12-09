@@ -1,35 +1,45 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { useUnitStore } from '../../store/UnitStore'
-import { useSocketStore } from '../../store/socketStore'
+import { CategoryType, CategoryTypeToString, StringToCategoryType } from '../../composables/category'
+import { useCategoryStore } from '../../store/CategoryStore'
 import Buttons from '../../composables/elements/Buttons.vue'
 import Button from '../../composables/elements/Button.vue'
+import { useSocketStore } from '../../store/socketStore'
 import ErrorModal from '../../components/ErrorModal.vue'
 
 const route = useRoute()
 const router = useRouter()
-const unit$ = useUnitStore()
 const socket$ = useSocketStore()
+const category$ = useCategoryStore()
 
-const isEdit = computed(() => !!route.params.unitId)
-const editId = computed(() => isEdit.value ? parseInt(route.params.unitId as string) : null)
+const categoryType = computed(() => StringToCategoryType[route.params.type as string])
+const typeLabel = computed(() => categoryType.value === CategoryType.ACCOUNT ? 'Account' : 'Produkt')
+const isEdit = computed(() => !!route.params.categoryId)
+const editId = computed(() => isEdit.value ? parseInt(route.params.categoryId as string) : null)
+const backRoute = computed(() => ({ name: 'CategoryAdmin', params: { type: CategoryTypeToString[categoryType.value] } }))
 
 const name = ref('')
+const iconName = ref('')
+const iconPreview = computed<[string, string]>(() => ['fas', iconName.value.trim() || 'circle-question'])
 
 const saveStatus = ref<'idle' | 'pending' | 'success' | 'error'>('idle')
-const errorModalVisible = ref(false)
-const currentError = ref<{ code: string, message: string, details?: string } | null>(null)
 
 let saveStartTime = 0
 let saveTimeoutId: number | null = null
 let mutationHandler: ((res: any) => void) | null = null
 let wsErrorHandler: ((err: any) => void) | null = null
 
+const errorModalVisible = ref(false)
+const currentError = ref<{ code: string, message: string, details?: string } | null>(null)
+
 onMounted(() => {
   if (isEdit.value && editId.value !== null) {
-    const unit = unit$.byId(editId.value)
-    if (unit) name.value = unit.name
+    const cat = category$.byId(editId.value)
+    if (cat) {
+      name.value = cat.title
+      iconName.value = Array.isArray(cat.icon) ? cat.icon[1] : (typeof cat.icon === 'string' ? cat.icon : '')
+    }
   }
 })
 
@@ -57,7 +67,7 @@ function save() {
   saveStartTime = Date.now()
 
   mutationHandler = (res: any) => {
-    if (res.table !== 'unit') return
+    if (res.table !== 'category') return
     if (isEdit.value && res.id !== editId.value) return
     cleanupSaveListeners()
 
@@ -65,7 +75,7 @@ function save() {
     window.setTimeout(() => {
       saveStatus.value = 'success'
       window.setTimeout(() => {
-        router.push({ name: 'UnitSettings' })
+        router.push(backRoute.value)
       }, 500)
     }, Math.max(0, 500 - elapsed))
   }
@@ -87,26 +97,52 @@ function save() {
   }, 5000)
 
   if (isEdit.value && editId.value !== null) {
-    socket$.updateUnit(editId.value, name.value.trim())
+    socket$.updateCategory({
+      id: editId.value,
+      name: name.value.trim(),
+      icon: ['fas', iconName.value.trim()],
+      type: CategoryTypeToString[categoryType.value]
+    })
   } else {
-    socket$.addUnit(name.value.trim())
+    socket$.addCategory({
+      name: name.value.trim(),
+      icon: ['fas', iconName.value.trim()],
+      type: CategoryTypeToString[categoryType.value]
+    })
   }
 }
 </script>
 
 <template>
-  <h1 class="title" v-if="isEdit">Einheit bearbeiten</h1>
-  <h1 class="title" v-else>Neue Einheit erstellen</h1>
+  <h1 class="title" v-if="isEdit">{{ typeLabel }}-Kategorie bearbeiten</h1>
+  <h1 class="title" v-else>Neue {{ typeLabel }}-Kategorie erstellen</h1>
 
   <div class="columns">
     <div class="column is-3">Name:</div>
     <div class="column">
       <p class="control has-icons-left">
-        <input type="text" class="input" v-model="name" placeholder="z.B. l, cl, Stück">
+        <input type="text" class="input" v-model="name" placeholder="Kategoriename">
         <span class="icon is-small is-left">
-          <icon :icon="['fas', 'ruler']" />
+          <icon :icon="['fas', 'tag']" />
         </span>
       </p>
+    </div>
+  </div>
+
+  <div class="columns">
+    <div class="column is-3">Icon:</div>
+    <div class="column">
+      <div class="is-flex is-align-items-center">
+        <div class="control has-icons-left">
+          <input type="text" class="input" v-model="iconName" placeholder="z.B. user, star, home">
+          <span class="icon is-small is-left">
+            <icon :icon="['fas', 'image']" />
+          </span>
+        </div>
+        <span class="ml-4 icon is-large" :class="iconName.trim() ? 'has-text-primary' : 'has-text-grey-light'">
+          <icon :icon="iconPreview" size="2x" />
+        </span>
+      </div>
     </div>
   </div>
 
@@ -116,7 +152,7 @@ function save() {
     <div class="column">
       <div class="is-flex is-align-items-center">
         <Buttons>
-          <Button :fa-icon="['fas', 'times']" icon-position="left" @click="router.push({ name: 'UnitSettings' })">
+          <Button :fa-icon="['fas', 'times']" icon-position="left" @click="router.push(backRoute)">
             Cancel
           </Button>
           <Button
@@ -124,7 +160,7 @@ function save() {
             @click="save"
             :fa-icon="['fas', 'save']"
             icon-position="right"
-            :disabled="saveStatus === 'pending' || !name.trim()"
+            :disabled="saveStatus === 'pending' || !name.trim() || !iconName.trim()"
           >
             {{ isEdit ? 'Speichern' : 'Erstellen' }}
           </Button>

@@ -39,7 +39,7 @@
   >
     <icon :icon="['fas', 'warning']" />
     {{ $t('transaction.allowanceExceeded') }} <br>
-    <router-link to="/payment">{{ $t('transaction.topUp') }}</router-link> {{ $t('transaction.orPayNow') }}
+    <router-link to="/top-up">{{ $t('transaction.topUp') }}</router-link> {{ $t('transaction.orPayNow') }}
   </Message>
 </template>
 

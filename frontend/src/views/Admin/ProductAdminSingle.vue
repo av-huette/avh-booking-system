@@ -24,7 +24,7 @@
     <div class="columns">
     <div class="column is-3">
       Category: 
-      <router-link :to="{name: 'CategorySettings', params: { type: 'product' }}" class="tag">
+      <router-link :to="{name: 'CategoryAdmin', params: { type: 'product' }}" class="tag">
         <icon :icon="['fas', 'gear']" title="Category Settings"/>
       </router-link>
     </div>
@@ -47,7 +47,7 @@
   <div class="columns">
     <div class="column is-3">
       Produktgruppe:
-      <router-link :to="{ name: 'ProductGroupSettings' }" class="tag">
+      <router-link :to="{ name: 'ProductGroupAdmin' }" class="tag">
         <icon :icon="['fas', 'gear']" title="Produktgruppen-Einstellungen"/>
       </router-link>
     </div>
@@ -71,7 +71,7 @@
   <div class="columns">
     <div class="column is-3">
       Size and Unit:
-      <router-link :to="{ name: 'UnitSettings' }" class="tag">
+      <router-link :to="{ name: 'UnitAdmin' }" class="tag">
         <icon :icon="['fas', 'gear']" title="Unit Settings"/>
       </router-link>
     </div>
@@ -106,7 +106,7 @@
   <div class="columns">
     <div class="column is-3">
       Vat:
-      <router-link :to="{ name: 'VatSettings' }" class="tag">
+      <router-link :to="{ name: 'VatAdmin' }" class="tag">
         <icon :icon="['fas', 'gear']" title="Vat Settings"/>
       </router-link>
     </div>
@@ -308,7 +308,7 @@ export default {
         window.setTimeout(() => {
           this.saveStatus = 'success';
           window.setTimeout(() => {
-            this.$router.push({ name: 'ProductSettings' });
+            this.$router.push({ name: 'ProductAdmin' });
           }, 500);
         }, Math.max(0, 500 - elapsed));
       };

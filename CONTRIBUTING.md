@@ -31,7 +31,8 @@ It applies to everyone, whether you write the code yourself or with a coding age
 | `duplicate` | Closed as a duplicate of another issue. |
 | `dependencies` | Set by Dependabot. |
 
-- Whoever opens an issue gives it its labels and the milestone of the release it is meant for; an issue opened by someone else is triaged by a code owner.
+- Whoever opens an issue gives it its labels and a milestone; an issue opened by someone else is triaged by a code owner.
+  The milestone is the release the issue is meant for (e.g. `3.0.0`, the first production release of version 3), or `3.x` for version 3 when no release is decided yet; an issue without a milestone hasn't been triaged.
 - Every open issue is on the [project board](https://github.com/orgs/av-huette/projects/2), in one of these columns:
 
 | Status | Meaning | Set |

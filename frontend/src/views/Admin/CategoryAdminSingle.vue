@@ -37,7 +37,7 @@ onMounted(() => {
   if (isEdit.value && editId.value !== null) {
     const cat = category$.byId(editId.value)
     if (cat) {
-      name.value = cat.title
+      name.value = cat.name
       iconName.value = Array.isArray(cat.icon) ? cat.icon[1] : (typeof cat.icon === 'string' ? cat.icon : '')
     }
   }

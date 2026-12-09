@@ -3,7 +3,7 @@
   <Buttons>
     <Button
     class="is-warning"
-    @click="$emit('cancelOrder')"
+    @click="$emit('discardCart')"
     :title="$t('transaction.discardCartTooltip')"
     :fa-icon="['fas', 'trash']"
     icon-position="left"
@@ -12,7 +12,7 @@
     </Button>
 
     <Button
-    v-if="!cart$.isOverdrawn"
+    v-if="!cart$.exceedsMaxDebt"
     class="is-primary"
     @click="checkoutOrder"
     :title="$t('transaction.bookNowTooltip')"
@@ -23,7 +23,7 @@
     </Button>
 
     <Button
-    v-if="cart$.isOverdrawn"
+    v-if="cart$.exceedsMaxDebt"
     class="is-danger"
     :title="$t('transaction.payNowTooltip')"
     :fa-icon="['fas', 'coins']"
@@ -35,7 +35,7 @@
 
   <Message
   class="is-danger hint"
-  v-if="cart$.isOverdrawn" 
+  v-if="cart$.exceedsMaxDebt" 
   >
     <icon :icon="['fas', 'warning']" />
     {{ $t('transaction.allowanceExceeded') }} <br>
@@ -73,18 +73,18 @@ export default{
   },
   methods: {
     checkoutOrder(){
-      // One booking per account, containing only its own cart contents
+      // One booking per account, containing only its own cart items
       this.account$.selected.forEach((account) => {
-        const contents = this.cart$.cartContents.filter((cont) => cont.account.id == account.id);
+        const contents = this.cart$.cartItems.filter((cont) => cont.account.id == account.id);
         if (contents.length == 0) { return }
         this.booking$.addBooking(contents, account, 0)
       })
-      this.$emit('cancelOrder')
+      this.$emit('discardCart')
       // ToDo: this
     }
   },
   emits: {
-    cancelOrder: null
+    discardCart: null
   }
 }
 </script>

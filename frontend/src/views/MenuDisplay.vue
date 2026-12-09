@@ -31,7 +31,7 @@ const byName = (a: Product, b: Product) => a.name.localeCompare(b.name)
 
 const sections = computed(() => {
   return [...category$.productCategories]
-    .sort((a, b) => a.title.localeCompare(b.title))
+    .sort((a, b) => a.name.localeCompare(b.name))
     .map((category: Category) => {
       const products = activeProducts.value.filter(prod => prod.category == category.id)
       const ungrouped = products
@@ -61,7 +61,7 @@ const sections = computed(() => {
     <section v-for="{ category, ungrouped, groups } in sections" :key="category.id" class="menu-category">
       <h1 class="title is-2">
         <span v-if="category.icon" class="icon mr-3"><icon :icon="category.icon" /></span>
-        <span>{{ category.title }}</span>
+        <span>{{ category.name }}</span>
       </h1>
 
       <div class="menu-columns">

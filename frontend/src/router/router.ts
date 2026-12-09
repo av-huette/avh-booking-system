@@ -49,7 +49,7 @@ const routes = [
   { name: 'TillAdmin', path: '/admin/till', component: TillAdmin},
   { name: 'Orders', path: '/orders/', component: OrderView},
   { name: 'MenuDisplay', path: '/display', component: MenuDisplay, meta: { fullscreen: true } },
-  { path: '/admin/application', redirect: { name: 'ApplicationSettings', params: { section: 'company' } } },
+  { path: '/admin/application', redirect: { name: 'ApplicationSettings', params: { section: 'organization' } } },
   { name: 'ApplicationSettings', path: '/admin/application/:section', component: ApplicationSettings}
 ]
 

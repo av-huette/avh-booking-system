@@ -10,7 +10,7 @@
       <button v-if="!allowEdit" class="button is-small is-ghost receipt-btn" @click.stop="showReceiptModal = true" :title="$t('transaction.showReceipt', 'Kassenbon anzeigen')">
           <span class="icon"><icon :icon="['fas', 'receipt']" /></span>
         </button>
-        <button v-if="accounts.length > 0 && allowEdit" class="delete" @click="cancelOrder" :title="$t('transaction.discardCartTooltip')"></button>
+        <button v-if="accounts.length > 0 && allowEdit" class="delete" @click="discardCart" :title="$t('transaction.discardCartTooltip')"></button>
     </div>
 
     <div :class="showOrderDetails ? 'showDetails' : ''" class="message-body fixed-grid has-3-cols">
@@ -18,7 +18,7 @@
 
       <CartList  :allowEdit="allowEdit" :contents="contents" :accounts="accounts" />
       <CartSums :totals="totals" :categoryTotals="categoryTotals" v-if="accounts.length > 0"/>
-      <CartControl v-if="allowEdit && accounts.length > 0" @cancelOrder="cancelOrder"/>
+      <CartControl v-if="allowEdit && accounts.length > 0" @discardCart="discardCart"/>
     </div>
     <div :class="showOrderDetails ? 'showDetails' : ''" class="order-ripped-teaser"> </div>
   </article>
@@ -127,7 +127,7 @@
 <script lang="ts" setup>
 import type { BookingTotals } from '../../composables/booking';
 import { Account } from '../../composables/account.ts';
-import type { CartContent } from '../../composables/cartContent.ts';
+import type { CartItem } from '../../composables/cartItem.ts';
 import type { CategoryTotals } from '../../store/CartStore';
 import { computed } from 'vue';
 
@@ -135,7 +135,7 @@ const props = defineProps<{
   totals: BookingTotals,
   categoryTotals?: CategoryTotals[],
   accounts: Account[],
-  contents: CartContent[],
+  contents: CartItem[],
   allowEdit: boolean,
   timestamp?: string,
   bookingId?: number,
@@ -197,13 +197,13 @@ export default {
     toggleOrderDetails(){
       this.showOrderDetails = !this.showOrderDetails;
     },
-    cancelOrder(){
+    discardCart(){
       this.account$.unselect();
-      this.cart$.cartContents = [];
+      this.cart$.cartItems = [];
     },
     checkoutOrder(){
       alert("new Order received");
-      this.cancelOrder();
+      this.discardCart();
     }
   }
 }

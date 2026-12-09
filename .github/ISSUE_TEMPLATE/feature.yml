@@ -1,0 +1,29 @@
+name: Feature
+description: New behavior, or a change to how something is meant to work.
+type: Feature
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Give the issue a title in imperative mood, e.g. "Export monthly DATEV booking batch".
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is missing or hard today, and for whom (e.g. a member at the till, a user managing products).
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: How it should work.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How we know it is done.
+      placeholder: |
+        - [ ] ...

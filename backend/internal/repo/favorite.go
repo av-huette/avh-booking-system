@@ -7,13 +7,13 @@ import (
 	"github.com/jackc/pgx/v5"
 )
 
-// FavoritesStore provides database operations for Favorite entities.
-type FavoritesStore struct {
+// FavoriteStore provides database operations for Favorite entities.
+type FavoriteStore struct {
 	DB DBTx
 }
 
 // Get retrieves favorites based on the provided query specification.
-func (m *FavoritesStore) Get(ctx context.Context, query *Query) ([]models.Favorite, error) {
+func (m *FavoriteStore) Get(ctx context.Context, query *Query) ([]models.Favorite, error) {
 	stmt, args, err := buildSelectSQL(query)
 	if err != nil {
 		return nil, err
@@ -32,18 +32,18 @@ func (m *FavoritesStore) Get(ctx context.Context, query *Query) ([]models.Favori
 }
 
 // Insert adds a new favorite entry for an account and product.
-func (m *FavoritesStore) Insert(ctx context.Context, fav models.Favorite) error {
+func (m *FavoriteStore) Insert(ctx context.Context, fav models.Favorite) error {
 	query := `
-        INSERT INTO favorites (product, account, count)
+        INSERT INTO favorite (product, account, count)
         VALUES ($1, $2, $3)`
 	_, err := m.DB.Exec(ctx, query, fav.ProductID, fav.AccountID, fav.Count)
 	return err
 }
 
 // Update modifies the count of an existing favorite entry.
-func (m *FavoritesStore) Update(ctx context.Context, fav models.Favorite) error {
+func (m *FavoriteStore) Update(ctx context.Context, fav models.Favorite) error {
 	query := `
-        UPDATE favorites
+        UPDATE favorite
         SET count = $1
         WHERE product = $2 AND account = $3`
 	_, err := m.DB.Exec(ctx, query, fav.Count, fav.ProductID, fav.AccountID)
@@ -51,9 +51,9 @@ func (m *FavoritesStore) Update(ctx context.Context, fav models.Favorite) error 
 }
 
 // Delete removes a favorite entry by product ID and account ID.
-func (m *FavoritesStore) Delete(ctx context.Context, productID, accountID int) error {
+func (m *FavoriteStore) Delete(ctx context.Context, productID, accountID int) error {
 	query := `
-        DELETE FROM favorites
+        DELETE FROM favorite
         WHERE product = $1 AND account = $2`
 	_, err := m.DB.Exec(ctx, query, productID, accountID)
 	return err

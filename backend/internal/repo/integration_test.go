@@ -742,27 +742,27 @@ func TestDeleteRole(t *testing.T) {
 }
 
 // --------------------------------------------------
-// Rights
+// RolePermission
 // --------------------------------------------------
 
-func TestInsertRights(t *testing.T) {
-	store := &repo.RightsStore{DB: beginTx(t)}
-	id, err := store.Insert(context.Background(), models.CreateRights(1, "manage_orders", true))
+func TestInsertRolePermission(t *testing.T) {
+	store := &repo.RolePermissionStore{DB: beginTx(t)}
+	id, err := store.Insert(context.Background(), models.CreateRolePermission(1, "manage_orders", true))
 
 	require.NoError(t, err)
 	assert.NotZero(t, id)
 }
 
-func TestGetRights(t *testing.T) {
-	store := &repo.RightsStore{DB: beginTx(t)}
-	rights, err := store.Get(context.Background(), &repo.Query{Table: repo.TableRights})
+func TestGetRolePermission(t *testing.T) {
+	store := &repo.RolePermissionStore{DB: beginTx(t)}
+	rolePermissions, err := store.Get(context.Background(), &repo.Query{Table: repo.TableRolePermission})
 
 	require.NoError(t, err)
-	assert.Len(t, rights, 3)
+	assert.Len(t, rolePermissions, 3)
 }
 
-func TestGetRightsById(t *testing.T) {
-	store := &repo.RightsStore{DB: beginTx(t)}
+func TestGetRolePermissionById(t *testing.T) {
+	store := &repo.RolePermissionStore{DB: beginTx(t)}
 	r, err := store.GetByID(context.Background(), 1)
 
 	require.NoError(t, err)
@@ -773,16 +773,16 @@ func TestGetRightsById(t *testing.T) {
 	assert.True(t, r.Allowed)
 }
 
-func TestGetRightsByIdNotFound(t *testing.T) {
-	store := &repo.RightsStore{DB: beginTx(t)}
+func TestGetRolePermissionByIdNotFound(t *testing.T) {
+	store := &repo.RolePermissionStore{DB: beginTx(t)}
 	r, err := store.GetByID(context.Background(), 99999)
 
 	require.ErrorIs(t, err, database.ErrNoRecord)
 	assert.Nil(t, r)
 }
 
-func TestUpdateRights(t *testing.T) {
-	store := &repo.RightsStore{DB: beginTx(t)}
+func TestUpdateRolePermission(t *testing.T) {
+	store := &repo.RolePermissionStore{DB: beginTx(t)}
 	r, err := store.GetByID(context.Background(), 1)
 	require.NoError(t, err)
 
@@ -796,9 +796,9 @@ func TestUpdateRights(t *testing.T) {
 	assert.False(t, saved.Allowed)
 }
 
-func TestDeleteRights(t *testing.T) {
-	store := &repo.RightsStore{DB: beginTx(t)}
-	id, err := store.Insert(context.Background(), models.CreateRights(2, "temporary", true))
+func TestDeleteRolePermission(t *testing.T) {
+	store := &repo.RolePermissionStore{DB: beginTx(t)}
+	id, err := store.Insert(context.Background(), models.CreateRolePermission(2, "temporary", true))
 	require.NoError(t, err)
 
 	deletedID, err := store.Delete(context.Background(), id)
@@ -937,8 +937,8 @@ func TestUpdateUserOption(t *testing.T) {
 // Settings
 // --------------------------------------------------
 
-func TestGetAllSettingsFrontend(t *testing.T) {
-	store := &repo.SettingsStore{DB: beginTx(t), Table: repo.TableSettingsFrontend}
+func TestGetAllSettingFrontend(t *testing.T) {
+	store := &repo.SettingStore{DB: beginTx(t), Table: repo.TableSettingFrontend}
 	settings, err := store.GetAll(context.Background())
 
 	require.NoError(t, err)
@@ -946,7 +946,7 @@ func TestGetAllSettingsFrontend(t *testing.T) {
 }
 
 func TestGetSettingFrontend(t *testing.T) {
-	store := &repo.SettingsStore{DB: beginTx(t), Table: repo.TableSettingsFrontend}
+	store := &repo.SettingStore{DB: beginTx(t), Table: repo.TableSettingFrontend}
 	setting, err := store.Get(context.Background(), "theme")
 
 	require.NoError(t, err)
@@ -956,7 +956,7 @@ func TestGetSettingFrontend(t *testing.T) {
 }
 
 func TestGetSettingFrontendNotFound(t *testing.T) {
-	store := &repo.SettingsStore{DB: beginTx(t), Table: repo.TableSettingsFrontend}
+	store := &repo.SettingStore{DB: beginTx(t), Table: repo.TableSettingFrontend}
 	setting, err := store.Get(context.Background(), "nonexistent")
 
 	require.ErrorIs(t, err, database.ErrNoRecord)
@@ -964,14 +964,14 @@ func TestGetSettingFrontendNotFound(t *testing.T) {
 }
 
 func TestInsertSettingFrontend(t *testing.T) {
-	store := &repo.SettingsStore{DB: beginTx(t), Table: repo.TableSettingsFrontend}
+	store := &repo.SettingStore{DB: beginTx(t), Table: repo.TableSettingFrontend}
 	err := store.Insert(context.Background(), models.CreateSetting("sidebar_collapsed", "false"))
 
 	require.NoError(t, err)
 }
 
 func TestUpdateSettingFrontend(t *testing.T) {
-	store := &repo.SettingsStore{DB: beginTx(t), Table: repo.TableSettingsFrontend}
+	store := &repo.SettingStore{DB: beginTx(t), Table: repo.TableSettingFrontend}
 	err := store.Update(context.Background(), models.CreateSetting("theme", "light"))
 	require.NoError(t, err)
 
@@ -981,7 +981,7 @@ func TestUpdateSettingFrontend(t *testing.T) {
 }
 
 func TestDeleteSettingFrontend(t *testing.T) {
-	store := &repo.SettingsStore{DB: beginTx(t), Table: repo.TableSettingsFrontend}
+	store := &repo.SettingStore{DB: beginTx(t), Table: repo.TableSettingFrontend}
 	err := store.Delete(context.Background(), "theme")
 	require.NoError(t, err)
 
@@ -989,16 +989,16 @@ func TestDeleteSettingFrontend(t *testing.T) {
 	require.ErrorIs(t, err, database.ErrNoRecord)
 }
 
-func TestSettingsPaymentSmokeTest(t *testing.T) {
-	store := &repo.SettingsStore{DB: beginTx(t), Table: repo.TableSettingsPayment}
+func TestSettingPaymentSmokeTest(t *testing.T) {
+	store := &repo.SettingStore{DB: beginTx(t), Table: repo.TableSettingPayment}
 	settings, err := store.GetAll(context.Background())
 
 	require.NoError(t, err)
 	assert.Len(t, settings, 2)
 }
 
-func TestSettingsEmailSmokeTest(t *testing.T) {
-	store := &repo.SettingsStore{DB: beginTx(t), Table: repo.TableSettingsEmail}
+func TestSettingEmailSmokeTest(t *testing.T) {
+	store := &repo.SettingStore{DB: beginTx(t), Table: repo.TableSettingEmail}
 	settings, err := store.GetAll(context.Background())
 
 	require.NoError(t, err)
@@ -1010,7 +1010,7 @@ func TestSettingsEmailSmokeTest(t *testing.T) {
 // --------------------------------------------------
 
 func TestInsertFavorite(t *testing.T) {
-	store := &repo.FavoritesStore{DB: beginTx(t)}
+	store := &repo.FavoriteStore{DB: beginTx(t)}
 	fav := models.CreateFavorite(2, 1, 1)
 	err := store.Insert(context.Background(), fav)
 
@@ -1018,8 +1018,8 @@ func TestInsertFavorite(t *testing.T) {
 }
 
 func TestGetFavorites(t *testing.T) {
-	store := &repo.FavoritesStore{DB: beginTx(t)}
-	query := repo.Query{Table: repo.TableFavorites}
+	store := &repo.FavoriteStore{DB: beginTx(t)}
+	query := repo.Query{Table: repo.TableFavorite}
 	favorites, err := store.Get(context.Background(), &query)
 
 	require.NoError(t, err)
@@ -1027,9 +1027,9 @@ func TestGetFavorites(t *testing.T) {
 }
 
 func TestGetFavoritesByAccount(t *testing.T) {
-	store := &repo.FavoritesStore{DB: beginTx(t)}
+	store := &repo.FavoriteStore{DB: beginTx(t)}
 	query := repo.Query{
-		Table:  repo.TableFavorites,
+		Table:  repo.TableFavorite,
 		Filter: []repo.Filter{{Column: "account", Operator: repo.Eq, Value: "1"}},
 	}
 	favorites, err := store.Get(context.Background(), &query)
@@ -1042,13 +1042,13 @@ func TestGetFavoritesByAccount(t *testing.T) {
 }
 
 func TestUpdateFavorite(t *testing.T) {
-	store := &repo.FavoritesStore{DB: beginTx(t)}
+	store := &repo.FavoriteStore{DB: beginTx(t)}
 
 	err := store.Update(context.Background(), models.CreateFavorite(1, 1, 10))
 	require.NoError(t, err)
 
 	query := repo.Query{
-		Table: repo.TableFavorites,
+		Table: repo.TableFavorite,
 		Filter: []repo.Filter{
 			{Column: "product", Operator: repo.Eq, Value: "1"},
 			{Column: "account", Operator: repo.Eq, Value: "1"},
@@ -1061,13 +1061,13 @@ func TestUpdateFavorite(t *testing.T) {
 }
 
 func TestDeleteFavorite(t *testing.T) {
-	store := &repo.FavoritesStore{DB: beginTx(t)}
+	store := &repo.FavoriteStore{DB: beginTx(t)}
 	err := store.Delete(context.Background(), 1, 1)
 
 	require.NoError(t, err)
 
 	query := repo.Query{
-		Table: repo.TableFavorites,
+		Table: repo.TableFavorite,
 		Filter: []repo.Filter{
 			{Column: "product", Operator: repo.Eq, Value: "1"},
 			{Column: "account", Operator: repo.Eq, Value: "1"},
@@ -1136,30 +1136,30 @@ func TestInsertOrderAndReadBack(t *testing.T) {
 }
 
 // --------------------------------------------------
-// ProductOrder
+// OrderItem
 // --------------------------------------------------
 
-func TestInsertProductOrder(t *testing.T) {
-	store := &repo.ProductOrderStore{DB: beginTx(t)}
-	item := models.CreateProductOrder(1, 2, 1, 600)
+func TestInsertOrderItem(t *testing.T) {
+	store := &repo.OrderItemStore{DB: beginTx(t)}
+	item := models.CreateOrderItem(1, 2, 1, 600)
 	err := store.Insert(context.Background(), item)
 
 	require.NoError(t, err)
 }
 
-func TestGetProductOrders(t *testing.T) {
-	store := &repo.ProductOrderStore{DB: beginTx(t)}
-	query := repo.Query{Table: repo.TableProductOrder}
+func TestGetOrderItems(t *testing.T) {
+	store := &repo.OrderItemStore{DB: beginTx(t)}
+	query := repo.Query{Table: repo.TableOrderItem}
 	items, err := store.Get(context.Background(), &query)
 
 	require.NoError(t, err)
 	assert.Len(t, items, 3)
 }
 
-func TestGetProductOrdersByOrderID(t *testing.T) {
-	store := &repo.ProductOrderStore{DB: beginTx(t)}
+func TestGetOrderItemsByOrderID(t *testing.T) {
+	store := &repo.OrderItemStore{DB: beginTx(t)}
 	query := repo.Query{
-		Table:  repo.TableProductOrder,
+		Table:  repo.TableOrderItem,
 		Filter: []repo.Filter{{Column: "order_id", Operator: repo.Eq, Value: "1"}},
 	}
 	items, err := store.Get(context.Background(), &query)
@@ -1171,14 +1171,14 @@ func TestGetProductOrdersByOrderID(t *testing.T) {
 	}
 }
 
-func TestDeleteProductOrder(t *testing.T) {
-	store := &repo.ProductOrderStore{DB: beginTx(t)}
+func TestDeleteOrderItem(t *testing.T) {
+	store := &repo.OrderItemStore{DB: beginTx(t)}
 	err := store.Delete(context.Background(), 1, 1)
 
 	require.NoError(t, err)
 
 	query := repo.Query{
-		Table:  repo.TableProductOrder,
+		Table:  repo.TableOrderItem,
 		Filter: []repo.Filter{{Column: "order_id", Operator: repo.Eq, Value: "1"}},
 	}
 	items, err := store.Get(context.Background(), &query)

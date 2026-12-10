@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
 import { useUnitStore } from '../../store/UnitStore'
-import SettingsLayout from '../../components/SettingsLayout.vue'
+import AdminLayout from '../../components/AdminLayout.vue'
 
 const router = useRouter()
 const unit$ = useUnitStore()
 </script>
 
 <template>
-<SettingsLayout area="product">
+<AdminLayout area="product">
   <h1 class="title">Einheiten</h1>
 
   <div class="panel">
@@ -27,7 +27,7 @@ const unit$ = useUnitStore()
             <td class="has-text-right">
               <button
                 class="button is-small"
-                @click="router.push({ name: 'UnitSettingsEdit', params: { unitId: unit.id } })">
+                @click="router.push({ name: 'UnitAdminEdit', params: { unitId: unit.id } })">
                 <span class="icon is-small"><icon :icon="['fas', 'pen']" /></span>
               </button>
             </td>
@@ -39,7 +39,7 @@ const unit$ = useUnitStore()
           </tr>
           <tr>
             <td colspan="2" class="has-text-centered">
-              <button class="button" @click="router.push({ name: 'UnitSettingsAdd' })">
+              <button class="button" @click="router.push({ name: 'UnitAdminAdd' })">
                 <span class="icon"><icon :icon="['fas', 'plus']" /></span>
                 <span>Einheit hinzufügen</span>
               </button>
@@ -49,7 +49,7 @@ const unit$ = useUnitStore()
       </table>
     </div>
   </div>
-</SettingsLayout>
+</AdminLayout>
 </template>
 
 <style scoped>

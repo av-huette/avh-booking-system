@@ -1,4 +1,4 @@
-import type { CartContent } from './cartContent'
+import type { CartItem } from './cartItem'
 
 // ── TSE Placeholder-Konstanten ────────────────────────────────────────────────
 // Diese Werte müssen ersetzt werden, sobald die TSE-Tabelle im Backend vorliegt.
@@ -20,7 +20,7 @@ export interface VatGroupEntry {
   /** Bruttobetrag in Cent (Nettobetrag + Steuerbetrag) */
   grossCents: number
   /** Steuerbetrag in Cent (aus dem Brutto herausgerechnet: gross × rate/(100+rate)) */
-  taxCents: number
+  vatCents: number
   /** Nettobetrag in Cent — das ist der DSFinV-K "Nennwert" (NW_x) im QR-Code */
   netCents: number
 }
@@ -72,7 +72,7 @@ async function computeInterimSignature(input: string): Promise<string> {
 }
 
 export interface ReceiptInput {
-  products: CartContent[]
+  products: CartItem[]
   timestamp: string
   id?: number
 }
@@ -82,30 +82,30 @@ export interface ReceiptInput {
  * Gibt nur Gruppen zurück, die tatsächlich Umsatz haben.
  *
  * Hinweis zur Preisbasis: product.price ist der Bruttopreis (inkl. MwSt.).
- * CartContent.tax kann undefined sein (getVat()?.rate), wird dann als 0 % behandelt.
+ * CartItem.vatRate kann undefined sein (getVat()?.rate), wird dann als 0 % behandelt.
  */
-export function computeVatBreakdown(products: CartContent[]): VatGroupEntry[] {
-  // tax kann undefined sein → auf 0 normalisieren (Gruppe E)
-  const rates = products.map(p => p.tax ?? 0)
+export function computeVatBreakdown(products: CartItem[]): VatGroupEntry[] {
+  // vatRate kann undefined sein → auf 0 normalisieren (Gruppe E)
+  const rates = products.map(p => p.vatRate ?? 0)
   const rateToGroup = mapRatesToGroups(rates)
 
   const groups = new Map<VatGroup, VatGroupEntry>()
 
   for (const item of products) {
-    const taxRate   = item.tax ?? 0                           // Steuersatz in %, z.B. 19
+    const vatRate   = item.vatRate ?? 0                       // Steuersatz in %, z.B. 19
     const grossCents = item.price * item.quantity             // Brutto (inkl. MwSt.)
     // Steuer aus dem Bruttopreis herausrechnen: T = Brutto × rate / (100 + rate)
-    const taxCents  = Math.round(grossCents * (taxRate / (100 + taxRate)))
-    const netCents  = grossCents - taxCents                   // Netto (exkl. MwSt.)
-    const group     = rateToGroup.get(taxRate) ?? 'E'
+    const vatCents  = Math.round(grossCents * (vatRate / (100 + vatRate)))
+    const netCents  = grossCents - vatCents                   // Netto (exkl. MwSt.)
+    const group     = rateToGroup.get(vatRate) ?? 'E'
 
     const existing = groups.get(group)
     if (existing) {
       existing.grossCents += grossCents
-      existing.taxCents   += taxCents
+      existing.vatCents   += vatCents
       existing.netCents   += netCents
     } else {
-      groups.set(group, { group, rate: taxRate, grossCents, taxCents, netCents })
+      groups.set(group, { group, rate: vatRate, grossCents, vatCents, netCents })
     }
   }
 
@@ -187,13 +187,13 @@ export async function buildKassenbelegV1(receipt: ReceiptInput): Promise<string>
 // ─────────────────────────────────────────────────────────────────────────────
 
 export interface DigitalReceiptInput {
-  products: CartContent[]
+  products: CartItem[]
   timestamp: string
   id?: number
   /** Vollständige Kontonamen, z.B. ['Max Mustermann'] */
   accountNames?: string[]
-  /** Firmenname — setting$.get('compTitle'), Fallback '[Shopname]' */
-  shopName: string
+  /** Name der Organisation — setting$.get('organizationName'), Fallback '[Organisationsname]' */
+  organizationName: string
 }
 
 /**
@@ -215,7 +215,7 @@ export interface DigitalReceiptInput {
  *   Gesamt: [Brutto gesamt]
  */
 export function buildDigitalReceiptText(input: DigitalReceiptInput): string {
-  const { products, timestamp, id, accountNames, shopName } = input
+  const { products, timestamp, id, accountNames, organizationName } = input
 
   function eur(cents: number): string {
     return (cents / 100).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' })
@@ -229,7 +229,7 @@ export function buildDigitalReceiptText(input: DigitalReceiptInput): string {
   const lines: string[] = []
 
   // ── Kopf ───────────────────────────────────────────────────────────────────
-  lines.push(shopName)
+  lines.push(organizationName)
   lines.push(dateStr)
   if (id !== undefined) lines.push(`Nr.: ${id}`)
   if (accountNames?.length) lines.push(`Kto.: ${accountNames.join(', ')}`)
@@ -250,8 +250,8 @@ export function buildDigitalReceiptText(input: DigitalReceiptInput): string {
   const breakdown = computeVatBreakdown(products)
   if (breakdown.length > 0) {
     lines.push('')
-    for (const { group, rate, netCents, taxCents } of breakdown) {
-      lines.push(`${group} (${rate}%): Netto ${eur(netCents)}, MwSt. ${eur(taxCents)}`)
+    for (const { group, rate, netCents, vatCents } of breakdown) {
+      lines.push(`${group} (${rate}%): Netto ${eur(netCents)}, MwSt. ${eur(vatCents)}`)
     }
   }
 

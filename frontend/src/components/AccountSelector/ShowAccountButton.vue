@@ -98,7 +98,7 @@ export default {
   methods: {
     selectAccount(e: MouseEvent, account: Account) {
       this.changeSelectMode(e);
-      this.cart$.cartContents = [];
+      this.cart$.cartItems = [];
       if(this.selectMode == "single") {
         this.account$.select(account);
         return;

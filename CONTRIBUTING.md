@@ -87,7 +87,7 @@ A weekly vulnerability scan runs `govulncheck` and `npm audit` on `v3/main` and 
 - Before opening it, review the whole branch: are the commits consistent, are the conventions followed, and is documentation that mentions the change still correct?
   In Claude Code, the skill `review-branch` runs this review.
 - The description gives a short summary and a test plan: how a reviewer can check that the change works.
-  For a point-of-sale system that usually means walking through booking, payment and order views, not only tests.
+  For a point-of-sale system that usually means walking through booking, top-up and order views, not only tests.
   The pull request template (`.github/pull_request_template.md`) gives the structure and a checklist of the areas a change can affect.
 - Every pull request is reviewed by one of the code owners (see [`.github/CODEOWNERS`](.github/CODEOWNERS)).
 

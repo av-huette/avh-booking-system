@@ -17,10 +17,10 @@
       <span>{{ content.product.name }} ({{ content.product.size }} {{ content.product.getUnit()?.name }})</span>
       <span v-for="category in content.categories" class="tag category-tag">
         <span class="icon"><icon :icon="category.icon" /></span>
-        <span>{{ category.title }}</span>
+        <span>{{ category.name }}</span>
       </span>
     </td>
-    <td class="cell productTax has-text-right"><span>{{ content.tax }}%</span></td>
+    <td class="cell productVatRate has-text-right"><span>{{ content.vatRate }}%</span></td>
     <td class="cell productPrice has-text-right"><span>{{ $n(content.price / 100, 'currency') }}</span></td>
     <td class="cell productAmount has-text-right"><span>{{ $n(content.price * content.quantity / 100, 'currency') }}</span></td>
   </tr>
@@ -67,7 +67,7 @@
 </style>
 
 <script lang="ts">
-import { type CartRow } from '../../composables/cartContent';
+import { type CartRow } from '../../composables/cartItem';
 import { useCartStore } from '../../store/CartStore';
 import type { PropType } from 'vue';
 

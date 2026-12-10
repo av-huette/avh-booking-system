@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "rights.json",
-  "title": "Rights",
-  "description": "A permission of a role",
+  "$id": "rolePermission.json",
+  "title": "RolePermission",
+  "description": "A permission that a role grants or denies",
   "type": "object",
   "properties": {
     "id": {

@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
 import { useVatStore } from '../../store/VatStore'
-import SettingsLayout from '../../components/SettingsLayout.vue'
+import AdminLayout from '../../components/AdminLayout.vue'
 
 const router = useRouter()
 const vat$ = useVatStore()
 </script>
 
 <template>
-<SettingsLayout area="payment">
+<AdminLayout area="payment">
   <h1 class="title">Steuersätze</h1>
 
   <div class="panel">
@@ -27,7 +27,7 @@ const vat$ = useVatStore()
             <td class="has-text-right">
               <button
                 class="button is-small"
-                @click="router.push({ name: 'VatSettingsEdit', params: { vatId: vat.id } })">
+                @click="router.push({ name: 'VatAdminEdit', params: { vatId: vat.id } })">
                 <span class="icon is-small"><icon :icon="['fas', 'pen']" /></span>
               </button>
             </td>
@@ -39,7 +39,7 @@ const vat$ = useVatStore()
           </tr>
           <tr>
             <td colspan="2" class="has-text-centered">
-              <button class="button" @click="router.push({ name: 'VatSettingsAdd' })">
+              <button class="button" @click="router.push({ name: 'VatAdminAdd' })">
                 <span class="icon"><icon :icon="['fas', 'plus']" /></span>
                 <span>Steuersatz hinzufügen</span>
               </button>
@@ -49,7 +49,7 @@ const vat$ = useVatStore()
       </table>
     </div>
   </div>
-</SettingsLayout>
+</AdminLayout>
 </template>
 
 <style scoped>

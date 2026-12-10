@@ -1,7 +1,7 @@
 import {defineStore} from 'pinia'
 import { ProductVisibility} from '../composables/productVisibility'
 import { useSocketStore } from './socketStore';
-import { useSettingStore } from './SettingStore';
+import { useTillStore } from './TillStore';
 
 export const useProductVisibilityStore = defineStore('product_visibility', {
     state: () => {
@@ -24,9 +24,9 @@ export const useProductVisibilityStore = defineStore('product_visibility', {
             })
             return foundVis;
         },
-        // Without a locationId the location of this client is used
+        // Without a locationId the location of this till is used
         categoryIsVisible(categoryId: number, productId: number, locationId?: number | null): boolean{
-            const locId = locationId ?? useSettingStore().locationId;
+            const locId = locationId ?? useTillStore().locationId;
             return this.byProductId(productId).some((vis) => vis.categoryId == categoryId && vis.locationId == locId);
         },
         // True if the product is visible for at least one category at the given location

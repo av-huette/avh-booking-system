@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router'
 import { useProductGroupStore } from '../../store/ProductGroupStore'
 import { useSocketStore } from '../../store/socketStore'
 import ErrorModal from '../../components/ErrorModal.vue'
-import SettingsLayout from '../../components/SettingsLayout.vue'
+import AdminLayout from '../../components/AdminLayout.vue'
 
 const router = useRouter()
 const productGroup$ = useProductGroupStore()
@@ -69,7 +69,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-<SettingsLayout area="product">
+<AdminLayout area="product">
   <h1 class="title">Produktgruppen</h1>
 
   <div class="panel">
@@ -95,7 +95,7 @@ onBeforeUnmount(() => {
                 <button
                   class="button is-small"
                   :disabled="pendingDeleteId === group.id"
-                  @click="router.push({ name: 'ProductGroupSettingsEdit', params: { groupId: group.id } })">
+                  @click="router.push({ name: 'ProductGroupAdminEdit', params: { groupId: group.id } })">
                   <span class="icon is-small"><icon :icon="['fas', 'pen']" /></span>
                 </button>
                 <button
@@ -115,7 +115,7 @@ onBeforeUnmount(() => {
           </tr>
           <tr>
             <td colspan="2" class="has-text-centered">
-              <button class="button" @click="router.push({ name: 'ProductGroupSettingsAdd' })">
+              <button class="button" @click="router.push({ name: 'ProductGroupAdminAdd' })">
                 <span class="icon"><icon :icon="['fas', 'plus']" /></span>
                 <span>Produktgruppe hinzufügen</span>
               </button>
@@ -127,7 +127,7 @@ onBeforeUnmount(() => {
   </div>
 
   <ErrorModal v-model="errorModalVisible" :error="currentError" />
-</SettingsLayout>
+</AdminLayout>
 </template>
 
 <style scoped>

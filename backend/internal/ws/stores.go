@@ -22,7 +22,7 @@ type CategoryStore interface {
 	Delete(ctx context.Context, id int) (int, error)
 }
 
-type FavoritesStore interface {
+type FavoriteStore interface {
 	Get(ctx context.Context, q *repo.Query) ([]models.Favorite, error)
 	Insert(ctx context.Context, f models.Favorite) error
 	Update(ctx context.Context, f models.Favorite) error
@@ -55,9 +55,9 @@ type ProductGroupStore interface {
 	Delete(ctx context.Context, id int) (int, error)
 }
 
-type ProductOrderStore interface {
-	Get(ctx context.Context, q *repo.Query) ([]models.ProductOrder, error)
-	Insert(ctx context.Context, po models.ProductOrder) error
+type OrderItemStore interface {
+	Get(ctx context.Context, q *repo.Query) ([]models.OrderItem, error)
+	Insert(ctx context.Context, item models.OrderItem) error
 }
 
 type ProductVisibilityStore interface {
@@ -67,11 +67,11 @@ type ProductVisibilityStore interface {
 	Delete(ctx context.Context, id int) (int, error)
 }
 
-type RightsStore interface {
-	Get(ctx context.Context, q *repo.Query) ([]models.Rights, error)
-	GetByID(ctx context.Context, id int) (*models.Rights, error)
-	Insert(ctx context.Context, r models.Rights) (int, error)
-	Update(ctx context.Context, r models.Rights) (int, error)
+type RolePermissionStore interface {
+	Get(ctx context.Context, q *repo.Query) ([]models.RolePermission, error)
+	GetByID(ctx context.Context, id int) (*models.RolePermission, error)
+	Insert(ctx context.Context, r models.RolePermission) (int, error)
+	Update(ctx context.Context, r models.RolePermission) (int, error)
 	Delete(ctx context.Context, id int) (int, error)
 }
 
@@ -98,8 +98,8 @@ type ServiceSewobeStore interface {
 	Delete(ctx context.Context, id int) (int, error)
 }
 
-// SettingsStore is satisfied by *repo.SettingsStore for any of the three settings tables.
-type SettingsStore interface {
+// SettingStore is satisfied by *repo.SettingStore for any of the three settings tables.
+type SettingStore interface {
 	GetAll(ctx context.Context) ([]models.Setting, error)
 	Insert(ctx context.Context, s models.Setting) error
 	Update(ctx context.Context, s models.Setting) error
@@ -133,20 +133,20 @@ type VatStore interface {
 type Stores struct {
 	Account           AccountStore
 	Category          CategoryStore
-	Favorites         FavoritesStore
+	Favorite          FavoriteStore
 	Location          LocationStore
 	Order             OrderStore
 	Product           ProductStore
 	ProductGroup      ProductGroupStore
-	ProductOrder      ProductOrderStore
+	OrderItem         OrderItemStore
 	ProductVisibility ProductVisibilityStore
-	Rights            RightsStore
+	RolePermission    RolePermissionStore
 	Role              RoleStore
 	ServiceLink       ServiceLinkStore
 	ServiceSewobe     ServiceSewobeStore
-	SettingsFrontend  SettingsStore
-	SettingsPayment   SettingsStore
-	SettingsEmail     SettingsStore
+	SettingFrontend   SettingStore
+	SettingPayment    SettingStore
+	SettingEmail      SettingStore
 	Unit              UnitStore
 	User              UserStore
 	Vat               VatStore

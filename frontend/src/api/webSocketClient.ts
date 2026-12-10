@@ -12,7 +12,7 @@ import {useProductVisibilityStore} from "../store/ProductVisibilityStore.ts";
 import type { ProductVisibility } from "../composables/productVisibility.ts";
 import type { Unit } from "../composables/unit.ts";
 import type { Vat } from "../composables/vat.ts";
-import { useSettingStore } from "../store/SettingStore.ts";
+import { useTillStore } from "../store/TillStore.ts";
 import { Product } from "../composables/product.ts";
 import type { ProductGroup } from "../composables/productGroup.ts";
 
@@ -100,7 +100,8 @@ export class WebSocketClient {
 
     connect(): void {
         let url = this.url;
-        const clientId = useSettingStore().clientId;
+        // The till's name is its client ID
+        const clientId = useTillStore().tillName;
         if (clientId && clientId.length > 0) {
             url += "?id=" + clientId;
         }

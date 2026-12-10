@@ -39,8 +39,8 @@ func resultRows() map[repo.TableName]any {
 	productGroup.ID = 2
 	visibility := models.CreateProductVisibility(1, 1, 1)
 	visibility.ID = 1
-	rights := models.CreateRights(1, "booking", true)
-	rights.ID = 1
+	rolePermission := models.CreateRolePermission(1, "booking", true)
+	rolePermission.ID = 1
 	role := models.CreateRole("Admin")
 	role.ID = 1
 	sewobe := models.CreateServiceSewobe("key", "https://example.org")
@@ -51,26 +51,26 @@ func resultRows() map[repo.TableName]any {
 	user.ID = 1
 	vat := models.CreateVat(19)
 	vat.ID = 1
-	setting := models.CreateSetting("compTitle", "AVH")
+	setting := models.CreateSetting("organizationName", "AVH")
 
 	return map[repo.TableName]any{
 		repo.TableAccount:           account,
 		repo.TableAccountOption:     models.CreateAccountOption(1, "theme", "dark"),
 		repo.TableCategory:          category,
-		repo.TableFavorites:         models.CreateFavorite(1, 1, 3),
+		repo.TableFavorite:          models.CreateFavorite(1, 1, 3),
 		repo.TableLocation:          location,
 		repo.TableOrder:             order,
 		repo.TableProduct:           product,
 		repo.TableProductGroup:      productGroup,
-		repo.TableProductOrder:      models.CreateProductOrder(1, 1, 2, 250),
+		repo.TableOrderItem:         models.CreateOrderItem(1, 1, 2, 250),
 		repo.TableProductVisibility: visibility,
-		repo.TableRights:            rights,
+		repo.TableRolePermission:    rolePermission,
 		repo.TableRole:              role,
 		repo.TableServiceLink:       models.CreateServiceLink(42, 1, 1),
 		repo.TableServiceSewobe:     sewobe,
-		repo.TableSettingsEmail:     setting,
-		repo.TableSettingsFrontend:  setting,
-		repo.TableSettingsPayment:   setting,
+		repo.TableSettingEmail:      setting,
+		repo.TableSettingFrontend:   setting,
+		repo.TableSettingPayment:    setting,
 		repo.TableUnit:              unit,
 		repo.TableUser:              user,
 		repo.TableUserOption:        models.CreateUserOption(1, "language", "de"),

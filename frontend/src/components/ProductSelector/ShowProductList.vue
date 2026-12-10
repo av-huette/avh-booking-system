@@ -13,7 +13,7 @@
           <th>Location</th>
           <th>Price</th>
           <th>Vat</th>
-          <th v-show="hasEditProductRights">Actions</th>
+          <th v-show="hasEditProductPermission">Actions</th>
         </tr>
         <tr :class="product$.selected == product ? 'is-primary' : ''" v-for="product in products" @click="product$.select(product)">
           <td>{{ product.id }}</td>
@@ -26,7 +26,7 @@
               'is-warning':  product.getCategory()?.enabled === false
             }">
               <span class="icon"><icon :icon="product.getCategory()?.icon" /></span>
-              <span>{{ product.getCategory()?.title }}</span>
+              <span>{{ product.getCategory()?.name }}</span>
               <span v-if="!product.getCategory()?.enabled" class="icon"><icon :icon="['fas', 'eye-slash']" /></span>
             </button>
           </td>
@@ -37,7 +37,7 @@
             
             <button v-for="categoryId in visibility$.categoriesOf(product.id!)" class="tag">
               <span class="icon"><icon :icon="category$.byId(categoryId)?.icon"/></span>
-              <span>{{ category$.byId(categoryId)?.title }}</span>
+              <span>{{ category$.byId(categoryId)?.name }}</span>
             </button>
           </td>
           <td>
@@ -45,9 +45,9 @@
           </td>
           <td>{{$n(product.price / 100, 'currency')}}</td>
           <td>{{product.getVat()?.rate}}%</td>
-          <td v-show="hasEditProductRights">
+          <td v-show="hasEditProductPermission">
             <button class="tag">
-              <router-link :to="{ name: 'ProductSettingsSingle', params: { productId: product.id } }">
+              <router-link :to="{ name: 'ProductAdminSingle', params: { productId: product.id } }">
                 <span class="icon"><icon :icon="['fas', 'pen']"/></span>
               </router-link>
               </button>  
@@ -96,7 +96,7 @@ export default {
     }
   },
   computed: {
-    hasEditProductRights(){
+    hasEditProductPermission(){
       if(this.dev){
         console.warn("User has elevated privileges to edit products because you are running this in development environment")
         return true;

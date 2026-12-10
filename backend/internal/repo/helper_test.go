@@ -8,7 +8,6 @@ import (
 	"os"
 	"strings"
 	"testing"
-	"time"
 
 	"github.com/av-huette/avh-booking-system/internal/config"
 	"github.com/av-huette/avh-booking-system/internal/database"
@@ -110,19 +109,8 @@ func tearDown() {
 	execQueries(queries)
 	logTearDown("Dropped tables")
 
-	// TODO: this is a workaround to close the dbPool as it is stuck in an endless loop
-	done := make(chan struct{})
-	go func() {
-		dbPool.Close()
-		close(done)
-	}()
-
-	select {
-	case <-done:
-		logTearDown("Database closed")
-	case <-time.After(5 * time.Second):
-		logTearDown("Database close timed out")
-	}
+	dbPool.Close()
+	logTearDown("Database closed")
 }
 
 func logSetup(msg string) {

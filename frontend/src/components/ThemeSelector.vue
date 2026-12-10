@@ -22,19 +22,13 @@
 </style>
 
 <script lang="ts">
-import { useThemeStore, type ThemeFlavor } from '../store/themeStore'
+import { useThemeStore, THEMES } from '../store/themeStore'
 
 export default {
   data() {
     return {
       theme$: useThemeStore(),
-      // ToDo: Get the available Themes from ThemeStore
-      themes: [
-        { key: 'catppuccin-latte',     label: 'Latte' },
-        { key: 'catppuccin-frappe',    label: 'Frappé' },
-        { key: 'catppuccin-macchiato', label: 'Macchiato' },
-        { key: 'catppuccin-mocha',     label: 'Mocha' },
-      ] as { key: ThemeFlavor, label: string }[]
+      themes: THEMES,
     }
   }
 }

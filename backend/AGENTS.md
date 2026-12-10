@@ -74,7 +74,7 @@ A new table needs all of these, in this order:
 
 ### WebSocket
 
-- Only `WritePump` writes to a connection; send through `Client.Send`.
+- Only `WritePump` writes to a connection; send through `Client.send()`, never `c.Send <-` directly, and never close `Send`: the hub may drop a client while its `ReadPump` is sending, and cancels it and closes its connection instead.
 - Build outgoing messages with the helpers in `internal/ws/conversion.go`; they validate against `schemas/message.json`.
 
 ### Repo layer and SQL

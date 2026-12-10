@@ -48,8 +48,9 @@ func (s *Service) ReadPump(c *Client) {
 
 		// Route
 		switch msg.Type {
-		case MsgTypeBroadcast:
-			c.Hub.Broadcast <- message
+		// Only the server sends these; a till's broadcast would reach every till without being saved.
+		case MsgTypeBroadcast, MsgTypePong, MsgTypeQueryResult, MsgTypeQueryResultList, MsgTypeMutationResult, MsgTypeError:
+			s.sendError(c, &WSError{Code: WSInvalidOperation, Message: "Message type " + msg.Type.String() + " is sent only by the server"})
 
 		case MsgTypePing:
 			b, wsErr := s.processPing(msg)

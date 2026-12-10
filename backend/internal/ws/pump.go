@@ -48,8 +48,9 @@ func (s *Service) ReadPump(c *Client) {
 
 		// Route
 		switch msg.Type {
-		case MsgTypeBroadcast:
-			c.Hub.Broadcast <- message
+		// Only the server sends these; a till's broadcast would reach every till without being saved.
+		case MsgTypeBroadcast, MsgTypePong, MsgTypeQueryResult, MsgTypeQueryResultList, MsgTypeMutationResult, MsgTypeError:
+			s.sendError(c, &WSError{Code: WSInvalidOperation, Message: "Message type " + msg.Type.String() + " is sent only by the server"})
 
 		case MsgTypePing:
 			b, wsErr := s.processPing(msg)
@@ -57,7 +58,7 @@ func (s *Service) ReadPump(c *Client) {
 				s.sendError(c, wsErr)
 				continue
 			}
-			c.Send <- b
+			c.send(b)
 
 		case MsgTypeQuery:
 			b, wsErr := s.processQuery(c.Ctx, msg)
@@ -65,7 +66,7 @@ func (s *Service) ReadPump(c *Client) {
 				s.sendError(c, wsErr)
 				continue
 			}
-			c.Send <- b
+			c.send(b)
 
 		case MsgTypeMutation:
 			mutation, wsErr := unmarshalInterface[Mutation](msg.Payload)
@@ -79,7 +80,7 @@ func (s *Service) ReadPump(c *Client) {
 				s.sendError(c, wsErr)
 				continue
 			}
-			c.Send <- response
+			c.send(response)
 
 			message, wsErr = s.prepareBroadcast(c.Ctx, mutation, id)
 			if wsErr != nil {
@@ -101,10 +102,14 @@ func (s *Service) ReadPump(c *Client) {
 func (s *Service) WritePump(c *Client) {
 	defer func() { _ = c.Conn.Close() }() // ReadPump may have closed it already
 
-	// Write errors are not handled yet: a broken connection ends ReadPump, and the hub then closes Send.
-	for msg := range c.Send {
-		_ = c.Conn.WriteMessage(websocket.TextMessage, msg)
+	// Write errors are not handled yet: a broken connection ends ReadPump, which cancels the client.
+	for {
+		select {
+		case msg := <-c.Send:
+			_ = c.Conn.WriteMessage(websocket.TextMessage, msg)
+		case <-c.Ctx.Done():
+			_ = c.Conn.WriteMessage(websocket.CloseMessage, websocket.FormatCloseMessage(websocket.CloseNormalClosure, ""))
+			return
+		}
 	}
-
-	_ = c.Conn.WriteMessage(websocket.CloseMessage, websocket.FormatCloseMessage(websocket.CloseNormalClosure, ""))
 }

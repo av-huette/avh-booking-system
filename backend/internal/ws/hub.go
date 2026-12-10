@@ -33,7 +33,6 @@ func (h *Hub) Run() {
 		case client := <-h.Unregister:
 			if _, ok := h.Clients[client]; ok {
 				delete(h.Clients, client)
-				close(client.Send)
 
 				h.log.Info("Client unregistered", slog.String("client_id", client.ID))
 
@@ -66,10 +65,12 @@ func (h *Hub) broadcastMessage(message []byte, exclude *Client) {
 		}
 	}
 
+	// Send is never closed, since ReadPump may still be sending to it; cancelling and closing the connection ends both pumps.
 	for _, client := range drop {
 		if _, ok := h.Clients[client]; ok {
 			delete(h.Clients, client)
-			close(client.Send)
+			client.Cancel()
+			_ = client.Conn.Close()
 		}
 	}
 }

@@ -73,5 +73,5 @@ func (s *Service) sendError(c *Client, wsErr *WSError) {
 		return
 	}
 
-	c.Send <- errBytes
+	c.send(errBytes)
 }

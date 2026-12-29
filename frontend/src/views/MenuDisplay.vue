@@ -7,19 +7,19 @@ import { useProductStore } from '../store/ProductStore'
 import { useProductVisibilityStore } from '../store/ProductVisibilityStore'
 import { useCategoryStore } from '../store/CategoryStore'
 import { useProductGroupStore } from '../store/ProductGroupStore'
-import { useSettingStore } from '../store/SettingStore'
+import { useTillStore } from '../store/TillStore'
 
 const product$ = useProductStore()
 const visibility$ = useProductVisibilityStore()
 const category$ = useCategoryStore()
 const productGroup$ = useProductGroupStore()
 
-const setting$ = useSettingStore()
+const till$ = useTillStore()
 
 // A product is active if it has at least one visibility (at the current location)
 const activeProductIds = computed(() => new Set(
   visibility$.visibilities
-    .filter(vis => setting$.locationId == null || vis.locationId == setting$.locationId)
+    .filter(vis => till$.locationId == null || vis.locationId == till$.locationId)
     .map(vis => vis.productId)
 ))
 
@@ -31,7 +31,7 @@ const byName = (a: Product, b: Product) => a.name.localeCompare(b.name)
 
 const sections = computed(() => {
   return [...category$.productCategories]
-    .sort((a, b) => a.title.localeCompare(b.title))
+    .sort((a, b) => a.name.localeCompare(b.name))
     .map((category: Category) => {
       const products = activeProducts.value.filter(prod => prod.category == category.id)
       const ungrouped = products
@@ -61,7 +61,7 @@ const sections = computed(() => {
     <section v-for="{ category, ungrouped, groups } in sections" :key="category.id" class="menu-category">
       <h1 class="title is-2">
         <span v-if="category.icon" class="icon mr-3"><icon :icon="category.icon" /></span>
-        <span>{{ category.title }}</span>
+        <span>{{ category.name }}</span>
       </h1>
 
       <div class="menu-columns">

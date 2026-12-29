@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { type CartContent } from '../composables/cartContent'
+import { type CartItem } from '../composables/cartItem'
 import { Product } from '../composables/product'
 import { useAccountStore } from './AccountStore'
 import type { BookingTotals } from '../composables/booking'
@@ -12,27 +12,27 @@ export interface CategoryTotals {
   totals: BookingTotals
 }
 
-function calcTotals(contents: CartContent[]): BookingTotals {
+function calcTotals(contents: CartItem[]): BookingTotals {
   let total = 0;
-  let tax = 0;
+  let vat = 0;
   contents.forEach((cont) => {
     let subTotal = cont.product.price * cont.quantity;
-    let subTax = subTotal*(cont.tax / 100);
+    let subVat = subTotal*(cont.vatRate / 100);
     total += subTotal;
-    tax += subTax;
+    vat += subVat;
   })
-  return [total, tax] as BookingTotals;
+  return [total, vat] as BookingTotals;
 }
 
 export const useCartStore = defineStore('cart', {
   state: () => {
     return {
-      cartContents: [] as CartContent[]
+      cartItems: [] as CartItem[]
     }
   },
   getters:{
     totalsForAccount(): (account: Account) => BookingTotals {
-      return (account: Account) => calcTotals(this.cartContents.filter((cont) => cont.account.id == account.id));
+      return (account: Account) => calcTotals(this.cartItems.filter((cont) => cont.account.id == account.id));
     },
     // Amount per account (of the first selected account)
     getTotals(): BookingTotals{
@@ -40,7 +40,7 @@ export const useCartStore = defineStore('cart', {
       if (account$.selected.length == 0) { return [0, 0] as BookingTotals }
       return this.totalsForAccount(account$.selected[0]);
     },
-    // All accounts of one category have the same cart contents, so one account represents the category
+    // All accounts of one category have the same cart items, so one account represents the category
     totalsByCategory(): CategoryTotals[] {
       const account$ = useAccountStore();
       const result: CategoryTotals[] = [];
@@ -56,7 +56,7 @@ export const useCartStore = defineStore('cart', {
       })
       return result;
     },
-    isOverdrawn(): Boolean{
+    exceedsMaxDebt(): Boolean{
       const account$ = useAccountStore();
       if (account$.selected.length > 1) {return false}
       return account$.selected[0].balance - this.totalsForAccount(account$.selected[0])[0] < (account$.selected[0].maxDebt * -1)
@@ -65,17 +65,17 @@ export const useCartStore = defineStore('cart', {
   actions: {
     addToCart(product: Product, accounts: Account[] = useAccountStore().selected){
       accounts.forEach((account) => {
-        let alreadySelected = this.cartContents.filter((cont) => cont.product.id == product.id && cont.account.id == account.id);
+        let alreadySelected = this.cartItems.filter((cont) => cont.product.id == product.id && cont.account.id == account.id);
         if (alreadySelected.length > 0){
           alreadySelected[0].quantity ++;
           return;
         }
-        let newCartContent = {product: product, account: account, quantity: 1, price: product.price, tax: product.getVat()?.rate} as CartContent;
-        this.cartContents.push(newCartContent);
+        let newCartItem = {product: product, account: account, quantity: 1, price: product.price, vatRate: product.getVat()?.rate} as CartItem;
+        this.cartItems.push(newCartItem);
       })
     },
     removeFromCart(product: Product){
-      this.cartContents = this.cartContents.filter((cont) => {
+      this.cartItems = this.cartItems.filter((cont) => {
         return cont.product != product
       })
     },
@@ -84,7 +84,7 @@ export const useCartStore = defineStore('cart', {
         this.removeFromCart(product);
         return;
       }
-      this.cartContents.forEach((cont) => {
+      this.cartItems.forEach((cont) => {
         if (cont.product == product) { cont.quantity = quantity }
       })
     },
@@ -94,11 +94,11 @@ export const useCartStore = defineStore('cart', {
       this.setQuantity(product, current + delta);
     },
     removeAccount(account: Account){
-      this.cartContents = this.cartContents.filter((cont) => cont.account.id != account.id);
+      this.cartItems = this.cartItems.filter((cont) => cont.account.id != account.id);
     },
     productCartQuantity(product: Product): number{
       let result = -1;
-      this.cartContents.forEach((cont) => {
+      this.cartItems.forEach((cont) => {
         if (cont.product != product){
           return;
         }

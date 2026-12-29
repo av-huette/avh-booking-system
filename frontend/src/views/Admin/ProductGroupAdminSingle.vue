@@ -73,7 +73,7 @@ function save() {
     window.setTimeout(() => {
       saveStatus.value = 'success'
       window.setTimeout(() => {
-        router.push({ name: 'ProductGroupSettings' })
+        router.push({ name: 'ProductGroupAdmin' })
       }, 500)
     }, Math.max(0, 500 - elapsed))
   }
@@ -147,7 +147,7 @@ function save() {
     <div class="column">
       <div class="is-flex is-align-items-center">
         <Buttons>
-          <Button :fa-icon="['fas', 'times']" icon-position="left" @click="router.push({ name: 'ProductGroupSettings' })">
+          <Button :fa-icon="['fas', 'times']" icon-position="left" @click="router.push({ name: 'ProductGroupAdmin' })">
             Cancel
           </Button>
           <Button

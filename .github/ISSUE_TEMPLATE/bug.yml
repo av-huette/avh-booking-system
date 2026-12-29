@@ -24,7 +24,7 @@ body:
     id: steps
     attributes:
       label: Steps to reproduce
-      description: Where it happens (e.g. the till or the settings) and the steps that lead to it.
+      description: Where it happens (e.g. the till or the administration) and the steps that lead to it.
       placeholder: |
         1. Open ...
         2. Click ...

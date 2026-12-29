@@ -93,7 +93,7 @@ function startSave() {
     window.setTimeout(() => {
       saveStatus.value = 'success'
       window.setTimeout(() => {
-        router.push({ name: 'AccountSettings' })
+        router.push({ name: 'AccountAdmin' })
       }, 500)
     }, Math.max(0, 500 - elapsed))
   }
@@ -196,8 +196,8 @@ function startSave() {
   <div class="columns">
     <div class="column is-3">
       Category:
-      <router-link :to="{ name: 'CategorySettings', params: { type: 'account' } }" class="tag">
-        <icon :icon="['fas', 'gear']" title="Category Settings"/>
+      <router-link :to="{ name: 'CategoryAdmin', params: { type: 'account' } }" class="tag">
+        <icon :icon="['fas', 'gear']" title="Categories"/>
       </router-link>
     </div>
     <div class="column">
@@ -205,7 +205,7 @@ function startSave() {
         <div class="select">
           <select v-model="account.category">
             <option v-for="category in category$.accountCategories" :value="category.id" class="has-icons-left">
-              {{ category.title }}
+              {{ category.name }}
             </option>
           </select>
           </div>
@@ -217,7 +217,7 @@ function startSave() {
   </div>
 
   <div class="columns">
-    <div class="column is-3">Max Debt Allowance:</div>
+    <div class="column is-3">Maximum Debt:</div>
     <div class="column">
       <p class="control has-icons-left">
         <input type="number" class="input" v-model="maxDebt" step="1">

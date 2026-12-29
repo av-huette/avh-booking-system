@@ -24,8 +24,8 @@
     <div class="columns">
     <div class="column is-3">
       Category: 
-      <router-link :to="{name: 'CategorySettings', params: { type: 'product' }}" class="tag">
-        <icon :icon="['fas', 'gear']" title="Category Settings"/>
+      <router-link :to="{name: 'CategoryAdmin', params: { type: 'product' }}" class="tag">
+        <icon :icon="['fas', 'gear']" title="Categories"/>
       </router-link>
     </div>
     <div class="column">
@@ -33,7 +33,7 @@
         <div class="select">
           <select v-model="product.category">
             <option v-for="category in category$.productCategories" :value="category.id" class="has-icons-left">
-              {{ category.title }}
+              {{ category.name }}
             </option>
           </select>
         </div>
@@ -47,8 +47,8 @@
   <div class="columns">
     <div class="column is-3">
       Produktgruppe:
-      <router-link :to="{ name: 'ProductGroupSettings' }" class="tag">
-        <icon :icon="['fas', 'gear']" title="Produktgruppen-Einstellungen"/>
+      <router-link :to="{ name: 'ProductGroupAdmin' }" class="tag">
+        <icon :icon="['fas', 'gear']" title="Produktgruppen"/>
       </router-link>
     </div>
     <div class="column">
@@ -71,8 +71,8 @@
   <div class="columns">
     <div class="column is-3">
       Size and Unit:
-      <router-link :to="{ name: 'UnitSettings' }" class="tag">
-        <icon :icon="['fas', 'gear']" title="Unit Settings"/>
+      <router-link :to="{ name: 'UnitAdmin' }" class="tag">
+        <icon :icon="['fas', 'gear']" title="Units"/>
       </router-link>
     </div>
       <div class="column is-1">
@@ -106,8 +106,8 @@
   <div class="columns">
     <div class="column is-3">
       Vat:
-      <router-link :to="{ name: 'VatSettings' }" class="tag">
-        <icon :icon="['fas', 'gear']" title="Vat Settings"/>
+      <router-link :to="{ name: 'VatAdmin' }" class="tag">
+        <icon :icon="['fas', 'gear']" title="VAT Rates"/>
       </router-link>
     </div>
     <div class="column is-3">
@@ -137,7 +137,7 @@
             <icon :icon="['fas', 'eye-slash']" v-if="!selectedCategoryIds.includes(category.id)"/>
           </div> 
           <input type="checkbox" :checked="selectedCategoryIds.includes(category.id)" @change="toggleVisibleCategory(category.id)" style="visibility:hidden; width:0;"/>
-          <span>{{ category.title }}</span>
+          <span>{{ category.name }}</span>
           <div class="icon is-small is-right">
             <icon :icon="category.icon" />
           </div>
@@ -308,7 +308,7 @@ export default {
         window.setTimeout(() => {
           this.saveStatus = 'success';
           window.setTimeout(() => {
-            this.$router.push({ name: 'ProductSettings' });
+            this.$router.push({ name: 'ProductAdmin' });
           }, 500);
         }, Math.max(0, 500 - elapsed));
       };

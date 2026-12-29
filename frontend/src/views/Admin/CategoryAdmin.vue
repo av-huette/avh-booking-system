@@ -6,7 +6,7 @@ import { CategoryType, CategoryTypeToString, StringToCategoryType, type Category
 import { useSocketStore } from '../../store/socketStore'
 import ToggleSwitch from '../../composables/elements/ToggleSwitch.vue'
 import ErrorModal from '../../components/ErrorModal.vue'
-import SettingsLayout from '../../components/SettingsLayout.vue'
+import AdminLayout from '../../components/AdminLayout.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -23,7 +23,7 @@ const errorModalVisible = ref(false)
 const currentError = ref<{ code: string, message: string, details?: string } | null>(null)
 
 function editCategory(categoryId: number, type: string) {
-  router.push({ name: 'CategorySettingsSingleEdit', params: { type, categoryId } })
+  router.push({ name: 'CategoryAdminSingleEdit', params: { type, categoryId } })
 }
 
 function toggleEnabled(cat: Category) {
@@ -57,7 +57,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-<SettingsLayout :area="isAccount ? 'account' : 'product'">
+<AdminLayout :area="isAccount ? 'account' : 'product'">
   <h1 class="title">{{ typeLabel }}-Kategorien</h1>
 
   <div class="panel">
@@ -90,7 +90,7 @@ onBeforeUnmount(() => {
             <td>
               <span class="tag is-medium">
                 <span class="icon is-small"><icon :icon="cat.icon" /></span>
-                <span>{{ cat.title }}</span>
+                <span>{{ cat.name }}</span>
               </span>
             </td>
             <td class="has-text-right">
@@ -106,7 +106,7 @@ onBeforeUnmount(() => {
           </tr>
           <tr>
             <td colspan="3" class="has-text-centered">
-              <button class="button" @click="router.push({ name: 'CategorySettingsAdd', params: { type: CategoryTypeToString[categoryType] } })">
+              <button class="button" @click="router.push({ name: 'CategoryAdminAdd', params: { type: CategoryTypeToString[categoryType] } })">
                 <span class="icon"><icon :icon="['fas', 'plus']" /></span>
                 <span>{{ typeLabel }} Kategorie hinzufügen</span>
               </button>
@@ -118,7 +118,7 @@ onBeforeUnmount(() => {
   </div>
 
   <ErrorModal v-model="errorModalVisible" :error="currentError" />
-</SettingsLayout>
+</AdminLayout>
 </template>
 
 <style scoped>

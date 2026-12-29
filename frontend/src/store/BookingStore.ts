@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { Booking } from '../composables/booking';
-import type { CartContent } from '../composables/cartContent';
+import type { CartItem } from '../composables/cartItem';
 import type { BookingType } from '../composables/booking';
 import type { Account } from '../composables/account';
 
@@ -12,10 +12,10 @@ export const useBookingStore = defineStore('booking', {
     }
   },
   actions:{
-    addBooking(cartContent: CartContent[], account: Account, type: BookingType, reference?: Booking){
+    addBooking(cartItems: CartItem[], account: Account, type: BookingType, reference?: Booking){
       const timestamp = new Date(Date.now()).toISOString();
       let newBooking = new Booking({
-        products: cartContent,
+        products: cartItems,
         account: account,
         timestamp: timestamp,
         type: type,

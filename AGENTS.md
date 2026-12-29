@@ -1,6 +1,6 @@
 # AVHBS Agent Instructions
 
-AVH Booking System (AVHBS) is a point-of-sale system for a club.
+AVH Booking System (AVHBS) is a point-of-sale system for organizations, such as associations.
 The Go backend lives in `backend/`, the Vue 3 frontend in `frontend/`; each has its own `AGENTS.md` with stack-specific rules and commands.
 
 ## Architecture
@@ -10,7 +10,7 @@ The Go backend lives in `backend/`, the Vue 3 frontend in `frontend/`; each has 
 - Changing a message means changing the schema in `schemas/`, the backend (`internal/ws`) and the frontend (`webSocketClient.ts`, stores, composables) in the same change.
 - Money is an integer number of cents on both sides, never a float (why: `docs/adr/0005-money-as-integer-cents.md`).
 - How the system works is described in `docs/architecture.md`; the domain terms are defined in `docs/glossary.md`.
-  A user (who logs in) is not an account (which holds a member's balance).
+  A user (who logs in) is not an account (which holds a person's balance).
 
 ## Rules
 

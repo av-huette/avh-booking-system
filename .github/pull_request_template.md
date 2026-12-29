@@ -36,7 +36,7 @@ Mention related pull requests and the order to merge them.
 <!--
 How a reviewer can check that it works.
 The checks that ran and the ones you skipped, with the reason (CONTRIBUTING.md, "Checks").
-For a change the till shows: the walk through booking, payment and order views.
+For a change the till shows: the walk through booking, top-up and order views.
 -->
 
 ## Checklist

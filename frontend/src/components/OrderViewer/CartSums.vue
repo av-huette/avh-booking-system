@@ -15,13 +15,13 @@ const props = defineProps<{
     <p class="cartSum">
       <span class="tag category-tag">
         <span class="icon"><icon :icon="catTotals.category?.icon" /></span>
-        <span>{{ catTotals.category?.title }}</span>
+        <span>{{ catTotals.category?.name }}</span>
       </span>
       <span class="accountCount">{{ catTotals.accountCount }} × {{ $t('booking.accounts') }}</span>
       {{ $t('transaction.sum') }}:
       <span>{{ $n(catTotals.totals[0] / 100, 'currency') }}</span>
     </p>
-    <p class="cartTax">
+    <p class="cartVat">
       {{ $t('transaction.partVat') }}:
       <span>{{ $n(catTotals.totals[1] / 100, 'currency') }}</span>
     </p>
@@ -32,7 +32,7 @@ const props = defineProps<{
   {{ $t('transaction.sum') }}:
   <span>{{ $n(totals[0] / 100, 'currency') }}</span>
 </p>
-<p class="cartTax">
+<p class="cartVat">
   {{ $t('transaction.partVat') }}:
   <span>{{ $n(totals[1] / 100, 'currency') }}</span>
 </p>
@@ -59,7 +59,7 @@ const props = defineProps<{
     /* color: hsl(var(--bulma-primary-h), var(--bulma-primary-s), var(--bulma-primary-l)); */
   }
 }
-.cartTax{
+.cartVat{
   font-size:.8rem;
   text-align: right;
   /* opacity: 0.65; */

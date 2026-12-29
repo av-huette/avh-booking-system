@@ -5,15 +5,15 @@
         <div class="columns is-centered">
           <div class="column is-4">
             <div class="box">
-              <h1 class="title">Client Setup</h1>
-              <p class="subtitle">Set a name for this terminal and choose its location.</p>
+              <h1 class="title">Till Setup</h1>
+              <p class="subtitle">Set a name for this till and choose its location.</p>
               <div class="field">
-                <label class="label">Client Name</label>
+                <label class="label">Till Name</label>
                 <div class="control">
                   <input
                     class="input"
                     type="text"
-                    v-model="locationName"
+                    v-model="tillName"
                     placeholder="e.g. Bar, Kitchen"
                     @keyup.enter="save"
                   />
@@ -46,36 +46,36 @@
 </template>
 
 <script lang="ts">
-import { useSettingStore } from '../store/SettingStore';
+import { useTillStore } from '../store/TillStore';
 import { useLocationStore } from '../store/LocationStore';
 import { useSocketStore } from '../store/socketStore';
 
 export default {
   data() {
-    const setting$ = useSettingStore();
+    const till$ = useTillStore();
     return {
-      locationName: setting$.clientId,
-      locationId: setting$.locationId as number | null,
-      setting$,
+      tillName: till$.tillName,
+      locationId: till$.locationId as number | null,
+      till$,
       location$: useLocationStore(),
     };
   },
   computed: {
     canSave(): boolean {
-      return this.locationName.trim() != '' && this.locationId != null;
+      return this.tillName.trim() != '' && this.locationId != null;
     },
   },
   mounted() {
-    // The socket connects without a client id until setup is done; the backend accepts this.
+    // The socket connects without a client ID (the till's name) until setup is done; the backend accepts this.
     useSocketStore().queryLocations();
   },
   methods: {
     save() {
       if (!this.canSave) return;
-      this.setting$.clientId = this.locationName.trim();
-      this.setting$.locationId = this.locationId;
-      this.setting$.$persist(); // write to localStorage before reloading
-      // Reload so that the socket reconnects with the new client id and all data is loaded
+      this.till$.tillName = this.tillName.trim();
+      this.till$.locationId = this.locationId;
+      this.till$.$persist(); // write to localStorage before reloading
+      // Reload so that the socket reconnects with the new client ID and all data is loaded
       location.reload();
     },
   },

@@ -10,7 +10,7 @@
           <icon class="" :icon="['fas', 'user-secret']" /><span>{{ account$.selected[0].nickname }}</span>
           <icon class="" :icon="['fas', 'user']" /><span>{{ account$.selected[0].firstName }}</span>
           <icon class="" :icon="['fas', 'id-card']" /><span>{{ account$.selected[0].lastName }}</span>
-          <icon class="" :icon="categoryIcon" /><span>{{ category$.byId(account$.selected[0].category)?.title }}</span>
+          <icon class="" :icon="categoryIcon" /><span>{{ category$.byId(account$.selected[0].category)?.name }}</span>
         </div>
         <div class="balance-area">
           <span>Balance</span><br>
@@ -24,7 +24,7 @@
         </Button>
 
         <Button class="is-success" :fa-icon="['fas', 'coins']" icon-position="right">
-          Pay now
+          Top up
         </Button>
       </Buttons>
     </div>
@@ -53,7 +53,7 @@
         </button>
         <button class="button is-skeleton">
           <span class="icon"><icon :icon="['fas', 'coins']"/></span>
-          <span>Pay Now</span>
+          <span>Top Up</span>
         </button>
       </div>
     </div>

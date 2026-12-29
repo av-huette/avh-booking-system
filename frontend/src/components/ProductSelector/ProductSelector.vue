@@ -13,7 +13,7 @@
     <button class="tag is-hoverable" :class="selectedCategory == 0 ? 'is-primary' : ''" @click="selectCategory(0)">{{ $t('all') }}</button>
     <button v-for="category in categories" class="tag is-hoverable" :class="selectedCategory == category.id ? 'is-primary' : ''" @click="selectCategory(category.id)">
       <span class="icon"><icon :icon="category.icon"/></span>
-      <span>{{ category.title }}</span>
+      <span>{{ category.name }}</span>
     </button>
   </div>
   <hr>

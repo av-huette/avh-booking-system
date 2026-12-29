@@ -16,7 +16,7 @@ Not covered: new WebSocket message types (root `AGENTS.md`).
 
 ## Steps
 
-1. **Clarify the change:** its kind (table below), the table and columns with types, nullability and keys, and whether it is edited in the settings; ask if unclear.
+1. **Clarify the change:** its kind (table below), the table and columns with types, nullability and keys, and whether it is edited in the administration; ask if unclear.
 2. **Find what exists:** `git grep -n -i` for the table, column (snake_case and camelCase) and entity names over `backend/`, `schemas/` and `frontend/src/`.
    Complete a partly done change instead of duplicating it.
 3. **Make the change** at the places of its kind, in checklist order.

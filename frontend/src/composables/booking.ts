@@ -1,4 +1,4 @@
-import { type CartContent } from "./cartContent";
+import { type CartItem } from "./cartItem";
 import { Account } from "./account";
 
 export const BookingType = {
@@ -9,12 +9,12 @@ export const BookingType = {
 } as const;
 export type BookingType = (typeof BookingType)[keyof typeof BookingType];
 
-export type BookingTotals = [total: number, tax: number];
+export type BookingTotals = [total: number, vat: number];
 
 
 export interface Booking {
   id: number,
-  products: CartContent[],
+  products: CartItem[],
   account: Account,
   timestamp: string,
   type: BookingType,
@@ -33,14 +33,14 @@ export class Booking implements Booking{
 
   public getTotals(): BookingTotals{
     let total = 0;
-    let tax = 0;
+    let vat = 0;
 
     this.products.forEach((product) => {
       let subTotal = product.price * product.quantity;
-      let subTax = subTotal*(product.tax / 100);
+      let subVat = subTotal*(product.vatRate / 100);
       total += subTotal;
-      tax += subTax;
+      vat += subVat;
     })
-    return [total, tax] as BookingTotals;
+    return [total, vat] as BookingTotals;
   }
 }

@@ -1,14 +1,14 @@
 # AVH Booking System
 
-A point-of-sale system for the bar of a student association: members pay with their own account, several tills stay in sync, and German fiscal requirements are part of the design.
+A point-of-sale system for organizations, such as student associations or sailing clubs: everyone pays with their own account, several tills stay in sync, and German fiscal requirements are part of the design.
 
 > **Status:** version 3 is in development and not yet ready for production.
 
 ## What it is for
 
-AVHBS is meant for associations that run a bar for their members.
-Members have accounts with a balance and a credit limit, the tills book drinks and food onto these accounts, and the people running the bar manage products, prices and members.
-It is built for associations in German-speaking countries, with an English and a German interface, and with the German rules for cash registers in mind.
+AVHBS is meant for organizations that sell drinks and food, for example at their own bar.
+Each person has an account with a balance and a maximum debt, the tills book drinks and food onto these accounts, and the people running the bar manage products, prices and accounts.
+It is built for organizations in German-speaking countries, with an English and a German interface, and with the German rules for cash registers in mind.
 
 AVHBS was developed for the bar of the [Akademischer Verein Hütte e.V.](https://av-huette.de/) (AV Hütte).
 
@@ -69,4 +69,4 @@ Security problems: please report them privately, see [SECURITY.md](SECURITY.md).
 ## License
 
 AVHBS is free software under the [GNU Affero General Public License v3.0 or later](LICENSE).
-If you run a changed version for others, for example for the members of your association, the license asks you to offer them its source code.
+If you run a changed version for others, for example for the members of your organization, the license asks you to offer them its source code.

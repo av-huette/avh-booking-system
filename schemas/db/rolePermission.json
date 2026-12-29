@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "rolePermission.json",
+  "title": "RolePermission",
+  "description": "A permission that a role grants or denies",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer",
+      "description": "The unique ID"
+    },
+    "roleId": {
+      "type": "integer",
+      "description": "The ID of the role"
+    },
+    "permission": {
+      "type": "string",
+      "description": "The permission"
+    },
+    "allowed": {
+      "type": "boolean",
+      "description": "True, if the role has the permission"
+    }
+  },
+  "required": [
+    "roleId",
+    "permission",
+    "allowed"
+  ],
+  "additionalProperties": false
+}

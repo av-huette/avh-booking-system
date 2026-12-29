@@ -40,7 +40,7 @@ func main() {
 	}
 
 	db := stdlib.OpenDB(*connConfig)
-	defer db.Close()
+	defer func() { _ = db.Close() }()
 
 	if err := goose.SetDialect("postgres"); err != nil {
 		fmt.Fprintln(os.Stderr, err.Error())

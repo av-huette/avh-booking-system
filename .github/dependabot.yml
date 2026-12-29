@@ -1,0 +1,19 @@
+# Weekly version updates for v3.
+# GitHub reads this file only from the default branch (master), so a copy lives there;
+# target-branch sends the pull requests to v3/main.
+# The Docker images are not listed: their tags name only the major version, so every
+# rebuild already pulls the latest minor and patch release; majors are updated by hand.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: v3/main
+    schedule:
+      interval: weekly
+    # Propose a release only after it is a week old; compromised releases are usually pulled within days.
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ['*']
+        update-types: [minor, patch]

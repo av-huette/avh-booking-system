@@ -10,29 +10,30 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fortawesome/fontawesome-svg-core": "^6.7.2",
-    "@fortawesome/free-solid-svg-icons": "^6.7.2",
-    "@fortawesome/vue-fontawesome": "^3.0.8",
-    "@vueuse/core": "^13.6.0",
+    "@fortawesome/fontawesome-svg-core": "^7.3.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "@fortawesome/vue-fontawesome": "^3.3.3",
+    "@vue/devtools-api": "^8.2.1",
+    "@vueuse/core": "^15.1.0",
     "bulma": "^1.0.4",
     "canvas-confetti": "^1.9.3",
-    "json-schema-library": "^10.5.2",
-    "pinia": "^3.0.3",
+    "json-schema-library": "^11.6.16",
+    "pinia": "^4.1.0",
     "pinia-plugin-persistedstate": "^4.7.1",
     "qrcode": "^1.5.4",
     "vue": "^3.5.17",
     "vue-i18n": "^11.1.9",
-    "vue-router": "^4.5.1"
+    "vue-router": "^5.6.1"
   },
   "devDependencies": {
     "@types/canvas-confetti": "^1.9.0",
     "@types/node": "^24.1.0",
     "@types/qrcode": "^1.5.6",
     "@vitejs/plugin-vue": "^6.0.0",
-    "@vue/tsconfig": "^0.7.0",
+    "@vue/tsconfig": "^0.9.1",
     "sass": "^1.93.2",
-    "typescript": "~5.8.3",
-    "vite": "^7.0.0",
-    "vue-tsc": "^2.2.10"
+    "typescript": "~6.0.3",
+    "vite": "^8.4.2",
+    "vue-tsc": "^3.4.1"
   }
 }

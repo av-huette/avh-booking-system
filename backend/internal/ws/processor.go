@@ -53,8 +53,8 @@ func (s *Service) processQuery(ctx context.Context, message Message) ([]byte, *W
 		return processGetQuery(ctx, s, query, s.stores.Account.Get)
 	case repo.TableCategory:
 		return processGetQuery(ctx, s, query, s.stores.Category.Get)
-	case repo.TableFavorites:
-		return processGetQuery(ctx, s, query, s.stores.Favorites.Get)
+	case repo.TableFavorite:
+		return processGetQuery(ctx, s, query, s.stores.Favorite.Get)
 	case repo.TableLocation:
 		return processGetQuery(ctx, s, query, s.stores.Location.Get)
 	case repo.TableOrder:
@@ -63,24 +63,24 @@ func (s *Service) processQuery(ctx context.Context, message Message) ([]byte, *W
 		return processGetQuery(ctx, s, query, s.stores.Product.Get)
 	case repo.TableProductGroup:
 		return processGetQuery(ctx, s, query, s.stores.ProductGroup.Get)
-	case repo.TableProductOrder:
-		return processGetQuery(ctx, s, query, s.stores.ProductOrder.Get)
+	case repo.TableOrderItem:
+		return processGetQuery(ctx, s, query, s.stores.OrderItem.Get)
 	case repo.TableProductVisibility:
 		return processGetQuery(ctx, s, query, s.stores.ProductVisibility.Get)
-	case repo.TableRights:
-		return processGetQuery(ctx, s, query, s.stores.Rights.Get)
+	case repo.TableRolePermission:
+		return processGetQuery(ctx, s, query, s.stores.RolePermission.Get)
 	case repo.TableRole:
 		return processGetQuery(ctx, s, query, s.stores.Role.Get)
 	case repo.TableServiceLink:
 		return processGetQuery(ctx, s, query, s.stores.ServiceLink.Get)
 	case repo.TableServiceSewobe:
 		return processGetQuery(ctx, s, query, s.stores.ServiceSewobe.Get)
-	case repo.TableSettingsFrontend:
-		return processGetAllQuery(ctx, s, repo.TableSettingsFrontend, s.stores.SettingsFrontend.GetAll)
-	case repo.TableSettingsPayment:
-		return processGetAllQuery(ctx, s, repo.TableSettingsPayment, s.stores.SettingsPayment.GetAll)
-	case repo.TableSettingsEmail:
-		return processGetAllQuery(ctx, s, repo.TableSettingsEmail, s.stores.SettingsEmail.GetAll)
+	case repo.TableSettingFrontend:
+		return processGetAllQuery(ctx, s, repo.TableSettingFrontend, s.stores.SettingFrontend.GetAll)
+	case repo.TableSettingPayment:
+		return processGetAllQuery(ctx, s, repo.TableSettingPayment, s.stores.SettingPayment.GetAll)
+	case repo.TableSettingEmail:
+		return processGetAllQuery(ctx, s, repo.TableSettingEmail, s.stores.SettingEmail.GetAll)
 	case repo.TableUnit:
 		return processGetQuery(ctx, s, query, s.stores.Unit.Get)
 	case repo.TableUser:
@@ -104,8 +104,8 @@ func (s *Service) processMutation(ctx context.Context, mutation *Mutation) ([]by
 			return processInsert(ctx, s, mutation, s.stores.Account.Insert)
 		case repo.TableCategory:
 			return processInsert(ctx, s, mutation, s.stores.Category.Insert)
-		case repo.TableFavorites:
-			return processInsertNoReturn(ctx, s, mutation, 0, s.stores.Favorites.Insert)
+		case repo.TableFavorite:
+			return processInsertNoReturn(ctx, s, mutation, 0, s.stores.Favorite.Insert)
 		case repo.TableLocation:
 			return processInsert(ctx, s, mutation, s.stores.Location.Insert)
 		case repo.TableOrder:
@@ -114,24 +114,24 @@ func (s *Service) processMutation(ctx context.Context, mutation *Mutation) ([]by
 			return processInsert(ctx, s, mutation, s.stores.Product.Insert)
 		case repo.TableProductGroup:
 			return processInsert(ctx, s, mutation, s.stores.ProductGroup.Insert)
-		case repo.TableProductOrder:
-			return processInsertNoReturn(ctx, s, mutation, 0, s.stores.ProductOrder.Insert)
+		case repo.TableOrderItem:
+			return processInsertNoReturn(ctx, s, mutation, 0, s.stores.OrderItem.Insert)
 		case repo.TableProductVisibility:
 			return processInsert(ctx, s, mutation, s.stores.ProductVisibility.Insert)
-		case repo.TableRights:
-			return processInsert(ctx, s, mutation, s.stores.Rights.Insert)
+		case repo.TableRolePermission:
+			return processInsert(ctx, s, mutation, s.stores.RolePermission.Insert)
 		case repo.TableRole:
 			return processInsert(ctx, s, mutation, s.stores.Role.Insert)
 		case repo.TableServiceLink:
 			return processInsertNoReturn(ctx, s, mutation, 0, s.stores.ServiceLink.Insert)
 		case repo.TableServiceSewobe:
 			return processInsert(ctx, s, mutation, s.stores.ServiceSewobe.Insert)
-		case repo.TableSettingsFrontend:
-			return processInsertNoReturn(ctx, s, mutation, 0, s.stores.SettingsFrontend.Insert)
-		case repo.TableSettingsPayment:
-			return processInsertNoReturn(ctx, s, mutation, 0, s.stores.SettingsPayment.Insert)
-		case repo.TableSettingsEmail:
-			return processInsertNoReturn(ctx, s, mutation, 0, s.stores.SettingsEmail.Insert)
+		case repo.TableSettingFrontend:
+			return processInsertNoReturn(ctx, s, mutation, 0, s.stores.SettingFrontend.Insert)
+		case repo.TableSettingPayment:
+			return processInsertNoReturn(ctx, s, mutation, 0, s.stores.SettingPayment.Insert)
+		case repo.TableSettingEmail:
+			return processInsertNoReturn(ctx, s, mutation, 0, s.stores.SettingEmail.Insert)
 		case repo.TableUnit:
 			return processInsert(ctx, s, mutation, s.stores.Unit.Insert)
 		case repo.TableUser:
@@ -146,26 +146,26 @@ func (s *Service) processMutation(ctx context.Context, mutation *Mutation) ([]by
 			return processUpdate(ctx, s, mutation, "account_id", s.stores.Account.GetByID, s.stores.Account.Update)
 		case repo.TableCategory:
 			return processUpdate(ctx, s, mutation, "category_id", s.stores.Category.GetByID, s.stores.Category.Update)
-		case repo.TableFavorites:
-			return processUpdateNoReturn(ctx, s, mutation, 0, s.stores.Favorites.Update)
+		case repo.TableFavorite:
+			return processUpdateNoReturn(ctx, s, mutation, 0, s.stores.Favorite.Update)
 		case repo.TableProduct:
 			return processUpdate(ctx, s, mutation, "product_id", s.stores.Product.GetByID, s.stores.Product.Update)
 		case repo.TableProductGroup:
 			return processUpdate(ctx, s, mutation, "product_group_id", s.stores.ProductGroup.GetByID, s.stores.ProductGroup.Update)
-		case repo.TableRights:
-			return processUpdate(ctx, s, mutation, "rights_id", s.stores.Rights.GetByID, s.stores.Rights.Update)
+		case repo.TableRolePermission:
+			return processUpdate(ctx, s, mutation, "role_permission_id", s.stores.RolePermission.GetByID, s.stores.RolePermission.Update)
 		case repo.TableRole:
 			return processUpdate(ctx, s, mutation, "role_id", s.stores.Role.GetByID, s.stores.Role.Update)
 		case repo.TableServiceLink:
 			return processUpdateNoReturn(ctx, s, mutation, 0, s.stores.ServiceLink.Update)
 		case repo.TableServiceSewobe:
 			return processUpdate(ctx, s, mutation, "service_sewobe_id", s.stores.ServiceSewobe.GetByID, s.stores.ServiceSewobe.Update)
-		case repo.TableSettingsFrontend:
-			return processUpdateNoReturn(ctx, s, mutation, 0, s.stores.SettingsFrontend.Update)
-		case repo.TableSettingsPayment:
-			return processUpdateNoReturn(ctx, s, mutation, 0, s.stores.SettingsPayment.Update)
-		case repo.TableSettingsEmail:
-			return processUpdateNoReturn(ctx, s, mutation, 0, s.stores.SettingsEmail.Update)
+		case repo.TableSettingFrontend:
+			return processUpdateNoReturn(ctx, s, mutation, 0, s.stores.SettingFrontend.Update)
+		case repo.TableSettingPayment:
+			return processUpdateNoReturn(ctx, s, mutation, 0, s.stores.SettingPayment.Update)
+		case repo.TableSettingEmail:
+			return processUpdateNoReturn(ctx, s, mutation, 0, s.stores.SettingEmail.Update)
 		case repo.TableUnit:
 			return processUpdate(ctx, s, mutation, "unit_id", s.stores.Unit.GetByID, s.stores.Unit.Update)
 		case repo.TableUser:
@@ -184,8 +184,8 @@ func (s *Service) processMutation(ctx context.Context, mutation *Mutation) ([]by
 			return processDeleteByIntID(ctx, s, mutation, "product_group_id", s.stores.ProductGroup.Delete)
 		case repo.TableProductVisibility:
 			return processDeleteByIntID(ctx, s, mutation, "product_visibility_id", s.stores.ProductVisibility.Delete)
-		case repo.TableRights:
-			return processDeleteByIntID(ctx, s, mutation, "rights_id", s.stores.Rights.Delete)
+		case repo.TableRolePermission:
+			return processDeleteByIntID(ctx, s, mutation, "role_permission_id", s.stores.RolePermission.Delete)
 		case repo.TableRole:
 			return processDeleteByIntID(ctx, s, mutation, "role_id", s.stores.Role.Delete)
 		case repo.TableServiceLink:
@@ -204,12 +204,12 @@ func (s *Service) processMutation(ctx context.Context, mutation *Mutation) ([]by
 			return b, fid, wsErr
 		case repo.TableServiceSewobe:
 			return processDeleteByIntID(ctx, s, mutation, "service_sewobe_id", s.stores.ServiceSewobe.Delete)
-		case repo.TableSettingsFrontend:
-			return processDeleteByStringKey(ctx, s, mutation, "key", s.stores.SettingsFrontend.Delete)
-		case repo.TableSettingsPayment:
-			return processDeleteByStringKey(ctx, s, mutation, "key", s.stores.SettingsPayment.Delete)
-		case repo.TableSettingsEmail:
-			return processDeleteByStringKey(ctx, s, mutation, "key", s.stores.SettingsEmail.Delete)
+		case repo.TableSettingFrontend:
+			return processDeleteByStringKey(ctx, s, mutation, "key", s.stores.SettingFrontend.Delete)
+		case repo.TableSettingPayment:
+			return processDeleteByStringKey(ctx, s, mutation, "key", s.stores.SettingPayment.Delete)
+		case repo.TableSettingEmail:
+			return processDeleteByStringKey(ctx, s, mutation, "key", s.stores.SettingEmail.Delete)
 		case repo.TableUnit:
 			return processDeleteByIntID(ctx, s, mutation, "unit_id", s.stores.Unit.Delete)
 		case repo.TableUser:
@@ -237,8 +237,8 @@ func (s *Service) prepareBroadcast(ctx context.Context, mutation *Mutation, id i
 		}
 		return broadcastByID(ctx, s, repo.TableCategory, id, s.stores.Category.GetByID)
 
-	case repo.TableFavorites:
-		return broadcastList(ctx, s, repo.TableFavorites, s.stores.Favorites.Get)
+	case repo.TableFavorite:
+		return broadcastList(ctx, s, repo.TableFavorite, s.stores.Favorite.Get)
 
 	case repo.TableLocation:
 		return broadcastByID(ctx, s, repo.TableLocation, id, s.stores.Location.GetByID)
@@ -255,8 +255,8 @@ func (s *Service) prepareBroadcast(ctx context.Context, mutation *Mutation, id i
 		}
 		return broadcastByID(ctx, s, repo.TableProductGroup, id, s.stores.ProductGroup.GetByID)
 
-	case repo.TableProductOrder:
-		return broadcastList(ctx, s, repo.TableProductOrder, s.stores.ProductOrder.Get)
+	case repo.TableOrderItem:
+		return broadcastList(ctx, s, repo.TableOrderItem, s.stores.OrderItem.Get)
 
 	case repo.TableProductVisibility:
 		if mutation.Operation == repo.OpDelete {
@@ -264,11 +264,11 @@ func (s *Service) prepareBroadcast(ctx context.Context, mutation *Mutation, id i
 		}
 		return broadcastByID(ctx, s, repo.TableProductVisibility, id, s.stores.ProductVisibility.GetByID)
 
-	case repo.TableRights:
+	case repo.TableRolePermission:
 		if mutation.Operation == repo.OpDelete {
-			return broadcastList(ctx, s, repo.TableRights, s.stores.Rights.Get)
+			return broadcastList(ctx, s, repo.TableRolePermission, s.stores.RolePermission.Get)
 		}
-		return broadcastByID(ctx, s, repo.TableRights, id, s.stores.Rights.GetByID)
+		return broadcastByID(ctx, s, repo.TableRolePermission, id, s.stores.RolePermission.GetByID)
 
 	case repo.TableRole:
 		if mutation.Operation == repo.OpDelete {
@@ -285,14 +285,14 @@ func (s *Service) prepareBroadcast(ctx context.Context, mutation *Mutation, id i
 		}
 		return broadcastByID(ctx, s, repo.TableServiceSewobe, id, s.stores.ServiceSewobe.GetByID)
 
-	case repo.TableSettingsFrontend:
-		return broadcastGetAllList(ctx, s, repo.TableSettingsFrontend, s.stores.SettingsFrontend.GetAll)
+	case repo.TableSettingFrontend:
+		return broadcastGetAllList(ctx, s, repo.TableSettingFrontend, s.stores.SettingFrontend.GetAll)
 
-	case repo.TableSettingsPayment:
-		return broadcastGetAllList(ctx, s, repo.TableSettingsPayment, s.stores.SettingsPayment.GetAll)
+	case repo.TableSettingPayment:
+		return broadcastGetAllList(ctx, s, repo.TableSettingPayment, s.stores.SettingPayment.GetAll)
 
-	case repo.TableSettingsEmail:
-		return broadcastGetAllList(ctx, s, repo.TableSettingsEmail, s.stores.SettingsEmail.GetAll)
+	case repo.TableSettingEmail:
+		return broadcastGetAllList(ctx, s, repo.TableSettingEmail, s.stores.SettingEmail.GetAll)
 
 	case repo.TableUnit:
 		if mutation.Operation == repo.OpDelete {

@@ -1,20 +1,20 @@
 import { defineStore } from 'pinia'
 
-export type ThemeFlavor = 'catppuccin-latte' | 'catppuccin-frappe' | 'catppuccin-macchiato' | 'catppuccin-mocha'
+export const THEMES = [
+  { key: 'catppuccin-latte', label: 'Latte' },
+  { key: 'catppuccin-frappe', label: 'Frappé' },
+  { key: 'catppuccin-macchiato', label: 'Macchiato' },
+  { key: 'catppuccin-mocha', label: 'Mocha' },
+] as const
 
-const VALID_THEMES: ThemeFlavor[] = ['catppuccin-latte', 'catppuccin-frappe', 'catppuccin-macchiato', 'catppuccin-mocha']
+export type ThemeFlavor = typeof THEMES[number]['key']
 
 export const useThemeStore = defineStore('theme', {
   state: () => ({ currentTheme: 'catppuccin-mocha' as ThemeFlavor }),
   getters: {
     isDark(): boolean { return this.currentTheme !== 'catppuccin-latte' },
     label(): string {
-      return {
-        'catppuccin-latte': 'Latte',
-        'catppuccin-frappe': 'Frappé',
-        'catppuccin-macchiato': 'Macchiato',
-        'catppuccin-mocha': 'Mocha'
-      }[this.currentTheme]
+      return THEMES.find(t => t.key === this.currentTheme)?.label ?? ''
     }
   },
   actions: {
@@ -24,7 +24,7 @@ export const useThemeStore = defineStore('theme', {
       document.documentElement.setAttribute('data-bulma-theme', flavor === 'catppuccin-latte' ? 'light' : 'dark')
     },
     init() {
-      if (VALID_THEMES.includes(this.currentTheme)) {
+      if (THEMES.some(t => t.key === this.currentTheme)) {
         this.applyTheme(this.currentTheme)
         return
       }

@@ -79,6 +79,16 @@ func processUpdate[T any](ctx context.Context, s *Service, mutation *Mutation, i
 	if err != nil {
 		return nil, 0, &WSError{Code: WSBadInterface, Message: err.Error(), Details: "Could not marshal patch values"}
 	}
+	// The update is saved under the merged row's ID, so an id in the values must not point to another row.
+	var key struct {
+		ID *int `json:"id"`
+	}
+	if err := json.Unmarshal(patch, &key); err != nil {
+		return nil, 0, &WSError{Code: WSBadJSON, Message: err.Error(), Details: "Could not read the id in the values"}
+	}
+	if key.ID != nil && *key.ID != id {
+		return nil, 0, &WSError{Code: WSBadJSON, Message: "id in values differs from " + idField, Details: "Update must not change the row's ID"}
+	}
 	if err := json.Unmarshal(patch, current); err != nil {
 		return nil, 0, &WSError{Code: WSBadJSON, Message: err.Error(), Details: "Could not apply patch to " + string(mutation.Table)}
 	}

@@ -23,7 +23,7 @@
         {{ $t('menu.booking') }}
       </router-link>
 
-      <router-link class="navbar-item" to="/payment" @click="burgerActive = false">
+      <router-link class="navbar-item" to="/top-up" @click="burgerActive = false">
         {{ $t('menu.payment') }}
       </router-link>
 
@@ -41,10 +41,10 @@
         <a class="navbar-link" href="#">{{ $t('menu.settings.menuTitle') }}</a>
 
         <div class="navbar-dropdown">
-          <router-link to="/settings/products" class="navbar-item" @click="burgerActive = false">{{ $t('menu.settings.item') }}</router-link>
-          <router-link to="/settings/accounts" class="navbar-item" @click="burgerActive = false">{{ $t('menu.settings.account') }}</router-link>
-          <router-link to="/settings/payments" class="navbar-item" @click="burgerActive = false">{{ $t('menu.settings.payment') }}</router-link>
-          <router-link to="/settings/application" class="navbar-item" @click="burgerActive = false">{{ $t('menu.settings.system') }}</router-link>
+          <router-link to="/admin/products" class="navbar-item" @click="burgerActive = false">{{ $t('menu.settings.item') }}</router-link>
+          <router-link to="/admin/accounts" class="navbar-item" @click="burgerActive = false">{{ $t('menu.settings.account') }}</router-link>
+          <router-link to="/admin/payments" class="navbar-item" @click="burgerActive = false">{{ $t('menu.settings.payment') }}</router-link>
+          <router-link to="/admin/application" class="navbar-item" @click="burgerActive = false">{{ $t('menu.settings.system') }}</router-link>
         </div>
       </div>
     </div>

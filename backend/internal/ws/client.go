@@ -15,3 +15,11 @@ type Client struct {
 	Ctx    context.Context
 	Cancel context.CancelFunc
 }
+
+// send queues b for WritePump, or drops it once the client is cancelled, so a dropped client never blocks its sender.
+func (c *Client) send(b []byte) {
+	select {
+	case c.Send <- b:
+	case <-c.Ctx.Done():
+	}
+}

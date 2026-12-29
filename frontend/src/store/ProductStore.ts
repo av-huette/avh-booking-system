@@ -3,7 +3,7 @@ import {Product} from '../composables/product'
 import { useProductVisibilityStore } from './ProductVisibilityStore'
 import { useAccountStore } from './AccountStore'
 import { useCategoryStore } from './CategoryStore'
-import { useSettingStore } from './SettingStore'
+import { useTillStore } from './TillStore'
 
 export const useProductStore = defineStore('product', {
     state: () => {
@@ -18,7 +18,7 @@ export const useProductStore = defineStore('product', {
                 // Hide products whose category is disabled (unless all=true, e.g. in settings)
                 if (!all && !useCategoryStore().byId(prod.category)?.enabled) { return false }
                 // Hide products that are not visible at the location of this client (unless all=true)
-                if (!all && !useProductVisibilityStore().isVisibleAtLocation(prod.id ?? -1, useSettingStore().locationId)) { return false }
+                if (!all && !useProductVisibilityStore().isVisibleAtLocation(prod.id ?? -1, useTillStore().locationId)) { return false }
                 if (categoryId == 0) {return true}
                 return prod.category == categoryId
             });

@@ -1,6 +1,6 @@
 package models
 
-// Location represents a physical location of a booking system client.
+// Location is the physical place where a till stands.
 type Location struct {
 	ID   int    `json:"id" db:"location_id"`
 	Name string `json:"name" db:"name"`

@@ -1,26 +1,20 @@
 version: "2"
 
+run:
+  build-tags:
+    - integration
+
 linters:
-  default: fast
+  default: none
   enable:
     - bodyclose
     - contextcheck
     - errcheck
     - errchkjson
     - errorlint
-    - goconst
     - govet
     - ineffassign
     - sloglint
     - sqlclosecheck
     - staticcheck
     - unused
-    - wsl_v5
-  disable:
-    - depguard
-    - wsl
-  settings:
-    wsl_v5:
-      default: default
-      disable:
-        - assign

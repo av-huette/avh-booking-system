@@ -9,17 +9,19 @@ Cross-cutting rules are in the root `AGENTS.md`; the contribution process is in 
 go run ./cmd/server           # Run the server
 go run ./cmd/migrate status   # Show applied and pending migrations
 go run ./cmd/migrate up       # Apply pending migrations (ask first: there are no down migrations)
-go test ./...                 # Run the integration tests (need a database)
+go test ./...                 # Run the unit tests (no database needed)
 ```
 
 ## Checks
 
-Before suggesting a commit: `gofmt -l .` (must print nothing), `go vet ./...`, `go test ./...`.
-The tests are integration tests and need a running Postgres configured in `internal/repo/.env`; without one, report them as skipped.
+Before suggesting a commit, from the repository root: `make check-backend` (`gofmt`, `go vet`, `golangci-lint`, `go test`).
+It needs [`golangci-lint`](https://golangci-lint.run/docs/welcome/install/) 2.x.
+After changes to `internal/models`, `internal/repo` or `db/migrations`, also `make test-integration`: it starts a throwaway Postgres in Docker on port 5433, runs the integration tests against it and removes it; without Docker, report them as skipped.
+The integration tests carry the build tag `integration`; editors need `-tags=integration` in their gopls build flags to analyze them.
 
 ## Environment
 
-The server reads `.env` (template: `.env.template`); the integration tests read `internal/repo/.env`.
+The server reads `.env` (template: `.env.template`); the integration tests read the `DB_*` variables from the environment, or else from `internal/repo/.env`.
 Variables:
 
 - `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`
@@ -47,7 +49,8 @@ A new table needs all of these, in this order:
    Without `prepareBroadcast`, other clients never see changes.
 5. The table name in `schemas/db/_tableNames.json`; without it, the schema rejects every query.
    A result schema in `schemas/db/`, its case in both `schemas/sql/queryResult.json` and `queryResultList.json`, and a row in `internal/ws/schema_test.go`.
-6. The frontend side (`frontend/AGENTS.md`).
+6. Rows in `internal/repo/testdata/insert_test_data.sql` (referenced rows first) and store tests in `internal/repo/integration_test.go`.
+7. The frontend side (`frontend/AGENTS.md`).
 
 ## Rules
 
@@ -71,7 +74,7 @@ A new table needs all of these, in this order:
 
 ### WebSocket
 
-- Only `WritePump` writes to a connection; send through `Client.Send`.
+- Only `WritePump` writes to a connection; send through `Client.send()`, never `c.Send <-` directly, and never close `Send`: the hub may drop a client while its `ReadPump` is sending, and cancels it and closes its connection instead.
 - Build outgoing messages with the helpers in `internal/ws/conversion.go`; they validate against `schemas/message.json`.
 
 ### Repo layer and SQL
@@ -93,4 +96,4 @@ A new table needs all of these, in this order:
 ### Testing
 
 - Tests use testify and a real Postgres; no mocks, no mocking libraries, no testcontainers.
-  Don't assume a database in CI.
+  Only tests with the build tag `integration` may need a database; CI runs them with `make test-integration`, all other tests without a database.

@@ -1,0 +1,21 @@
+# Throwaway database for the integration tests, used by `make test-integration`.
+# Data lives in memory and is gone when the container stops; the credentials are for local tests only.
+name: avhbs-test
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: avhbs_test
+      POSTGRES_USER: avhbs_test
+      POSTGRES_PASSWORD: avhbs_test
+    ports:
+      - "127.0.0.1:5433:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      # Over TCP, so the temporary server during initialization does not count as ready.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U avhbs_test -d avhbs_test"]
+      interval: 1s
+      timeout: 5s
+      retries: 30

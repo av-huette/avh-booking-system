@@ -20,7 +20,7 @@ const pendingIds = ref<number[]>([])
 const errorModalVisible = ref(false)
 const currentError = ref<{ code: string, message: string, details?: string } | null>(null)
 
-const hasEditAccountRights = computed(() => {
+const hasEditAccountPermission = computed(() => {
   if (dev.value) {
     console.warn('User has elevated privileges to edit products because you are running this in development environment')
     return true
@@ -138,7 +138,7 @@ watch(() => props.accounts, (newList) => {
             Balance
           {{ sortedTo == "bal" ? "⯆" : "" }}</th>
           <th @click="sortFor('md')" class="has-text-right">
-            MaxDebt
+            Maximum Debt
           {{ sortedTo == "md" ? "⯆" : "" }}</th>
           <th @click="sortFor('cat')">
             Category
@@ -146,7 +146,7 @@ watch(() => props.accounts, (newList) => {
           <th @click="sortFor('create')">
             Created At
           {{ sortedTo == "create" ? "⯆" : "" }}</th>
-          <th v-show="hasEditAccountRights">Edit</th>
+          <th v-show="hasEditAccountPermission">Edit</th>
         </tr>
         <tr :class="account$.selected.includes(account) ? 'is-primary' : ''" v-for="account in accountsSorted" :key="account.id" @click="account$.select(account)">
           <td>{{ account.id }}</td>
@@ -175,14 +175,14 @@ watch(() => props.accounts, (newList) => {
               'is-warning':  account.getCategory()?.enabled === false
             }">
               <span class="icon"><icon :icon="account.getCategory()?.icon" /></span>
-              <span>{{ account.getCategory()?.title }}</span>
+              <span>{{ account.getCategory()?.name }}</span>
               <span v-if="!account.getCategory()?.enabled" class="icon"><icon :icon="['fas', 'eye-slash']"></icon></span>
             </button>  
           </td>
           <td>{{ new Date(account.createdAt!).toLocaleString() }}</td>
-          <td v-show="hasEditAccountRights">
+          <td v-show="hasEditAccountPermission">
             <button class="button">
-              <router-link :to="{ name: 'AccountSettingsSingle', params: { accountId: account.id } }">
+              <router-link :to="{ name: 'AccountAdminSingle', params: { accountId: account.id } }">
                 <span class="icon"><icon :icon="['fas', 'pen']"/></span>
               </router-link>
               </button>

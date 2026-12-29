@@ -27,5 +27,15 @@ python/
 
 .notes/
 
+# Claude Code: only the shared settings, hooks and skills are tracked
+.claude/*
+!.claude/settings.json
+!.claude/hooks/
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/review-branch/
+!.claude/skills/change-schema/
+
+.CLAUDE.md
 CLAUDE.md
-/frontend/CLAUDE.md
+./frontend/CLAUDE.md

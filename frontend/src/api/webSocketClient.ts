@@ -1,7 +1,6 @@
 import {useAccountStore} from "../store/AccountStore";
 import {compileSchema, draft07} from "json-schema-library";
-import type {SchemaNode} from "json-schema-library";
-import messageSchema from "@schemas/message.json";
+import type {JsonSchema, SchemaNode} from "json-schema-library";
 import {Account} from '../composables/account'
 import {useCategoryStore} from "../store/CategoryStore.ts";
 import {useProductGroupStore} from "../store/ProductGroupStore.ts";
@@ -14,9 +13,24 @@ import {useRightsStore} from "../store/RightsStore.ts";
 import type { ProductVisibility } from "../composables/productVisibility.ts";
 import type { Unit } from "../composables/unit.ts";
 import type { Vat } from "../composables/vat.ts";
-import { useSettingStore } from "../store/SettingStore.ts";
+import { useTillStore } from "../store/TillStore.ts";
 import { Product } from "../composables/product.ts";
 import type { ProductGroup } from "../composables/productGroup.ts";
+
+const schemaFiles = import.meta.glob<JsonSchema>("../../../schemas/**/*.json", {eager: true, import: "default"});
+
+// Compiles schemas/message.json together with all other schema files, so that payloads are validated too.
+// The files' $ids are bare file names, while their $refs are relative paths (e.g. "../db/unit.json").
+// The backend resolves those through the file locations; here every schema gets its path under one base URL as $id instead.
+function compileMessageSchema(): SchemaNode {
+    const base = "https://avhbs.local/schemas/";
+    const schemas = Object.entries(schemaFiles).map(([path, schema]) =>
+        ({...schema, $id: new URL(path.replace("../../../schemas/", ""), base).href}));
+    const message = schemas.find((schema) => schema.$id === base + "message.json")!;
+    const node = compileSchema(message, {drafts: [draft07]});
+    schemas.filter((schema) => schema !== message).forEach((schema) => node.addRemoteSchema(schema.$id, schema));
+    return node;
+}
 
 interface WebSocketClientOptions {
     reconnectInterval?: number;
@@ -80,14 +94,15 @@ export class WebSocketClient {
         this.ws = null;
         this.heartbeatTimer = null;
         this.lastPong = 0;
-        this.schema = compileSchema(messageSchema, {drafts: [draft07]});
+        this.schema = compileMessageSchema();
 
         this.connect();
     }
 
     connect(): void {
         let url = this.url;
-        const clientId = useSettingStore().clientId;
+        // The till's name is its client ID
+        const clientId = useTillStore().tillName;
         if (clientId && clientId.length > 0) {
             url += "?id=" + clientId;
         }

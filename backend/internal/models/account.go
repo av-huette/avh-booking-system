@@ -2,8 +2,8 @@ package models
 
 import "github.com/jackc/pgx/v5/pgtype"
 
-// Account represents a user account in the booking system.
-// It contains personal information, financial details, and account status.
+// Account is the account of a person who orders at a till, with a balance and a maximum debt.
+// It is not a user (who logs in).
 // The monetary fields (Balance and MaxDebt) represent the smallest currency unit (e.g., cents)
 type Account struct {
 	ID        int              `json:"id" db:"account_id"`

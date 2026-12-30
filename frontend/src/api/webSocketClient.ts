@@ -9,7 +9,10 @@ import {useVatStore} from "../store/VatStore.ts";
 import {useProductStore} from "../store/ProductStore.ts";
 import {useLocationStore} from "../store/LocationStore.ts";
 import {useProductVisibilityStore} from "../store/ProductVisibilityStore.ts";
-import {useRightsStore} from "../store/RightsStore.ts";
+import {useRoleStore} from "../store/RoleStore.ts";
+import {useRolePermissionStore} from "../store/RolePermissionStore.ts";
+import type { Role } from "../composables/role.ts";
+import type { RolePermission } from "../composables/rolePermission.ts";
 import type { ProductVisibility } from "../composables/productVisibility.ts";
 import type { Unit } from "../composables/unit.ts";
 import type { Vat } from "../composables/vat.ts";
@@ -211,8 +214,13 @@ export class WebSocketClient {
                             return;
                         }
 
-                        case 'rights': {
-                            useRightsStore().patchRights(result.data);
+                        case 'role': {
+                            useRoleStore().patchRoles(result.data);
+                            return;
+                        }
+
+                        case 'role_permission': {
+                            useRolePermissionStore().patchRolePermissions(result.data);
                             return;
                         }
 
@@ -277,6 +285,16 @@ export class WebSocketClient {
                         }
                         case 'product_group': {
                             useProductGroupStore().patchProductGroups([result.data as ProductGroup]);
+                            return;
+                        }
+                        case 'role': {
+                            const data = result.data as unknown as Role | Role[];
+                            useRoleStore().patchRoles(Array.isArray(data) ? data : [data]);
+                            return;
+                        }
+                        case 'role_permission': {
+                            const data = result.data as unknown as RolePermission | RolePermission[];
+                            useRolePermissionStore().patchRolePermissions(Array.isArray(data) ? data : [data]);
                             return;
                         }
                         case 'unit': {

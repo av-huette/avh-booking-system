@@ -17,7 +17,7 @@ function calcTotals(contents: CartItem[]): BookingTotals {
   let vat = 0;
   contents.forEach((cont) => {
     let subTotal = cont.product.price * cont.quantity;
-    let subVat = subTotal*(cont.vatRate / 100);
+    let subVat = subTotal - subTotal/(cont.vatRate + 100)*100;
     total += subTotal;
     vat += subVat;
   })

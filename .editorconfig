@@ -9,9 +9,11 @@ trim_trailing_whitespace = true
 [{*.go,Makefile}]
 indent_style = tab
 
-[*.{ts,vue}]
+# Matches frontend/.prettierrc.json.
+[frontend/**.{ts,vue,js,json,scss,css,html}]
 indent_style = space
 indent_size = 2
+max_line_length = 100
 
 [*.md]
 trim_trailing_whitespace = false

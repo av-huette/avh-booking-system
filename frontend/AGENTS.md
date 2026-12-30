@@ -8,6 +8,8 @@ Cross-cutting rules are in the root `AGENTS.md`; the contribution process is in 
 ```bash
 npm run dev      # Vite dev server (hot reload, no type check)
 npm run build    # Type-check (vue-tsc), then build
+npm run lint     # ESLint, then Prettier check (why: docs/adr/0007-frontend-linting-and-formatting.md)
+npm run format   # Format with Prettier
 ```
 
 ## Checks

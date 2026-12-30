@@ -73,7 +73,7 @@ import { useProductGroupStore } from '../../store/ProductGroupStore.ts';
 import { useProductVisibilityStore } from '../../store/ProductVisibilityStore';
 import { useLocationStore } from '../../store/LocationStore';
 import { useSettingStore } from '../../store/SettingStore';
-import { useRightsStore } from '../../store/RightsStore';
+import { useRolePermissionStore } from '../../store/RolePermissionStore';
 import type { Product } from '../../composables/product';
 import { useTillStore } from '../../store/TillStore.ts';
 
@@ -95,7 +95,7 @@ export default {
       visibility$: useProductVisibilityStore(),
       location$: useLocationStore(),
       setting$: useSettingStore(),
-      rights$: useRightsStore(),
+      rolePermission$: useRolePermissionStore(),
       selectedCategory: 0 as number,
       search: "" as string,
       showHidden: false as boolean,
@@ -125,7 +125,7 @@ export default {
       return this.all && this.show == 'list';
     },
     canSeeAllLocations(): boolean {
-      return this.rights$.canSeeAllLocations;
+      return this.rolePermission$.canSeeAllLocations;
     },
     effectiveLocationIds(): (number)[] {
       return this.canSeeAllLocations ? this.selectedLocationIds : [this.till$.currentLocation?.id ?? 0];

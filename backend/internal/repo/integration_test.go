@@ -1084,7 +1084,7 @@ func TestDeleteFavorite(t *testing.T) {
 
 func TestInsertOrder(t *testing.T) {
 	store := &repo.OrderStore{DB: beginTx(t)}
-	order := models.CreateOrder(1)
+	order := models.CreateOrder(1, 1)
 	id, err := store.Insert(context.Background(), order)
 
 	require.NoError(t, err)
@@ -1109,6 +1109,7 @@ func TestGetOrderById(t *testing.T) {
 	require.NotNil(t, order)
 	assert.Equal(t, orderID, order.ID)
 	assert.Equal(t, 1, order.AccountID)
+	assert.Equal(t, 1, order.LocationID)
 	assert.NotZero(t, order.CreatedAt)
 }
 
@@ -1122,7 +1123,7 @@ func TestGetOrderByIdNotFound(t *testing.T) {
 
 func TestInsertOrderAndReadBack(t *testing.T) {
 	store := &repo.OrderStore{DB: beginTx(t)}
-	order := models.CreateOrder(3)
+	order := models.CreateOrder(3, 2)
 
 	id, err := store.Insert(context.Background(), order)
 	require.NoError(t, err)
@@ -1132,6 +1133,7 @@ func TestInsertOrderAndReadBack(t *testing.T) {
 	require.NoError(t, err)
 	require.NotNil(t, saved)
 	assert.Equal(t, 3, saved.AccountID)
+	assert.Equal(t, 2, saved.LocationID)
 	assert.NotZero(t, saved.CreatedAt)
 }
 

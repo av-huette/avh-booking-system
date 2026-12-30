@@ -4,7 +4,7 @@
       <div style="position:absolute; z-index:-50; left:50%; transform: translateX(-50%); opacity:.6;">
         <img v-if="organizationLogo != null" :src="organizationLogo"></img>
       </div>
-    <OrderViewer :allowEdit="true" :accounts="account$.selected" :totals="cart$.getTotals" :categoryTotals="cart$.totalsByCategory" :contents="cart$.cartItems"/>
+    <OrderViewer :allowEdit="true" :accounts="account$.selected" :totals="cart$.getTotals" :categoryTotals="cart$.totalsByCategory" :contents="cart$.cartItems" :location-name="till$.currentLocation?.name"/>
 
     <!-- ToDo? Do this as a own component? -->
     <!-- Only visible on mobile -->
@@ -80,6 +80,7 @@ import OrderViewer from '../components/OrderViewer/OrderViewer.vue';
 import { useAccountStore } from '../store/AccountStore';
 import ProductSelector from '../components/ProductSelector/ProductSelector.vue';
 import { useSettingStore } from '../store/SettingStore';
+import { useTillStore } from '../store/TillStore';
 import { useCartStore } from '../store/CartStore';
 
   export default {
@@ -94,6 +95,7 @@ import { useCartStore } from '../store/CartStore';
         account$: useAccountStore(),
         setting$: useSettingStore(),
         cart$: useCartStore(),
+        till$: useTillStore(),
       }  
     },
     methods: {

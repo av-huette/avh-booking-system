@@ -2,15 +2,18 @@
 import { ref, computed, watch, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useBookingStore } from '../store/BookingStore'
+import { useLocationStore } from '../store/LocationStore'
 import OrderViewer from '../components/OrderViewer/OrderViewer.vue'
 import OrderFilterBar from '../components/OrderFilter/OrderFilterBar.vue'
 
 const booking$ = useBookingStore()
+const location$ = useLocationStore()
 const route = useRoute()
 const router = useRouter()
 
 // Filter state
 const filterAccountId = ref<number | null>(null)
+const filterLocationId = ref<number | null>(null) // null = all locations
 const filterDateFrom = ref('')
 const filterDateTo = ref('')
 
@@ -44,6 +47,9 @@ const filteredBookings = computed(() => {
       if (!matches) return false
     }
 
+    // Location filter
+    if (filterLocationId.value !== null && booking.locationId !== filterLocationId.value) return false
+
     // Date from — include from start of that day (local time)
     if (filterDateFrom.value) {
       const from = new Date(filterDateFrom.value + 'T00:00:00')
@@ -70,9 +76,11 @@ const filteredBookings = computed(() => {
 
   <OrderFilterBar
     :account-id="filterAccountId"
+    :location-id="filterLocationId"
     :date-from="filterDateFrom"
     :date-to="filterDateTo"
     @update:account-id="filterAccountId = $event"
+    @update:location-id="filterLocationId = $event"
     @update:date-from="filterDateFrom = $event"
     @update:date-to="filterDateTo = $event"
   />
@@ -94,6 +102,7 @@ const filteredBookings = computed(() => {
         :contents="booking.products"
         :timestamp="booking.timestamp"
         :booking-id="booking.id"
+        :location-name="location$.byId(booking.locationId)?.name"
       />
     </div>
   </div>

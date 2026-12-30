@@ -25,6 +25,11 @@ const de = {
     "accounts": "Konten",
     "products": "Produkte"
   },
+  "productFilter": {
+    "count": "{shown} von {total} Produkten",
+    "showHidden": "Versteckte Produkte anzeigen",
+    "hidden": "Versteckt (keine Sichtbarkeit)"
+  },
   "settings":{
     "language": "Sprache",
     "de": "deutsch",

@@ -37,4 +37,5 @@ python/
 !.claude/skills/change-schema/
 
 .CLAUDE.md
+CLAUDE.md
 ./frontend/CLAUDE.md

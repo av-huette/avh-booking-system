@@ -16,11 +16,16 @@
     "createdAt": {
       "type": "string",
       "description": "The date and time the order was created. It expects the ISO 8601 format"
+    },
+    "locationId": {
+      "type": "integer",
+      "description": "The ID of the location the order was placed at"
     }
   },
   "required": [
     "accountId",
-    "createdAt"
+    "createdAt",
+    "locationId"
   ],
   "additionalProperties": false
 }

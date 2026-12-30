@@ -1,31 +1,31 @@
 <script setup lang="ts">
-import { ref, computed, watch, onMounted } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { useBookingStore } from '../store/BookingStore'
-import { useLocationStore } from '../store/LocationStore'
-import OrderViewer from '../components/OrderViewer/OrderViewer.vue'
-import OrderFilterBar from '../components/OrderFilter/OrderFilterBar.vue'
+import { ref, computed, watch, onMounted } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { useBookingStore } from '../store/BookingStore';
+import { useLocationStore } from '../store/LocationStore';
+import OrderViewer from '../components/OrderViewer/OrderViewer.vue';
+import OrderFilterBar from '../components/OrderFilter/OrderFilterBar.vue';
 
-const booking$ = useBookingStore()
-const location$ = useLocationStore()
-const route = useRoute()
-const router = useRouter()
+const booking$ = useBookingStore();
+const location$ = useLocationStore();
+const route = useRoute();
+const router = useRouter();
 
 // Filter state
-const filterAccountId = ref<number | null>(null)
-const filterLocationId = ref<number | null>(null) // null = all locations
-const filterDateFrom = ref('')
-const filterDateTo = ref('')
+const filterAccountId = ref<number | null>(null);
+const filterLocationId = ref<number | null>(null); // null = all locations
+const filterDateFrom = ref('');
+const filterDateTo = ref('');
 
 // Pre-fill account filter from ?account=<id> URL param
 onMounted(() => {
-  const param = route.query.account
-  const raw = Array.isArray(param) ? param[0] : param
+  const param = route.query.account;
+  const raw = Array.isArray(param) ? param[0] : param;
   if (raw) {
-    const id = Number(raw)
-    if (!isNaN(id)) filterAccountId.value = id
+    const id = Number(raw);
+    if (!isNaN(id)) filterAccountId.value = id;
   }
-})
+});
 
 // Keep URL in sync whenever the account filter changes
 watch(filterAccountId, (id) => {
@@ -34,41 +34,42 @@ watch(filterAccountId, (id) => {
       ...route.query,
       account: id !== null ? String(id) : undefined,
     },
-  })
-})
+  });
+});
 
 // Filtered bookings
 const filteredBookings = computed(() => {
-  let foundBookings = booking$.bookings.filter((booking) => {
+  const foundBookings = booking$.bookings.filter((booking) => {
     // Account filter
     if (filterAccountId.value !== null) {
-      const accounts = Array.isArray(booking.account) ? booking.account : [booking.account]
-      const matches = accounts.some((a) => a.id === filterAccountId.value)
-      if (!matches) return false
+      const accounts = Array.isArray(booking.account) ? booking.account : [booking.account];
+      const matches = accounts.some((a) => a.id === filterAccountId.value);
+      if (!matches) return false;
     }
 
     // Location filter
-    if (filterLocationId.value !== null && booking.locationId !== filterLocationId.value) return false
+    if (filterLocationId.value !== null && booking.locationId !== filterLocationId.value)
+      return false;
 
     // Date from — include from start of that day (local time)
     if (filterDateFrom.value) {
-      const from = new Date(filterDateFrom.value + 'T00:00:00')
-      if (new Date(booking.timestamp) < from) return false
+      const from = new Date(filterDateFrom.value + 'T00:00:00');
+      if (new Date(booking.timestamp) < from) return false;
     }
 
     // Date to — include until end of that day (local time)
     if (filterDateTo.value) {
-      const to = new Date(filterDateTo.value + 'T23:59:59')
-      if (new Date(booking.timestamp) > to) return false
+      const to = new Date(filterDateTo.value + 'T23:59:59');
+      if (new Date(booking.timestamp) > to) return false;
     }
 
-    return true
-  })
-  let sortedBookings = foundBookings.sort((a, b) => {
+    return true;
+  });
+  const sortedBookings = foundBookings.sort((a, b) => {
     return Date.parse(a.timestamp) - Date.parse(b.timestamp) <= 0 ? 1 : -1;
-  })
+  });
   return sortedBookings;
-})
+});
 </script>
 
 <template>

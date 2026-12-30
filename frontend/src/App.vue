@@ -19,7 +19,6 @@ import { useSocketStore } from './store/socketStore';
 import { useTillStore } from './store/TillStore';
 import { useThemeStore } from './store/themeStore';
 
-
 export default {
   components: {
     MainNavigation,
@@ -39,9 +38,8 @@ export default {
     if (this.socket$ && !this.till$.needsSetup) {
       this.socket$.getAllFromDb();
     }
-    this.theme$.init()
+    this.theme$.init();
   },
-  methods: {
-  },
+  methods: {},
 };
 </script>

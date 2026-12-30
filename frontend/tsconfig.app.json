@@ -12,7 +12,7 @@
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true,
+    "noUncheckedSideEffectImports": true
     /* "strictNullChecks": false */
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue"]

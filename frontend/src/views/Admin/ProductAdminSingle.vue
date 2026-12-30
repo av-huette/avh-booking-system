@@ -3,42 +3,45 @@
     Edit Product:
     {{ product.name }}
   </h1>
-  <h1 class="title" v-if="doneMounting && !isEdit">
-    Neues Produkt erstellen
-  </h1>
+  <h1 class="title" v-if="doneMounting && !isEdit">Neues Produkt erstellen</h1>
 
   <div class="columns">
     <div class="column is-3">ID:</div>
     <div class="column">
-      <input type="text" class="input" :value="product.id" disabled>
+      <input type="text" class="input" :value="product.id" disabled />
     </div>
   </div>
 
   <div class="columns">
     <div class="column is-3">Name:</div>
     <div class="column">
-      <input type="text" class="input" v-model="product.name">
+      <input type="text" class="input" v-model="product.name" />
     </div>
   </div>
 
-    <div class="columns">
+  <div class="columns">
     <div class="column is-3">
-      Category: 
-      <router-link :to="{name: 'CategoryAdmin', params: { type: 'product' }}" class="tag">
-        <icon :icon="['fas', 'gear']" title="Categories"/>
+      Category:
+      <router-link :to="{ name: 'CategoryAdmin', params: { type: 'product' } }" class="tag">
+        <icon :icon="['fas', 'gear']" title="Categories" />
       </router-link>
     </div>
     <div class="column">
       <div class="control has-icons-left">
         <div class="select">
           <select v-model="product.category">
-            <option v-for="category in category$.productCategories" :value="category.id" class="has-icons-left">
+            <option
+              v-for="category in category$.productCategories"
+              :key="category.id"
+              :value="category.id"
+              class="has-icons-left"
+            >
               {{ category.name }}
             </option>
           </select>
         </div>
         <div class="icon is-small is-left">
-          <icon :icon="categoryIcon"/>
+          <icon :icon="categoryIcon" />
         </div>
       </div>
     </div>
@@ -48,7 +51,7 @@
     <div class="column is-3">
       Produktgruppe:
       <router-link :to="{ name: 'ProductGroupAdmin' }" class="tag">
-        <icon :icon="['fas', 'gear']" title="Produktgruppen"/>
+        <icon :icon="['fas', 'gear']" title="Produktgruppen" />
       </router-link>
     </div>
     <div class="column">
@@ -56,13 +59,17 @@
         <div class="select">
           <select v-model="product.productGroup">
             <option :value="0">Keine Gruppe</option>
-            <option v-for="group in productGroup$.all.filter(g => g.id !== 0)" :value="group.id">
+            <option
+              v-for="group in productGroup$.all.filter((g) => g.id !== 0)"
+              :key="group.id"
+              :value="group.id"
+            >
               {{ group.name }}
             </option>
           </select>
         </div>
         <div class="icon is-small is-left">
-          <icon :icon="['fas', 'list']"/>
+          <icon :icon="['fas', 'list']" />
         </div>
       </div>
     </div>
@@ -72,32 +79,30 @@
     <div class="column is-3">
       Size and Unit:
       <router-link :to="{ name: 'UnitAdmin' }" class="tag">
-        <icon :icon="['fas', 'gear']" title="Units"/>
+        <icon :icon="['fas', 'gear']" title="Units" />
       </router-link>
     </div>
-      <div class="column is-1">
-        <input type="number" class="input no-controls" v-model="product.size">
-      </div>
-      <div class="column is-3">
-        <div class="select">
-            <select v-model="product.unit">
-              <option v-for="unit in unit$.all" :value="unit.id" class="has-icons-left">
-                {{ unit.name }}
-              </option>
-          </select>
-        </div>
+    <div class="column is-1">
+      <input type="number" class="input no-controls" v-model="product.size" />
+    </div>
+    <div class="column is-3">
+      <div class="select">
+        <select v-model="product.unit">
+          <option v-for="unit in unit$.all" :key="unit.id" :value="unit.id" class="has-icons-left">
+            {{ unit.name }}
+          </option>
+        </select>
       </div>
     </div>
+  </div>
 
   <div class="columns">
-    <div class="column is-3">
-      Price:
-    </div>
+    <div class="column is-3">Price:</div>
     <div class="column has-icons-left" v-if="doneMounting">
       <p class="control has-icons-left">
-        <input type="number" class="input no-controls" v-model="price">
+        <input type="number" class="input no-controls" v-model="price" />
         <span class="icon is-small is-left">
-            <icon :icon="['fas', 'coins']" />
+          <icon :icon="['fas', 'coins']" />
         </span>
       </p>
     </div>
@@ -107,43 +112,52 @@
     <div class="column is-3">
       Vat:
       <router-link :to="{ name: 'VatAdmin' }" class="tag">
-        <icon :icon="['fas', 'gear']" title="VAT Rates"/>
+        <icon :icon="['fas', 'gear']" title="VAT Rates" />
       </router-link>
     </div>
     <div class="column is-3">
       <div class="control has-icons-left">
         <div class="select">
           <select v-model="product.vat">
-            <option v-for="vat in vat$.vats" :value="vat.id" class="has-icons-left">
+            <option v-for="vat in vat$.vats" :key="vat.id" :value="vat.id" class="has-icons-left">
               {{ vat.rate }}%
             </option>
           </select>
           <div class="icon is-small is-left">
-            <icon :icon="['fas', 'university']"/>
+            <icon :icon="['fas', 'university']" />
           </div>
+        </div>
       </div>
-    </div>
     </div>
   </div>
 
   <div class="columns" v-if="doneMounting && isEdit">
     <div class="column is-3">Category Visibility:</div>
-    <div class="column">     
+    <div class="column">
       <div class="buttons">
-        <label class="checkbox button has-icons-right has-icons-left" v-for="category in category$.accountCategories" :class="selectedCategoryIds.includes(category.id) ? '' : 'not-visible'">
+        <label
+          class="checkbox button has-icons-right has-icons-left"
+          v-for="category in category$.accountCategories"
+          :key="category.id"
+          :class="selectedCategoryIds.includes(category.id) ? '' : 'not-visible'"
+        >
           <!-- :checked="visibility.includes(category.id)" -->
           <div class="icon is-small is-left">
-            <icon :icon="['fas', 'eye']" v-if="selectedCategoryIds.includes(category.id)"/>
-            <icon :icon="['fas', 'eye-slash']" v-if="!selectedCategoryIds.includes(category.id)"/>
-          </div> 
-          <input type="checkbox" :checked="selectedCategoryIds.includes(category.id)" @change="toggleVisibleCategory(category.id)" style="visibility:hidden; width:0;"/>
+            <icon :icon="['fas', 'eye']" v-if="selectedCategoryIds.includes(category.id)" />
+            <icon :icon="['fas', 'eye-slash']" v-if="!selectedCategoryIds.includes(category.id)" />
+          </div>
+          <input
+            type="checkbox"
+            :checked="selectedCategoryIds.includes(category.id)"
+            @change="toggleVisibleCategory(category.id)"
+            style="visibility: hidden; width: 0"
+          />
           <span>{{ category.name }}</span>
           <div class="icon is-small is-right">
             <icon :icon="category.icon" />
           </div>
         </label>
       </div>
-     
     </div>
   </div>
 
@@ -151,18 +165,31 @@
     <div class="column is-3">Location Visibility:</div>
     <div class="column">
       <div class="buttons">
-        <label class="checkbox button has-icons-left" v-for="loc in location$.all" :key="loc.id" :class="selectedLocationIds.includes(loc.id!) ? '' : 'not-visible'">
+        <label
+          class="checkbox button has-icons-left"
+          v-for="loc in location$.all"
+          :key="loc.id"
+          :class="selectedLocationIds.includes(loc.id!) ? '' : 'not-visible'"
+        >
           <div class="icon is-small is-left">
-            <icon :icon="['fas', 'eye']" v-if="selectedLocationIds.includes(loc.id!)"/>
-            <icon :icon="['fas', 'eye-slash']" v-if="!selectedLocationIds.includes(loc.id!)"/>
+            <icon :icon="['fas', 'eye']" v-if="selectedLocationIds.includes(loc.id!)" />
+            <icon :icon="['fas', 'eye-slash']" v-if="!selectedLocationIds.includes(loc.id!)" />
           </div>
-          <input type="checkbox" :checked="selectedLocationIds.includes(loc.id!)" @change="toggleVisibleLocation(loc.id!)" style="visibility:hidden; width:0;"/>
+          <input
+            type="checkbox"
+            :checked="selectedLocationIds.includes(loc.id!)"
+            @change="toggleVisibleLocation(loc.id!)"
+            style="visibility: hidden; width: 0"
+          />
           <span>{{ loc.name }}</span>
         </label>
       </div>
-      <p class="help is-warning" v-if="selectedCategoryIds.length == 0 || selectedLocationIds.length == 0">
-        The product is only visible once at least one category and one location are selected.
-        Until then, the selection is not saved.
+      <p
+        class="help is-warning"
+        v-if="selectedCategoryIds.length == 0 || selectedLocationIds.length == 0"
+      >
+        The product is only visible once at least one category and one location are selected. Until
+        then, the selection is not saved.
       </p>
     </div>
   </div>
@@ -171,14 +198,20 @@
     <div class="column is-3"></div>
     <div class="column">
       <div class="is-flex is-align-items-center">
-        <Buttons>
-          <Button :fa-icon="['fas', 'times']" icon-position="left" @click="$router.go(-1)">
+        <ButtonGroup>
+          <BaseButton :fa-icon="['fas', 'times']" icon-position="left" @click="$router.go(-1)">
             Cancel
-          </Button>
-          <Button class="is-primary" @click="actionButtonClicked" :fa-icon="['fas', 'save']" icon-position="right" :disabled="saveStatus === 'pending'">
+          </BaseButton>
+          <BaseButton
+            class="is-primary"
+            @click="actionButtonClicked"
+            :fa-icon="['fas', 'save']"
+            icon-position="right"
+            :disabled="saveStatus === 'pending'"
+          >
             {{ actionButton }}
-          </Button>
-        </Buttons>
+          </BaseButton>
+        </ButtonGroup>
         <span v-if="saveStatus === 'pending'" class="ml-3 icon has-text-grey">
           <icon :icon="['fas', 'spinner']" :spin="true" />
         </span>
@@ -204,9 +237,9 @@ import { useCategoryStore } from '../../store/CategoryStore';
 import { useProductVisibilityStore } from '../../store/ProductVisibilityStore.ts';
 import { useLocationStore } from '../../store/LocationStore.ts';
 import { useProductGroupStore } from '../../store/ProductGroupStore.ts';
-import {useUnitStore} from "../../store/UnitStore.ts";
-import Buttons from '../../composables/elements/Buttons.vue';
-import Button from '../../composables/elements/Button.vue';
+import { useUnitStore } from '../../store/UnitStore.ts';
+import ButtonGroup from '../../composables/elements/ButtonGroup.vue';
+import BaseButton from '../../composables/elements/BaseButton.vue';
 import { useSocketStore } from '../../store/socketStore';
 import { useVatStore } from '../../store/VatStore.ts';
 import ErrorModal from '../../components/ErrorModal.vue';
@@ -226,24 +259,24 @@ export default {
       doneMounting: false,
       saveStatus: 'idle' as 'idle' | 'pending' | 'success' | 'error',
       errorModalVisible: false,
-      currentError: null as { code: string, message: string, details?: string } | null,
+      currentError: null as { code: string; message: string; details?: string } | null,
       saveTimeoutId: null as number | null,
       mutationHandler: null as ((res: any) => void) | null,
       wsErrorHandler: null as ((err: any) => void) | null,
       // Visibility is kept locally so that one side survives while the other one is still empty
       selectedCategoryIds: [] as number[],
       selectedLocationIds: [] as number[],
-    }
+    };
   },
   mounted() {
-    if(this.isEdit){
+    if (this.isEdit) {
       const product = this.product$.byId(parseInt(this.$route.params.productId.toString()));
       if (!product) return;
       this.product = product.copy();
       this.selectedCategoryIds = this.visibility$.categoriesOf(product.id!);
       this.selectedLocationIds = this.visibility$.locationsOf(product.id!);
     } else {
-      let newProduct = {} as Product;
+      const newProduct = {} as Product;
       this.product = new Product(newProduct);
     }
     this.doneMounting = true;
@@ -252,13 +285,13 @@ export default {
     this.cleanupSaveListeners();
   },
   computed: {
-    categoryIcon(){
-      return this.category$.byId(this.product.category)?.icon
+    categoryIcon() {
+      return this.category$.byId(this.product.category)?.icon;
     },
-    actionButton(){
-      return this.isEdit ? "Speichern" : "Neu Erstellen";
+    actionButton() {
+      return this.isEdit ? 'Speichern' : 'Neu Erstellen';
     },
-    isEdit(){
+    isEdit() {
       return this.$route.params.productId?.toString().length > 0;
     },
     price: {
@@ -267,17 +300,25 @@ export default {
       },
       set(newValue: number) {
         this.product.price = Math.round(newValue * 100);
-      }
-    }
+      },
+    },
   },
   methods: {
     toggleVisibleCategory(categoryId: number) {
       this.selectedCategoryIds = this.toggleId(this.selectedCategoryIds, categoryId);
-      this.visibility$.setVisibility(this.product.id!, this.selectedCategoryIds, this.selectedLocationIds);
+      this.visibility$.setVisibility(
+        this.product.id!,
+        this.selectedCategoryIds,
+        this.selectedLocationIds,
+      );
     },
     toggleVisibleLocation(locationId: number) {
       this.selectedLocationIds = this.toggleId(this.selectedLocationIds, locationId);
-      this.visibility$.setVisibility(this.product.id!, this.selectedCategoryIds, this.selectedLocationIds);
+      this.visibility$.setVisibility(
+        this.product.id!,
+        this.selectedCategoryIds,
+        this.selectedLocationIds,
+      );
     },
     toggleId(ids: number[], id: number): number[] {
       return ids.includes(id) ? ids.filter((i) => i != id) : [...ids, id];
@@ -305,12 +346,15 @@ export default {
         if (this.isEdit && res.id !== this.product.id) return;
         this.cleanupSaveListeners();
         const elapsed = Date.now() - saveStartTime;
-        window.setTimeout(() => {
-          this.saveStatus = 'success';
-          window.setTimeout(() => {
-            this.$router.push({ name: 'ProductAdmin' });
-          }, 500);
-        }, Math.max(0, 500 - elapsed));
+        window.setTimeout(
+          () => {
+            this.saveStatus = 'success';
+            window.setTimeout(() => {
+              this.$router.push({ name: 'ProductAdmin' });
+            }, 500);
+          },
+          Math.max(0, 500 - elapsed),
+        );
       };
 
       this.wsErrorHandler = (err: any) => {
@@ -326,7 +370,9 @@ export default {
       this.saveTimeoutId = window.setTimeout(() => {
         this.cleanupSaveListeners();
         this.saveStatus = 'error';
-        window.setTimeout(() => { this.saveStatus = 'idle'; }, 500);
+        window.setTimeout(() => {
+          this.saveStatus = 'idle';
+        }, 500);
       }, 5000);
     },
     actionButtonClicked() {
@@ -337,29 +383,29 @@ export default {
       }
       this.startSave();
       this.socket$.addProduct(this.product as Product);
-    }
+    },
   },
   components: {
-    Button,
-    Buttons,
+    BaseButton,
+    ButtonGroup,
     ErrorModal,
-  }
-}
+  },
+};
 </script>
 
 <style scoped>
-.no-controls{
+.no-controls {
   -moz-appearance: textfield;
 }
 .no-controls::-webkit-outer-spin-button,
-.no-controls::-webkit-inner-spin-button{
+.no-controls::-webkit-inner-spin-button {
   -webkit-appearance: none;
-  margin:0;
+  margin: 0;
 }
-.not-visible{
-  opacity:0.6;
+.not-visible {
+  opacity: 0.6;
 }
-.columns{
+.columns {
   align-items: center;
 }
 </style>

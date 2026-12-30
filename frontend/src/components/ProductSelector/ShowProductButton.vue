@@ -1,54 +1,74 @@
 <template>
-  <div class="accountList" :style="`--_height:${height}px;`" ref="resizeBox" @mouseenter="onResize" @scroll="onResize">
-
+  <div
+    class="accountList"
+    :style="`--_height:${height}px;`"
+    ref="resizeBox"
+    @mouseenter="onResize"
+    @scroll="onResize"
+  >
     <div v-if="selectedGroup" class="group-overlay">
       <div class="group-overlay-header">
         <button class="button is-small" @click="groupStack.pop()">
           <span class="icon is-small"><icon :icon="['fas', 'arrow-left']" /></span>
           <span>Zurück</span>
         </button>
-        <span class="group-overlay-title">{{ groupStack.map(g => g.name).join(' › ') }}</span>
+        <span class="group-overlay-title">{{ groupStack.map((g) => g.name).join(' › ') }}</span>
         <button class="delete is-medium" @click="groupStack = []" />
       </div>
-      <div class="is-flex is-flex-direction-row is-flex-wrap-wrap is-align-content-flex-start is-gap-1">
-        <Button
+      <div
+        class="is-flex is-flex-direction-row is-flex-wrap-wrap is-align-content-flex-start is-gap-1"
+      >
+        <BaseButton
           v-for="group in childGroupsForSelectedGroup"
           :key="'group-' + group.id"
           @click="onGroupClick(group)"
-          title="select product group">
-            {{ group.name }}
-            <icon style="margin-left:.5em" :icon="['fas', 'list']" />
-        </Button>
-        <Button
+          title="select product group"
+        >
+          {{ group.name }}
+          <icon style="margin-left: 0.5em" :icon="['fas', 'list']" />
+        </BaseButton>
+        <BaseButton
           v-for="product in productsForSelectedGroup"
           :key="product.id"
           @click="cart$.addToCart(product)"
-          title="select product">
-            {{ product.name }} {{ product.size }} {{ product.getUnit()?.name }}
-            <span class="cartHint" v-if="cart$.productCartQuantity(product) != -1">{{ cart$.productCartQuantity(product) }}</span>
-        </Button>
+          title="select product"
+        >
+          {{ product.name }} {{ product.size }} {{ product.getUnit()?.name }}
+          <span class="cartHint" v-if="cart$.productCartQuantity(product) != -1">{{
+            cart$.productCartQuantity(product)
+          }}</span>
+        </BaseButton>
       </div>
     </div>
 
     <div class="dictionary" v-for="(dict, key) of processedProducts.dict" :key="key">
       <span class="title is-1">{{ key }}</span>
-      <div class="is-flex is-flex-direction-row is-flex-wrap-wrap is-align-content-flex-start is-gap-1">
-        <template v-for="product in dict">
-          <Button
+      <div
+        class="is-flex is-flex-direction-row is-flex-wrap-wrap is-align-content-flex-start is-gap-1"
+      >
+        <template
+          v-for="product in dict"
+          :key="(isProduct(product) ? 'product-' : 'group-') + product.id"
+        >
+          <BaseButton
             v-if="isProduct(product)"
             @click="cart$.addToCart(product)"
-            title="select product">
-              {{ product.name }} {{ product.size }} {{ product.getUnit()?.name }}
-              <span class="cartHint" v-if="cart$.productCartQuantity(product) != -1">{{ cart$.productCartQuantity(product) }}</span>
-          </Button>
+            title="select product"
+          >
+            {{ product.name }} {{ product.size }} {{ product.getUnit()?.name }}
+            <span class="cartHint" v-if="cart$.productCartQuantity(product) != -1">{{
+              cart$.productCartQuantity(product)
+            }}</span>
+          </BaseButton>
 
-          <Button
+          <BaseButton
             v-if="isProductGroup(product)"
             @click="onGroupClick(product)"
-            title="select product group">
-              {{ product.name }}
-              <icon style="margin-left:.5em" :icon="['fas', 'list']" />
-          </Button>
+            title="select product group"
+          >
+            {{ product.name }}
+            <icon style="margin-left: 0.5em" :icon="['fas', 'list']" />
+          </BaseButton>
         </template>
       </div>
     </div>
@@ -56,42 +76,43 @@
 </template>
 
 <style scoped>
-.accountList{
+.accountList {
   height: var(--_height);
   overflow-y: scroll;
   position: relative;
 }
-.dictionary{
-  display:grid;
+.dictionary {
+  display: grid;
   grid-template-columns: 10% 90%;
-  margin-bottom:1em;
-  .title{
+  margin-bottom: 1em;
+  .title {
     justify-self: center;
-    margin-bottom:0;
+    margin-bottom: 0;
   }
 }
 
-.button:has(span){
-  padding-right:1.8em;
+.button:has(span) {
+  padding-right: 1.8em;
 }
-.cartHint{
-  position:absolute;
-  right:.25em;
-  top:50%;
+.cartHint {
+  position: absolute;
+  right: 0.25em;
+  top: 50%;
   transform: translateY(-50%);
-  font-size:.8em;
-  background-color:rgba(255,255,255,.3);
+  font-size: 0.8em;
+  background-color: rgba(255, 255, 255, 0.3);
   border-radius: 100vh;
-  width:1.6em;
+  width: 1.6em;
   aspect-ratio: 1;
 }
 
 @media screen and (min-width: 768px) {
-  .button:has(span){
-    padding: calc(var(--bulma-button-padding-vertical) - var(--bulma-button-border-width)) calc(var(--bulma-button-padding-horizontal) - var(--bulma-button-border-width));
+  .button:has(span) {
+    padding: calc(var(--bulma-button-padding-vertical) - var(--bulma-button-border-width))
+      calc(var(--bulma-button-padding-horizontal) - var(--bulma-button-border-width));
   }
-  .cartHint{
-    display:none;
+  .cartHint {
+    display: none;
   }
 }
 
@@ -101,15 +122,15 @@
   background-color: var(--bulma-scheme-main);
   overflow-y: auto;
   z-index: 10;
-  padding: .5rem;
+  padding: 0.5rem;
 }
 .group-overlay-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: .5rem;
+  padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--bulma-border);
-  margin-bottom: .5rem;
+  margin-bottom: 0.5rem;
 }
 .group-overlay-title {
   font-weight: 600;
@@ -127,10 +148,10 @@ import { useCartStore } from '../../store/CartStore';
 import { useAccountStore } from '../../store/AccountStore';
 import { useProductVisibilityStore } from '../../store/ProductVisibilityStore';
 import { useProductGroupStore } from '../../store/ProductGroupStore.ts';
-import Button from '../../composables/elements/Button.vue';
+import BaseButton from '../../composables/elements/BaseButton.vue';
 
 export default {
-  data(){
+  data() {
     return {
       product$: useProductStore(),
       height: 0,
@@ -140,23 +161,23 @@ export default {
       visibility$: useProductVisibilityStore(),
       productGroup$: useProductGroupStore(),
       groupStack: [] as ProductGroup[],
-    }
+    };
   },
   props: {
     products: {
-      type: Array as PropType<Product[]>
-    }
+      type: Array as PropType<Product[]>,
+    },
   },
   components: {
-    Button
+    BaseButton,
   },
   computed: {
     processedProducts() {
-      const dict: {[key: string]: (Product | ProductGroup)[]} = {};
-      const groupProductsMap: {[key: number]: Product[]} = {};
-      const childGroupsMap: {[key: number]: ProductGroup[]} = {};
+      const dict: { [key: string]: (Product | ProductGroup)[] } = {};
+      const groupProductsMap: { [key: number]: Product[] } = {};
+      const childGroupsMap: { [key: number]: ProductGroup[] } = {};
 
-      this.products?.forEach(prod => {
+      this.products?.forEach((prod) => {
         // Chain from the top-level group down to the product's own group
         const path = prod.productGroup != 0 ? this.productGroup$.path(prod.productGroup) : [];
 
@@ -185,11 +206,13 @@ export default {
           charCode = char.charCodeAt(0);
         }
 
-        if (charCode >= 65 && charCode <= 90) { // A-Z
-        } else if (charCode >= 48 && charCode <= 57) { // 0-9
-          char = "#";
+        if (charCode >= 65 && charCode <= 90) {
+          // A-Z
+        } else if (charCode >= 48 && charCode <= 57) {
+          // 0-9
+          char = '#';
         } else {
-          char = "?";
+          char = '?';
         }
 
         const toAdd: Product | ProductGroup = path.length > 0 ? path[0] : prod;
@@ -213,12 +236,12 @@ export default {
     childGroupsForSelectedGroup() {
       if (!this.selectedGroup) return [];
       return this.processedProducts.childGroupsMap[this.selectedGroup.id ?? -1] ?? [];
-    }
+    },
   },
   watch: {
     products() {
       // this.selectedGroup = null;
-    }
+    },
   },
   methods: {
     // instanceof, not constructor.name: the production build renames classes
@@ -228,7 +251,7 @@ export default {
     isProductGroup(item: Product | ProductGroup): item is ProductGroup {
       return item instanceof ProductGroup;
     },
-    onGroupClick(group: ProductGroup){
+    onGroupClick(group: ProductGroup) {
       // Groups with visible subgroups always open, so the subgroups stay reachable
       if ((this.processedProducts.childGroupsMap[group.id ?? -1] ?? []).length > 0) {
         this.groupStack.push(group);
@@ -238,7 +261,9 @@ export default {
       const accounts = this.account$.selected;
       // Every account sees exactly one product of the group -> add the visible product per account
       const productPerAccount = accounts.map((acc) => {
-        return groupProducts.filter((prod) => this.visibility$.categoryIsVisible(acc.category ?? -1, prod.id ?? -1));
+        return groupProducts.filter((prod) =>
+          this.visibility$.categoryIsVisible(acc.category ?? -1, prod.id ?? -1),
+        );
       });
       if (productPerAccount.every((prods) => prods.length === 1)) {
         accounts.forEach((acc, i) => this.cart$.addToCart(productPerAccount[i][0], [acc]));
@@ -246,12 +271,12 @@ export default {
       }
       this.groupStack.push(group);
     },
-    onResize(){
-      let y = window.innerHeight;
-      let _y = this.resizeElement.getBoundingClientRect().top;
-      let dy = y - _y;
+    onResize() {
+      const y = window.innerHeight;
+      const _y = this.resizeElement.getBoundingClientRect().top;
+      const dy = y - _y;
       this.height = dy - 15;
-    }
+    },
   },
   mounted() {
     this.resizeElement = this.$refs.resizeBox as HTMLElement;
@@ -259,5 +284,5 @@ export default {
       this.onResize();
     });
   },
-}
+};
 </script>

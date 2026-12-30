@@ -1,7 +1,7 @@
-import { type Account } from './account'
+import { type Account } from './account';
 
 export interface Order {
-  id?: number
-  account: Account
-  createdAt?: string
+  id?: number;
+  account: Account;
+  createdAt?: string;
 }

@@ -3,7 +3,7 @@
 TEST_DB = docker compose -f docker-compose.test.yml
 TEST_DB_ENV = DB_HOST=localhost DB_PORT=5433 DB_NAME=avhbs_test DB_USER=avhbs_test DB_PASSWORD=avhbs_test
 
-.PHONY: check check-backend check-frontend test-integration
+.PHONY: check check-backend check-frontend lint-frontend test-integration
 
 check: check-backend check-frontend
 
@@ -13,8 +13,11 @@ check-backend:
 	cd backend && golangci-lint run ./...
 	cd backend && go test ./...
 
-check-frontend:
+check-frontend: lint-frontend
 	cd frontend && npm run build
+
+lint-frontend:
+	cd frontend && npm run lint
 
 # Starts the throwaway database, runs the integration tests against it and removes it, also when the tests fail.
 test-integration:

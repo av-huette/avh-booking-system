@@ -13,6 +13,7 @@ The rules that follow from a decision live in the `AGENTS.md` files; the ADR kee
 | [0004](0004-traceable-bookings.md) | Traceable bookings | Accepted |
 | [0005](0005-money-as-integer-cents.md) | Money as integer cents | Accepted |
 | [0006](0006-internationalization.md) | Internationalization | Accepted |
+| [0007](0007-frontend-linting-and-formatting.md) | Frontend linting and formatting | Accepted |
 
 ## When to write an ADR
 

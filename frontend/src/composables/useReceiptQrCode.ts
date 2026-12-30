@@ -1,28 +1,28 @@
-import type { CartItem } from './cartItem'
+import type { CartItem } from './cartItem';
 
 // ── TSE Placeholder-Konstanten ────────────────────────────────────────────────
 // Diese Werte müssen ersetzt werden, sobald die TSE-Tabelle im Backend vorliegt.
 // Der Block ist bewusst kompakt gehalten damit Matthi ihn leicht findet.
-const TSE_SERIAL_NUMBER       = 'BSI-TEST-TSE-00000000000000000000'
-const TSE_SIGNATURE_ALGORITHM = 'ecdsa-plain-SHA256'
-const TSE_LOG_TIME_FORMAT     = 'unixTime'
-const TSE_PUBLIC_KEY          = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='
-export const TSE_CERTIFICATION_ID = 'BSI-K-TR-XXXX-XXXX'
+const TSE_SERIAL_NUMBER = 'BSI-TEST-TSE-00000000000000000000';
+const TSE_SIGNATURE_ALGORITHM = 'ecdsa-plain-SHA256';
+const TSE_LOG_TIME_FORMAT = 'unixTime';
+const TSE_PUBLIC_KEY = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=';
+export const TSE_CERTIFICATION_ID = 'BSI-K-TR-XXXX-XXXX';
 // ─────────────────────────────────────────────────────────────────────────────
 
-type VatGroup = 'A' | 'B' | 'C' | 'D' | 'E'
-const VAT_GROUP_ORDER: VatGroup[] = ['A', 'B', 'C', 'D']
+type VatGroup = 'A' | 'B' | 'C' | 'D' | 'E';
+const VAT_GROUP_ORDER: VatGroup[] = ['A', 'B', 'C', 'D'];
 
 export interface VatGroupEntry {
-  group: VatGroup
+  group: VatGroup;
   /** Steuersatz in Prozent, z.B. 19 oder 7 */
-  rate: number
+  rate: number;
   /** Bruttobetrag in Cent (Nettobetrag + Steuerbetrag) */
-  grossCents: number
+  grossCents: number;
   /** Steuerbetrag in Cent (aus dem Brutto herausgerechnet: gross × rate/(100+rate)) */
-  vatCents: number
+  vatCents: number;
   /** Nettobetrag in Cent — das ist der DSFinV-K "Nennwert" (NW_x) im QR-Code */
-  netCents: number
+  netCents: number;
 }
 
 /**
@@ -36,29 +36,29 @@ export interface VatGroupEntry {
  *  [19, 15, 7]   → A=19 %, B=15 %, C=7 %
  */
 function mapRatesToGroups(rates: number[]): Map<number, VatGroup> {
-  const map = new Map<number, VatGroup>()
+  const map = new Map<number, VatGroup>();
 
-  const nonZero = [...new Set(rates.filter(r => r > 0))].sort((a, b) => b - a)
+  const nonZero = [...new Set(rates.filter((r) => r > 0))].sort((a, b) => b - a);
   nonZero.forEach((rate, i) => {
     if (i < VAT_GROUP_ORDER.length) {
-      map.set(rate, VAT_GROUP_ORDER[i])
+      map.set(rate, VAT_GROUP_ORDER[i]);
     }
-  })
+  });
 
   // 0 % (und undefined-Sätze, die zu 0 normalisiert werden) → E
-  if (rates.some(r => r === 0)) {
-    map.set(0, 'E')
+  if (rates.some((r) => r === 0)) {
+    map.set(0, 'E');
   }
 
-  return map
+  return map;
 }
 
 function formatEur(cents: number): string {
-  return (cents / 100).toFixed(2)
+  return (cents / 100).toFixed(2);
 }
 
 function toUnixTime(iso: string): number {
-  return Math.floor(new Date(iso).getTime() / 1000)
+  return Math.floor(new Date(iso).getTime() / 1000);
 }
 
 /**
@@ -67,14 +67,14 @@ function toUnixTime(iso: string): number {
  * Wird durch die echte ECDSA-Signatur der TSE ersetzt.
  */
 async function computeInterimSignature(input: string): Promise<string> {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input))
-  return btoa(String.fromCharCode(...new Uint8Array(buf)))
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
+  return btoa(String.fromCharCode(...new Uint8Array(buf)));
 }
 
 export interface ReceiptInput {
-  products: CartItem[]
-  timestamp: string
-  id?: number
+  products: CartItem[];
+  timestamp: string;
+  id?: number;
 }
 
 /**
@@ -86,33 +86,33 @@ export interface ReceiptInput {
  */
 export function computeVatBreakdown(products: CartItem[]): VatGroupEntry[] {
   // vatRate kann undefined sein → auf 0 normalisieren (Gruppe E)
-  const rates = products.map(p => p.vatRate ?? 0)
-  const rateToGroup = mapRatesToGroups(rates)
+  const rates = products.map((p) => p.vatRate ?? 0);
+  const rateToGroup = mapRatesToGroups(rates);
 
-  const groups = new Map<VatGroup, VatGroupEntry>()
+  const groups = new Map<VatGroup, VatGroupEntry>();
 
   for (const item of products) {
-    const vatRate   = item.vatRate ?? 0                       // Steuersatz in %, z.B. 19
-    const grossCents = item.price * item.quantity             // Brutto (inkl. MwSt.)
+    const vatRate = item.vatRate ?? 0; // Steuersatz in %, z.B. 19
+    const grossCents = item.price * item.quantity; // Brutto (inkl. MwSt.)
     // Steuer aus dem Bruttopreis herausrechnen: T = Brutto × rate / (100 + rate)
-    const vatCents  = Math.round(grossCents * (vatRate / (100 + vatRate)))
-    const netCents  = grossCents - vatCents                   // Netto (exkl. MwSt.)
-    const group     = rateToGroup.get(vatRate) ?? 'E'
+    const vatCents = Math.round(grossCents * (vatRate / (100 + vatRate)));
+    const netCents = grossCents - vatCents; // Netto (exkl. MwSt.)
+    const group = rateToGroup.get(vatRate) ?? 'E';
 
-    const existing = groups.get(group)
+    const existing = groups.get(group);
     if (existing) {
-      existing.grossCents += grossCents
-      existing.vatCents   += vatCents
-      existing.netCents   += netCents
+      existing.grossCents += grossCents;
+      existing.vatCents += vatCents;
+      existing.netCents += netCents;
     } else {
-      groups.set(group, { group, rate: vatRate, grossCents, vatCents, netCents })
+      groups.set(group, { group, rate: vatRate, grossCents, vatCents, netCents });
     }
   }
 
   // Sortierung A → E
-  return [...groups.values()].sort((a, b) =>
-    VAT_GROUP_ORDER.indexOf(a.group as any) - VAT_GROUP_ORDER.indexOf(b.group as any)
-  )
+  return [...groups.values()].sort(
+    (a, b) => VAT_GROUP_ORDER.indexOf(a.group as any) - VAT_GROUP_ORDER.indexOf(b.group as any),
+  );
 }
 
 /**
@@ -130,56 +130,57 @@ export function computeVatBreakdown(products: CartItem[]): VatGroupEntry[] {
  *   Zahlungsart: Gutsch. (Kontoguthaben) | Unbar (Kartenzahlung via Stripe)
  */
 export async function buildKassenbelegV1(receipt: ReceiptInput): Promise<string> {
-  const breakdown = computeVatBreakdown(receipt.products)
+  const breakdown = computeVatBreakdown(receipt.products);
 
   // Gesamtbruttopreis
   const totalGrossCents = receipt.products.reduce(
-    (sum, item) => sum + item.price * item.quantity, 0
-  )
+    (sum, item) => sum + item.price * item.quantity,
+    0,
+  );
 
   // ── Nettoumsätze je MwSt-Gruppe ──────────────────────────────────────────
   // Alle 5 Gruppen A–E; Gruppen ohne Umsatz → 0.00
-  const allGroups: VatGroup[] = ['A', 'B', 'C', 'D', 'E']
-  const groupMap = new Map(breakdown.map(e => [e.group, e]))
+  const allGroups: VatGroup[] = ['A', 'B', 'C', 'D', 'E'];
+  const groupMap = new Map(breakdown.map((e) => [e.group, e]));
   const groupNetAmounts = allGroups
-    .map(g => {
-      const entry = groupMap.get(g)
-      return entry ? formatEur(entry.netCents) : '0.00'
+    .map((g) => {
+      const entry = groupMap.get(g);
+      return entry ? formatEur(entry.netCents) : '0.00';
     })
-    .join('_')
+    .join('_');
 
   // ── Zahlungsart ──────────────────────────────────────────────────────────
   // Kontoguthaben-Buchungen → Gutsch. (Gutschein / Guthaben)
   // Kartenzahlung via Stripe          → Unbar
-  const paymentLine = `${formatEur(totalGrossCents)}:Gutsch.`
+  const paymentLine = `${formatEur(totalGrossCents)}:Gutsch.`;
 
-  const processData = `Beleg^${groupNetAmounts}^${paymentLine}`
+  const processData = `Beleg^${groupNetAmounts}^${paymentLine}`;
 
   // ── TSE-Daten ────────────────────────────────────────────────────────────
-  const unixTime          = toUnixTime(receipt.timestamp)
-  const transactionNumber = receipt.id ?? 0
-  const signatureCounter  = receipt.id ?? 0
+  const unixTime = toUnixTime(receipt.timestamp);
+  const transactionNumber = receipt.id ?? 0;
+  const signatureCounter = receipt.id ?? 0;
 
   // Interim-Signatur: SHA-256 über Kernfelder — einmalig und deterministisch
   const interimSignature = await computeInterimSignature(
-    `${receipt.timestamp}|${transactionNumber}|${processData}`
-  )
+    `${receipt.timestamp}|${transactionNumber}|${processData}`,
+  );
 
   const tseLine = [
-    TSE_SERIAL_NUMBER,       // [2]  Seriennummer TSE      🔸 → TSE serialNumber
-    'Kassenbeleg-V1',        // [3]
-    processData,             // [4]
-    transactionNumber,       // [5]  TransaktionsNummer    🔸 → TSE transactionNumber
-    signatureCounter,        // [6]  SignaturZähler        🔸 → TSE signatureCounter
-    unixTime,                // [7]  Start-Zeit            🔸 → TSE startTime
-    unixTime,                // [8]  End-Zeit              🔸 → TSE endTime  (von FiskalCheck bestätigt)
+    TSE_SERIAL_NUMBER, // [2]  Seriennummer TSE      🔸 → TSE serialNumber
+    'Kassenbeleg-V1', // [3]
+    processData, // [4]
+    transactionNumber, // [5]  TransaktionsNummer    🔸 → TSE transactionNumber
+    signatureCounter, // [6]  SignaturZähler        🔸 → TSE signatureCounter
+    unixTime, // [7]  Start-Zeit            🔸 → TSE startTime
+    unixTime, // [8]  End-Zeit              🔸 → TSE endTime  (von FiskalCheck bestätigt)
     TSE_SIGNATURE_ALGORITHM, // [9]  Signaturalgorithmus  (von FiskalCheck bestätigt)
-    TSE_LOG_TIME_FORMAT,     // [10] Log-Zeit-Format       (von FiskalCheck bestätigt)
-    interimSignature,        // [11] Signatur              🔸 → TSE signatureBase64
-    TSE_PUBLIC_KEY,          // [12] PublicKey             🔸 → TSE publicKey
-  ].join(';')
+    TSE_LOG_TIME_FORMAT, // [10] Log-Zeit-Format       (von FiskalCheck bestätigt)
+    interimSignature, // [11] Signatur              🔸 → TSE signatureBase64
+    TSE_PUBLIC_KEY, // [12] PublicKey             🔸 → TSE publicKey
+  ].join(';');
 
-  return `V0;${tseLine}`
+  return `V0;${tseLine}`;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -187,13 +188,13 @@ export async function buildKassenbelegV1(receipt: ReceiptInput): Promise<string>
 // ─────────────────────────────────────────────────────────────────────────────
 
 export interface DigitalReceiptInput {
-  products: CartItem[]
-  timestamp: string
-  id?: number
+  products: CartItem[];
+  timestamp: string;
+  id?: number;
   /** Vollständige Kontonamen, z.B. ['Max Mustermann'] */
-  accountNames?: string[]
+  accountNames?: string[];
   /** Name der Organisation — setting$.get('organizationName'), Fallback '[Organisationsname]' */
-  organizationName: string
+  organizationName: string;
 }
 
 /**
@@ -215,50 +216,54 @@ export interface DigitalReceiptInput {
  *   Gesamt: [Brutto gesamt]
  */
 export function buildDigitalReceiptText(input: DigitalReceiptInput): string {
-  const { products, timestamp, id, accountNames, organizationName } = input
+  const { products, timestamp, id, accountNames, organizationName } = input;
 
   function eur(cents: number): string {
-    return (cents / 100).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' })
+    return (cents / 100).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
   }
 
   const dateStr = new Date(timestamp).toLocaleString('de-DE', {
-    day: '2-digit', month: '2-digit', year: 'numeric',
-    hour: '2-digit', minute: '2-digit',
-  })
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
 
-  const lines: string[] = []
+  const lines: string[] = [];
 
   // ── Kopf ───────────────────────────────────────────────────────────────────
-  lines.push(organizationName)
-  lines.push(dateStr)
-  if (id !== undefined) lines.push(`Nr.: ${id}`)
-  if (accountNames?.length) lines.push(`Kto.: ${accountNames.join(', ')}`)
-  lines.push('')
+  lines.push(organizationName);
+  lines.push(dateStr);
+  if (id !== undefined) lines.push(`Nr.: ${id}`);
+  if (accountNames?.length) lines.push(`Kto.: ${accountNames.join(', ')}`);
+  lines.push('');
 
   // ── Positionen ─────────────────────────────────────────────────────────────
   for (const item of products) {
-    const unit    = item.product.getUnit()
-    const sizeStr = unit && item.product.size > 0
-      ? ` ${Number(item.product.size).toLocaleString('de-DE')} ${unit.name}`
-      : ''
+    const unit = item.product.getUnit();
+    const sizeStr =
+      unit && item.product.size > 0
+        ? ` ${Number(item.product.size).toLocaleString('de-DE')} ${unit.name}`
+        : '';
     lines.push(
-      `${item.quantity}x ${item.product.name}${sizeStr}  ${eur(item.price * item.quantity)}`
-    )
+      `${item.quantity}x ${item.product.name}${sizeStr}  ${eur(item.price * item.quantity)}`,
+    );
   }
 
   // ── MwSt-Aufschlüsselung ───────────────────────────────────────────────────
-  const breakdown = computeVatBreakdown(products)
+  const breakdown = computeVatBreakdown(products);
   if (breakdown.length > 0) {
-    lines.push('')
+    lines.push('');
     for (const { group, rate, netCents, vatCents } of breakdown) {
-      lines.push(`${group} (${rate}%): Netto ${eur(netCents)}, MwSt. ${eur(vatCents)}`)
+      lines.push(`${group} (${rate}%): Netto ${eur(netCents)}, MwSt. ${eur(vatCents)}`);
     }
   }
 
   // ── Gesamt ─────────────────────────────────────────────────────────────────
-  const totalCents = products.reduce((s, i) => s + i.price * i.quantity, 0)
-  lines.push('')
-  lines.push(`Gesamt: ${eur(totalCents)}`)
+  const totalCents = products.reduce((s, i) => s + i.price * i.quantity, 0);
+  lines.push('');
+  lines.push(`Gesamt: ${eur(totalCents)}`);
 
-  return lines.join('\n')
+  return lines.join('\n');
 }

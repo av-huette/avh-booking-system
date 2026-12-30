@@ -1,20 +1,20 @@
-import { createApp } from 'vue'
-import './assets/style.scss'
-import router from './router/router.ts'
-import App from './App.vue'
-import { createI18n, type IntlNumberFormats } from 'vue-i18n'
-import de  from './locales/de.ts'
-import en from './locales/en.ts'
-import { createPinia } from 'pinia'
-import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
+import { createApp } from 'vue';
+import './assets/style.scss';
+import router from './router/router.ts';
+import App from './App.vue';
+import { createI18n, type IntlNumberFormats } from 'vue-i18n';
+import de from './locales/de.ts';
+import en from './locales/en.ts';
+import { createPinia } from 'pinia';
+import piniaPluginPersistedstate from 'pinia-plugin-persistedstate';
 
 function loadLocaleMessages() {
   //https://vue-i18n.intlify.dev/guide/essentials/started.html
-  const messages = {de, en}
-  return messages
+  const messages = { de, en };
+  return messages;
 }
 
-function loadLocaleNumbers(){
+function loadLocaleNumbers() {
   // const locales = require.context('./locales/numbers', true, /[A-Za-z0-9-_,\s]+\.json$/i)
   // const numbers = {}
   // locales.keys().forEach(key => {
@@ -26,33 +26,33 @@ function loadLocaleNumbers(){
   // })
   // return numbers
   const numberFormats: IntlNumberFormats = {
-    "de": {
-      "currency": {
-        "style": "currency",
-        "currency": "EUR",
-        "notation": "standard",
-        "currencyDisplay":"symbol"
+    de: {
+      currency: {
+        style: 'currency',
+        currency: 'EUR',
+        notation: 'standard',
+        currencyDisplay: 'symbol',
       },
-      "decimal": {
-        "style": "decimal",
-        "minimumFractionDigits": 2,
-        "maximumFractionDigits": 2
+      decimal: {
+        style: 'decimal',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
       },
-      "percent": {
-        "style": "percent",
-        "useGrouping": false
-      }
+      percent: {
+        style: 'percent',
+        useGrouping: false,
+      },
     },
-    "en":{
-      "currency":{
-        "style": "currency",
-        "currency": "USD",
-        "notation":"standard",
-        "currencyDisplay":"symbol"
-      }
-    }
-  }
-  return numberFormats
+    en: {
+      currency: {
+        style: 'currency',
+        currency: 'USD',
+        notation: 'standard',
+        currencyDisplay: 'symbol',
+      },
+    },
+  };
+  return numberFormats;
 }
 
 const i18n = createI18n({
@@ -61,25 +61,24 @@ const i18n = createI18n({
   fallbackLocale: 'en',
   messages: loadLocaleMessages(),
   numberFormats: loadLocaleNumbers(),
-})
+});
 
-import { library } from '@fortawesome/fontawesome-svg-core'
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { fas } from '@fortawesome/free-solid-svg-icons'
+import { library } from '@fortawesome/fontawesome-svg-core';
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import { fas } from '@fortawesome/free-solid-svg-icons';
 
-library.add( fas )
+library.add(fas);
 
-const pinia = createPinia()
-pinia.use(piniaPluginPersistedstate)
+const pinia = createPinia();
+pinia.use(piniaPluginPersistedstate);
 
-const app = createApp(App)
+const app = createApp(App);
 
-app.component('icon', FontAwesomeIcon)
-app.use(router)
-app.use(i18n)
-app.use(pinia)
-app.mount('#app')
-
+app.component('icon', FontAwesomeIcon);
+app.use(router);
+app.use(i18n);
+app.use(pinia);
+app.mount('#app');
 
 // import { useAccountStore } from './store/AccountStore.ts'
 // const accountStore = useAccountStore();

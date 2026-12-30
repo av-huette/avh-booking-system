@@ -1,0 +1,2 @@
+# Prettier checks for LF, so the frontend is checked out with LF also where core.autocrlf is true.
+frontend/** text=auto eol=lf

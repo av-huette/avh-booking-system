@@ -1,80 +1,84 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
-import { useAccountStore } from '../../store/AccountStore'
-import { useLocationStore } from '../../store/LocationStore'
-import type { Account } from '../../composables/account'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
+import { useAccountStore } from '../../store/AccountStore';
+import { useLocationStore } from '../../store/LocationStore';
+import type { Account } from '../../composables/account';
 
 const props = defineProps<{
-  accountId: number | null
-  locationId: number | null
-  dateFrom: string
-  dateTo: string
-}>()
+  accountId: number | null;
+  locationId: number | null;
+  dateFrom: string;
+  dateTo: string;
+}>();
 
 const emit = defineEmits<{
-  'update:accountId': [value: number | null]
-  'update:locationId': [value: number | null]
-  'update:dateFrom': [value: string]
-  'update:dateTo': [value: string]
-}>()
+  'update:accountId': [value: number | null];
+  'update:locationId': [value: number | null];
+  'update:dateFrom': [value: string];
+  'update:dateTo': [value: string];
+}>();
 
-const account$ = useAccountStore()
-const location$ = useLocationStore()
-const accountSearch = ref('')
-const dropdownOpen = ref(false)
-const dropdownEl = ref<HTMLElement | null>(null)
+const account$ = useAccountStore();
+const location$ = useLocationStore();
+const accountSearch = ref('');
+const dropdownOpen = ref(false);
+const dropdownEl = ref<HTMLElement | null>(null);
 
 const filteredAccounts = computed(() => {
-  const s = accountSearch.value.toLowerCase()
-  const enabled = account$.accounts.filter(acc => acc.enabled)
-  if (!s) return enabled
-  return enabled.filter(acc =>
-    acc.firstName.toLowerCase().includes(s) ||
-    acc.lastName.toLowerCase().includes(s) ||
-    (acc.nickname?.toLowerCase().includes(s) ?? false)
-  )
-})
+  const s = accountSearch.value.toLowerCase();
+  const enabled = account$.accounts.filter((acc) => acc.enabled);
+  if (!s) return enabled;
+  return enabled.filter(
+    (acc) =>
+      acc.firstName.toLowerCase().includes(s) ||
+      acc.lastName.toLowerCase().includes(s) ||
+      (acc.nickname?.toLowerCase().includes(s) ?? false),
+  );
+});
 
 const selectedAccount = computed<Account | null>(() =>
-  props.accountId !== null ? (account$.byId(props.accountId) ?? null) : null
-)
+  props.accountId !== null ? (account$.byId(props.accountId) ?? null) : null,
+);
 
-const hasActiveFilters = computed(() =>
-  props.accountId !== null || props.locationId !== null || props.dateFrom !== '' || props.dateTo !== ''
-)
+const hasActiveFilters = computed(
+  () =>
+    props.accountId !== null ||
+    props.locationId !== null ||
+    props.dateFrom !== '' ||
+    props.dateTo !== '',
+);
 
 function selectAccount(acc: Account | null) {
-  emit('update:accountId', acc?.id ?? null)
-  dropdownOpen.value = false
-  accountSearch.value = ''
+  emit('update:accountId', acc?.id ?? null);
+  dropdownOpen.value = false;
+  accountSearch.value = '';
 }
 
 function selectLocation(e: Event) {
-  const value = (e.target as HTMLSelectElement).value
-  emit('update:locationId', value === '' ? null : Number(value))
+  const value = (e.target as HTMLSelectElement).value;
+  emit('update:locationId', value === '' ? null : Number(value));
 }
 
 function clearAll() {
-  emit('update:accountId', null)
-  emit('update:locationId', null)
-  emit('update:dateFrom', '')
-  emit('update:dateTo', '')
+  emit('update:accountId', null);
+  emit('update:locationId', null);
+  emit('update:dateFrom', '');
+  emit('update:dateTo', '');
 }
 
 function handleClickOutside(e: MouseEvent) {
   if (dropdownEl.value && !dropdownEl.value.contains(e.target as Node)) {
-    dropdownOpen.value = false
+    dropdownOpen.value = false;
   }
 }
 
-onMounted(() => document.addEventListener('click', handleClickOutside))
-onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
+onMounted(() => document.addEventListener('click', handleClickOutside));
+onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside));
 </script>
 
 <template>
   <div class="box filter-bar">
     <div class="field is-grouped is-flex-wrap-wrap is-align-items-center">
-
       <!-- Account Filter Dropdown -->
       <div class="control">
         <div class="dropdown" :class="{ 'is-active': dropdownOpen }" ref="dropdownEl">
@@ -126,12 +130,11 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
       <!-- Location Filter -->
       <div class="control has-icons-left">
         <div class="select" :class="{ 'is-primary': locationId !== null }">
-          <select
-            :value="locationId ?? ''"
-            @change="selectLocation"
-          >
+          <select :value="locationId ?? ''" @change="selectLocation">
             <option value="">Alle Orte</option>
-            <option v-for="loc in location$.all" :key="loc.id" :value="loc.id">{{ loc.name }}</option>
+            <option v-for="loc in location$.all" :key="loc.id" :value="loc.id">
+              {{ loc.name }}
+            </option>
           </select>
         </div>
         <span class="icon is-small is-left"><icon :icon="['fas', 'location-dot']" /></span>
@@ -180,7 +183,6 @@ onBeforeUnmount(() => document.removeEventListener('click', handleClickOutside))
           <span>Zurücksetzen</span>
         </button>
       </div>
-
     </div>
   </div>
 </template>

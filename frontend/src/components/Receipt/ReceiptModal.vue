@@ -1,99 +1,99 @@
 <script setup lang="ts">
-import { ref, computed, watchEffect } from 'vue'
-import QRCode from 'qrcode'
-import { buildKassenbelegV1, buildDigitalReceiptText, computeVatBreakdown } from '../../composables/useReceiptQrCode'
-import type { CartItem } from '../../composables/cartItem'
-import type { Account } from '../../composables/account'
-import { useSettingStore } from '../../store/SettingStore'
+import { ref, computed, watchEffect } from 'vue';
+import QRCode from 'qrcode';
+import {
+  buildKassenbelegV1,
+  buildDigitalReceiptText,
+  computeVatBreakdown,
+} from '../../composables/useReceiptQrCode';
+import type { CartItem } from '../../composables/cartItem';
+import type { Account } from '../../composables/account';
+import { useSettingStore } from '../../store/SettingStore';
 
 const props = defineProps<{
-  products: CartItem[]
-  accounts: Account[]
-  timestamp: string
-  bookingId?: number
-}>()
+  products: CartItem[];
+  accounts: Account[];
+  timestamp: string;
+  bookingId?: number;
+}>();
 
 const emit = defineEmits<{
-  close: []
-}>()
+  close: [];
+}>();
 
-const setting$ = useSettingStore()
+const setting$ = useSettingStore();
 
-const activeTab    = ref<'tse' | 'receipt'>('tse')
-const qrDataUrl    = ref('')
-const digitalQrUrl = ref('')
-const isLoading    = ref(true)
-const hasError     = ref(false)
+const activeTab = ref<'tse' | 'receipt'>('tse');
+const qrDataUrl = ref('');
+const digitalQrUrl = ref('');
+const isLoading = ref(true);
+const hasError = ref(false);
 
 const organizationName = computed(() => {
-  const s = setting$.get('organizationName')
-  return s === -1 ? '[Organisationsname]' : String(s.value)
-})
+  const s = setting$.get('organizationName');
+  return s === -1 ? '[Organisationsname]' : String(s.value);
+});
 
 watchEffect(async () => {
-  isLoading.value    = true
-  hasError.value     = false
-  qrDataUrl.value    = ''
-  digitalQrUrl.value = ''
+  isLoading.value = true;
+  hasError.value = false;
+  qrDataUrl.value = '';
+  digitalQrUrl.value = '';
 
   try {
     // ── TSE-Code ────────────────────────────────────────────────────────────
     const tseString = await buildKassenbelegV1({
-      products:  props.products,
+      products: props.products,
       timestamp: props.timestamp,
-      id:        props.bookingId,
-    })
+      id: props.bookingId,
+    });
     qrDataUrl.value = await QRCode.toDataURL(tseString, {
-      width:  256,
+      width: 256,
       margin: 2,
-      color:  { dark: '#000000', light: '#ffffff' },
-    })
+      color: { dark: '#000000', light: '#ffffff' },
+    });
 
     // ── Digitaler Kassenzettel ───────────────────────────────────────────────
     const receiptText = buildDigitalReceiptText({
-      products:     props.products,
-      timestamp:    props.timestamp,
-      id:           props.bookingId,
-      accountNames: props.accounts.map(a => a.getFullName()),
-      organizationName:     organizationName.value,
-    })
+      products: props.products,
+      timestamp: props.timestamp,
+      id: props.bookingId,
+      accountNames: props.accounts.map((a) => a.getFullName()),
+      organizationName: organizationName.value,
+    });
     digitalQrUrl.value = await QRCode.toDataURL(receiptText, {
-      width:                256,
-      margin:               2,
+      width: 256,
+      margin: 2,
       errorCorrectionLevel: 'L',
-      color:                { dark: '#000000', light: '#ffffff' },
-    })
+      color: { dark: '#000000', light: '#ffffff' },
+    });
   } catch {
-    hasError.value = true
+    hasError.value = true;
   } finally {
-    isLoading.value = false
+    isLoading.value = false;
   }
-})
+});
 
-const vatBreakdown = computed(() => computeVatBreakdown(props.products))
+const vatBreakdown = computed(() => computeVatBreakdown(props.products));
 
 const totalGross = computed(() =>
-  props.products.reduce((sum, item) => sum + item.price * item.quantity, 0)
-)
+  props.products.reduce((sum, item) => sum + item.price * item.quantity, 0),
+);
 
-const totalVat = computed(() =>
-  vatBreakdown.value.reduce((sum, e) => sum + e.vatCents, 0)
-)
+const totalVat = computed(() => vatBreakdown.value.reduce((sum, e) => sum + e.vatCents, 0));
 
 const dateString = computed(() => {
-  if (!props.timestamp) return '—'
+  if (!props.timestamp) return '—';
   return new Date(props.timestamp).toLocaleString('de-DE', {
     dateStyle: 'full',
     timeStyle: 'medium',
-  })
-})
+  });
+});
 
-const accountNames = computed(() =>
-  props.accounts.map(a => a.getFullName()).join(', ')
-)
+const accountNames = computed(() => props.accounts.map((a) => a.getFullName()).join(', '));
 
 function formatEur(cents: number): string {
-  return (cents / 100).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' })
+  return (cents / 100).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
 }
 </script>
 
@@ -101,7 +101,6 @@ function formatEur(cents: number): string {
   <div class="modal is-active">
     <div class="modal-background" @click="emit('close')" />
     <div class="modal-card receipt-card">
-
       <header class="modal-card-head">
         <p class="modal-card-title">
           <span class="icon"><icon :icon="['fas', 'receipt']" /></span>
@@ -111,16 +110,14 @@ function formatEur(cents: number): string {
       </header>
 
       <section class="modal-card-body">
-
         <!-- Vorläufige-Signatur-Warnung -->
         <div class="notification is-warning is-light mb-4">
           <span class="icon"><icon :icon="['fas', 'triangle-exclamation']" /></span>
-          <strong>Vorläufige Signatur</strong> QR-Code enthält noch keine zertifizierte TSE-Signatur.
-          Nicht für gesetzeskonforme Belegausgabe verwenden.
+          <strong>Vorläufige Signatur</strong> QR-Code enthält noch keine zertifizierte
+          TSE-Signatur. Nicht für gesetzeskonforme Belegausgabe verwenden.
         </div>
 
         <div class="receipt-layout">
-
           <!-- QR-Code -->
           <div class="qr-area">
             <div class="tabs is-boxed is-small mb-2">
@@ -135,18 +132,12 @@ function formatEur(cents: number): string {
             </div>
             <div v-if="isLoading" class="qr-placeholder is-skeleton" />
             <div v-else-if="hasError" class="qr-placeholder has-text-danger has-text-centered">
-              <icon :icon="['fas', 'circle-xmark']" size="3x" /><br>
+              <icon :icon="['fas', 'circle-xmark']" size="3x" /><br />
               QR-Code konnte nicht generiert werden.
             </div>
             <template v-else>
-              <img v-if="activeTab === 'tse'"
-                   :src="qrDataUrl"
-                   alt="TSE QR-Code"
-                   class="qr-image" />
-              <img v-else
-                   :src="digitalQrUrl"
-                   alt="Kassenzettel QR-Code"
-                   class="qr-image" />
+              <img v-if="activeTab === 'tse'" :src="qrDataUrl" alt="TSE QR-Code" class="qr-image" />
+              <img v-else :src="digitalQrUrl" alt="Kassenzettel QR-Code" class="qr-image" />
             </template>
             <p class="has-text-centered is-size-7 has-text-grey mt-1">
               {{ activeTab === 'tse' ? 'Kassenbeleg-V1 (TSE)' : 'Digitaler Kassenzettel' }}
@@ -155,7 +146,6 @@ function formatEur(cents: number): string {
 
           <!-- Belegdaten -->
           <div class="receipt-details">
-
             <table class="table is-fullwidth is-size-7 mb-2">
               <tbody>
                 <tr v-if="accountNames">
@@ -186,7 +176,9 @@ function formatEur(cents: number): string {
               </thead>
               <tbody>
                 <tr v-for="entry in vatBreakdown" :key="entry.group">
-                  <td><strong>{{ entry.group }}</strong></td>
+                  <td>
+                    <strong>{{ entry.group }}</strong>
+                  </td>
                   <td class="has-text-right">{{ entry.rate }} %</td>
                   <td class="has-text-right">{{ formatEur(entry.netCents) }}</td>
                   <td class="has-text-right">{{ formatEur(entry.vatCents) }}</td>
@@ -196,21 +188,22 @@ function formatEur(cents: number): string {
               <tfoot>
                 <tr>
                   <td colspan="3" class="has-text-grey is-size-7">inkl. MwSt. gesamt</td>
-                  <td class="has-text-right"><strong>{{ formatEur(totalVat) }}</strong></td>
-                  <td class="has-text-right"><strong>{{ formatEur(totalGross) }}</strong></td>
+                  <td class="has-text-right">
+                    <strong>{{ formatEur(totalVat) }}</strong>
+                  </td>
+                  <td class="has-text-right">
+                    <strong>{{ formatEur(totalGross) }}</strong>
+                  </td>
                 </tr>
               </tfoot>
             </table>
-
           </div>
         </div>
-
       </section>
 
       <footer class="modal-card-foot is-justify-content-flex-end">
         <button class="button" @click="emit('close')">Schließen</button>
       </footer>
-
     </div>
   </div>
 </template>

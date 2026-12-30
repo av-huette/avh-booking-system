@@ -1,13 +1,11 @@
 <script setup lang="ts">
-
 const props = defineProps<{
-  addons?: boolean
-}>()
-
+  addons?: boolean;
+}>();
 </script>
 
 <template>
-  <div class="buttons" :class="props.addons? 'has-addons' : ''">
+  <div class="buttons" :class="props.addons ? 'has-addons' : ''">
     <slot></slot>
   </div>
 </template>

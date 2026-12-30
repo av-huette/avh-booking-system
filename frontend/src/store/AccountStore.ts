@@ -1,43 +1,45 @@
-import { defineStore } from 'pinia'
-import { Account } from '../composables/account'
-import { useCategoryStore } from './CategoryStore'
+import { defineStore } from 'pinia';
+import { Account } from '../composables/account';
+import { useCategoryStore } from './CategoryStore';
 
 export const useAccountStore = defineStore('account', {
   state: () => {
     return {
       accounts: [] as Account[],
-      selected: [] as Account[]
-    }
+      selected: [] as Account[],
+    };
   },
   actions: {
-    select(acc: Account){
+    select(acc: Account) {
       this.selected = [acc];
     },
-    selectAdd(acc: Account){
-      if(this.selected.includes(acc)){ return; }
+    selectAdd(acc: Account) {
+      if (this.selected.includes(acc)) {
+        return;
+      }
       this.selected.push(acc);
     },
-    selectSubstract(acc: Account){
+    selectSubstract(acc: Account) {
       this.selected = this.selected.filter((a) => a != acc);
     },
-    unselect(){
+    unselect() {
       this.selected = [];
     },
-    getByCategory(categoryId: number, all?: boolean): Account[]{
+    getByCategory(categoryId: number, all?: boolean): Account[] {
       let enabledUsers = this.accounts as Account[];
-      if(!all){
+      if (!all) {
         enabledUsers = this.accounts.filter((acc) => {
           if (!acc.enabled) return false;
           if (!useCategoryStore().byId(acc.category)?.enabled) return false;
           return true;
         }) as Account[];
       }
-      if(categoryId == 0){
+      if (categoryId == 0) {
         return enabledUsers;
       }
-      return enabledUsers.filter((acc) => acc.category == categoryId );
+      return enabledUsers.filter((acc) => acc.category == categoryId);
     },
-    getBySearchAndCategory(searchString: string, categoryId: number, all?: boolean): Account[]{      
+    getBySearchAndCategory(searchString: string, categoryId: number, all?: boolean): Account[] {
       let search = searchString.toLowerCase();
       let byCategory = this.getByCategory(categoryId, all);
       let searchResults = byCategory.filter((acc) => {
@@ -45,32 +47,32 @@ export const useAccountStore = defineStore('account', {
           acc.firstName.toLowerCase().includes(search) ||
           acc.nickname?.toLowerCase().includes(search) ||
           acc.lastName.toLowerCase().includes(search)
-        )
-      })
+        );
+      });
       return searchResults;
     },
     byId(id: number | undefined): Account | undefined {
       let foundAcc = this.accounts.find((acc) => acc.id == id);
-      return foundAcc
+      return foundAcc;
     },
-    addAccount(newAccount: Account){
+    addAccount(newAccount: Account) {
       this.accounts.push(newAccount);
       // const socket$ = useSocketStore();
       // socket$.addAccount(newAccount);
       // socket$.queryAccounts();
     },
-    patchAccounts(newAccounts: Account[]){
-      this.$patch(state => {
-        newAccounts.forEach(newAcc => {
+    patchAccounts(newAccounts: Account[]) {
+      this.$patch((state) => {
+        newAccounts.forEach((newAcc) => {
           const newAccObj = new Account(newAcc);
-          const existing = state.accounts.find(a => a.id === newAccObj.id);
-          if(existing){
+          const existing = state.accounts.find((a) => a.id === newAccObj.id);
+          if (existing) {
             Object.assign(existing, newAccObj);
           } else {
             state.accounts.push(newAccObj);
           }
-        })
-      })
-    }
-  }
-})
+        });
+      });
+    },
+  },
+});

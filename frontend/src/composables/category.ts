@@ -5,45 +5,44 @@ type Icon = [string, string];
  */
 
 export const CategoryType = {
-    ACCOUNT: 0,
-    PRODUCT: 1
+  ACCOUNT: 0,
+  PRODUCT: 1,
 } as const;
 export type CategoryType = (typeof CategoryType)[keyof typeof CategoryType];
 
 export const CategoryTypeToString: Record<CategoryType, string> = {
-    [CategoryType.ACCOUNT]: "account",
-    [CategoryType.PRODUCT]: "product",
+  [CategoryType.ACCOUNT]: 'account',
+  [CategoryType.PRODUCT]: 'product',
 };
 export const StringToCategoryType: Record<string, CategoryType> = {
-    ["account"]: CategoryType.ACCOUNT,
-    ["product"]: CategoryType.PRODUCT,
+  ['account']: CategoryType.ACCOUNT,
+  ['product']: CategoryType.PRODUCT,
 };
 
 export const CategoryVisibility = {
-    HIDDEN: 0,
-    SHOWN: 1
+  HIDDEN: 0,
+  SHOWN: 1,
 } as const;
 export type CategoryVisibility = (typeof CategoryVisibility)[keyof typeof CategoryVisibility];
 
 export interface Category {
-    name: string
-    type: CategoryType
-    enabled: boolean
-    visibility?: CategoryVisibility
-    icon?: Icon
-    id: number
+  name: string;
+  type: CategoryType;
+  enabled: boolean;
+  visibility?: CategoryVisibility;
+  icon?: Icon;
+  id: number;
 }
 
 export class Category implements Category {
-
-    constructor(cat: Category) {
-        this.name = cat.name;
-        this.type = cat.type;
-        this.enabled = cat.enabled;
-        this.visibility = cat.visibility;
-        this.icon = cat.icon;
-        this.id = cat.id;
-    }
+  constructor(cat: Category) {
+    this.name = cat.name;
+    this.type = cat.type;
+    this.enabled = cat.enabled;
+    this.visibility = cat.visibility;
+    this.icon = cat.icon;
+    this.id = cat.id;
+  }
 }
 
 /**
@@ -51,12 +50,11 @@ export class Category implements Category {
  */
 
 export function createCategory(obj: any): Category {
-    const cat = {} as Category;
-    cat.id = obj.id;
-    cat.name = obj.name;
-    cat.enabled = obj.enabled;
-    cat.icon = obj.icon;
-    cat.type = StringToCategoryType[obj.type];
-    return new Category(cat);
+  const cat = {} as Category;
+  cat.id = obj.id;
+  cat.name = obj.name;
+  cat.enabled = obj.enabled;
+  cat.icon = obj.icon;
+  cat.type = StringToCategoryType[obj.type];
+  return new Category(cat);
 }
-

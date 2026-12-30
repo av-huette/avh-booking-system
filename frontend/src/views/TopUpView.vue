@@ -1,6 +1,6 @@
 <template>
   <AccountTopUpCard />
-  <AccountSelector show="button"/>
+  <AccountSelector show="button" />
 </template>
 
 <script lang="ts">
@@ -9,13 +9,11 @@ import AccountTopUpCard from '../components/AccountTopUpCard.vue';
 
 export default {
   data() {
-    return {
-
-    }   
+    return {};
   },
   components: {
     AccountSelector,
-    AccountTopUpCard
-  }
-}
+    AccountTopUpCard,
+  },
+};
 </script>

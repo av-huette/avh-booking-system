@@ -5,7 +5,8 @@
       <Button
         icon-position="left"
         :fa-icon="['fas', 'cart-plus']"
-        @click="$router.push({name: 'ProductAdminAdd'})">
+        @click="$router.push({ name: 'ProductAdminAdd' })"
+      >
         Produkt hinzufügen
       </Button>
     </Buttons>
@@ -22,18 +23,16 @@ import { useAccountStore } from '../../store/AccountStore';
 
 export default {
   data() {
-    return {
-
-    }
+    return {};
   },
   components: {
     ProductSelector,
     AdminLayout,
     Buttons,
-    Button
+    Button,
   },
   mounted() {
-      useAccountStore().selected = [];
+    useAccountStore().selected = [];
   },
-}
+};
 </script>

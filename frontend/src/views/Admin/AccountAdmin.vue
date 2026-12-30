@@ -5,7 +5,8 @@
       <Button
         icon-position="left"
         :fa-icon="['fas', 'user-plus']"
-        @click="$router.push({name: 'AccountAdminAdd'})">
+        @click="$router.push({ name: 'AccountAdminAdd' })"
+      >
         Account hinzufügen
       </Button>
     </Buttons>
@@ -21,15 +22,13 @@ import Buttons from '../../composables/elements/Buttons.vue';
 
 export default {
   data() {
-    return {
-
-    }
+    return {};
   },
   components: {
     AccountSelector,
     AdminLayout,
     Button,
-    Buttons
-  }
-}
+    Buttons,
+  },
+};
 </script>

@@ -2,9 +2,13 @@
   <div class="navbar-item has-dropdown is-hoverable">
     <a class="navbar-link">{{ theme$.label }}</a>
     <div class="navbar-dropdown">
-      <a v-for="t in themes" :key="t.key"
-         class="navbar-item" :class="{ 'is-active': theme$.currentTheme === t.key }"
-         @click="theme$.applyTheme(t.key)">
+      <a
+        v-for="t in themes"
+        :key="t.key"
+        class="navbar-item"
+        :class="{ 'is-active': theme$.currentTheme === t.key }"
+        @click="theme$.applyTheme(t.key)"
+      >
         {{ t.label }}
       </a>
     </div>
@@ -22,14 +26,14 @@
 </style>
 
 <script lang="ts">
-import { useThemeStore, THEMES } from '../store/themeStore'
+import { useThemeStore, THEMES } from '../store/themeStore';
 
 export default {
   data() {
     return {
       theme$: useThemeStore(),
       themes: THEMES,
-    }
-  }
-}
+    };
+  },
+};
 </script>

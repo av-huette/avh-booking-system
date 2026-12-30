@@ -1,15 +1,15 @@
 <script setup lang="ts">
 defineProps<{
-  modelValue: boolean
-  error: { code: string, message: string, details?: string } | null
-}>()
+  modelValue: boolean;
+  error: { code: string; message: string; details?: string } | null;
+}>();
 
 const emit = defineEmits<{
-  'update:modelValue': [value: boolean]
-}>()
+  'update:modelValue': [value: boolean];
+}>();
 
 function close() {
-  emit('update:modelValue', false)
+  emit('update:modelValue', false);
 }
 </script>
 

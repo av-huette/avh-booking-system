@@ -10,29 +10,40 @@
   </p>
   <!-- Category Filter -->
   <div class="tags is-flex is-justify-content-space-around category-filter">
-    <button class="tag is-hoverable" :class="selectedCategory == 0 ? 'is-primary' : ''" @click="selectCategory(0)">All</button>
-    <button v-for="category in categories" class="tag is-hoverable" :class="selectedCategory == category.id ? 'is-primary' : ''" @click="selectCategory(category.id)">
-      <span class="icon"><icon :icon="category.icon"/></span>
+    <button
+      class="tag is-hoverable"
+      :class="selectedCategory == 0 ? 'is-primary' : ''"
+      @click="selectCategory(0)"
+    >
+      All
+    </button>
+    <button
+      v-for="category in categories"
+      class="tag is-hoverable"
+      :class="selectedCategory == category.id ? 'is-primary' : ''"
+      @click="selectCategory(category.id)"
+    >
+      <span class="icon"><icon :icon="category.icon" /></span>
       <span>{{ category.name }}</span>
     </button>
   </div>
-  <hr>
+  <hr />
 
-  <ShowAccountButton v-if="show=='button'" :accounts="accounts" />
-  <ShowAccountList v-if="show=='list'" :accounts="accounts" />
+  <ShowAccountButton v-if="show == 'button'" :accounts="accounts" />
+  <ShowAccountList v-if="show == 'list'" :accounts="accounts" />
 </template>
 
 <style scoped>
-.icon.is-right{
+.icon.is-right {
   pointer-events: all;
-  cursor:pointer;
+  cursor: pointer;
 }
-.category-filter{
+.category-filter {
   margin-bottom: 0;
-  margin-top:.5rem;
+  margin-top: 0.5rem;
 }
-hr{
-  margin:.5rem;
+hr {
+  margin: 0.5rem;
 }
 </style>
 
@@ -45,33 +56,33 @@ import ShowAccountList from './ShowAccountList.vue';
 export default {
   components: {
     ShowAccountButton,
-    ShowAccountList
+    ShowAccountList,
   },
   props: {
     show: String,
-    all: Boolean
+    all: Boolean,
   },
   data() {
     return {
       account$: useAccountStore(),
       category$: useCategoryStore(),
       selectedCategory: 0 as number,
-      search: "" as string
-    }
+      search: '' as string,
+    };
   },
   methods: {
-    selectCategory(categoryId: number){
+    selectCategory(categoryId: number) {
       this.selectedCategory = categoryId;
-    }
+    },
   },
   computed: {
-    accounts(){
+    accounts() {
       return this.account$.getBySearchAndCategory(this.search, this.selectedCategory, this.all);
     },
-    categories(){
+    categories() {
       if (this.all) return this.category$.accountCategories;
-      return this.category$.accountCategories.filter(cat => cat.enabled);
-    }
-  }
-}
+      return this.category$.accountCategories.filter((cat) => cat.enabled);
+    },
+  },
+};
 </script>

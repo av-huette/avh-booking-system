@@ -1,67 +1,74 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import type { Product } from '../composables/product'
-import type { Category } from '../composables/category'
-import type { ProductGroup } from '../composables/productGroup'
-import { useProductStore } from '../store/ProductStore'
-import { useProductVisibilityStore } from '../store/ProductVisibilityStore'
-import { useCategoryStore } from '../store/CategoryStore'
-import { useProductGroupStore } from '../store/ProductGroupStore'
-import { useTillStore } from '../store/TillStore'
-import { useSettingStore } from '../store/SettingStore'
+import { computed } from 'vue';
+import type { Product } from '../composables/product';
+import type { Category } from '../composables/category';
+import type { ProductGroup } from '../composables/productGroup';
+import { useProductStore } from '../store/ProductStore';
+import { useProductVisibilityStore } from '../store/ProductVisibilityStore';
+import { useCategoryStore } from '../store/CategoryStore';
+import { useProductGroupStore } from '../store/ProductGroupStore';
+import { useTillStore } from '../store/TillStore';
+import { useSettingStore } from '../store/SettingStore';
 
-const product$ = useProductStore()
-const visibility$ = useProductVisibilityStore()
-const category$ = useCategoryStore()
-const productGroup$ = useProductGroupStore()
-const setting$ = useSettingStore()
-const till$ = useTillStore()
+const product$ = useProductStore();
+const visibility$ = useProductVisibilityStore();
+const category$ = useCategoryStore();
+const productGroup$ = useProductGroupStore();
+const setting$ = useSettingStore();
+const till$ = useTillStore();
 
 const compTitle = computed(() => {
-  const cT = setting$.get('compTitle')
-  return cT == -1 ? null : cT.value
-})
+  const cT = setting$.get('compTitle');
+  return cT == -1 ? null : cT.value;
+});
 
-const locationName = computed(() => till$.currentLocation?.name)
+const locationName = computed(() => till$.currentLocation?.name);
 
 // A product is active if it has at least one visibility (at the current location)
-const activeProductIds = computed(() => new Set(
-  visibility$.visibilities
-    .filter(vis => till$.locationId == null || vis.locationId == till$.locationId)
-    .map(vis => vis.productId)
-))
+const activeProductIds = computed(
+  () =>
+    new Set(
+      visibility$.visibilities
+        .filter((vis) => till$.locationId == null || vis.locationId == till$.locationId)
+        .map((vis) => vis.productId),
+    ),
+);
 
-const activeProducts = computed(() => product$.products.filter(prod =>
-  activeProductIds.value.has(prod.id ?? -1) && category$.byId(prod.category)?.enabled
-))
+const activeProducts = computed(() =>
+  product$.products.filter(
+    (prod) => activeProductIds.value.has(prod.id ?? -1) && category$.byId(prod.category)?.enabled,
+  ),
+);
 
-const byName = (a: Product, b: Product) => a.name.localeCompare(b.name)
+const byName = (a: Product, b: Product) => a.name.localeCompare(b.name);
 
 const sections = computed(() => {
   return [...category$.productCategories]
     .sort((a, b) => a.name.localeCompare(b.name))
     .map((category: Category) => {
-      const products = activeProducts.value.filter(prod => prod.category == category.id)
+      const products = activeProducts.value.filter((prod) => prod.category == category.id);
       const ungrouped = products
-        .filter(prod => prod.productGroup == 0 || productGroup$.byId(prod.productGroup) == undefined)
-        .sort(byName)
+        .filter(
+          (prod) => prod.productGroup == 0 || productGroup$.byId(prod.productGroup) == undefined,
+        )
+        .sort(byName);
 
       const groups = productGroup$.tree
         .map(({ group, depth }) => ({
           group,
           depth,
-          products: products.filter(prod => prod.productGroup == group.id).sort(byName)
+          products: products.filter((prod) => prod.productGroup == group.id).sort(byName),
         }))
         // Keep groups that contain products themselves or in one of their subgroups
         .filter(({ group }) => {
-          const ids = [group.id, ...productGroup$.descendantIds(group.id as number)]
-          return products.some(prod => ids.includes(prod.productGroup))
-        }) as { group: ProductGroup, depth: number, products: Product[] }[]
+          const ids = [group.id, ...productGroup$.descendantIds(group.id as number)];
+          return products.some((prod) => ids.includes(prod.productGroup));
+        }) as { group: ProductGroup; depth: number; products: Product[] }[];
 
-      return { category, ungrouped, groups }
+      return { category, ungrouped, groups };
     })
-    .filter(section => section.ungrouped.length > 0 || section.groups.length > 0)
-})
+    .filter((section) => section.ungrouped.length > 0 || section.groups.length > 0);
+});
 </script>
 
 <template>
@@ -71,7 +78,11 @@ const sections = computed(() => {
       <p v-if="locationName" class="subtitle is-3">{{ locationName }}</p>
     </header>
 
-    <section v-for="{ category, ungrouped, groups } in sections" :key="category.id" class="menu-category">
+    <section
+      v-for="{ category, ungrouped, groups } in sections"
+      :key="category.id"
+      class="menu-category"
+    >
       <h1 class="title is-2">
         <span v-if="category.icon" class="icon mr-3"><icon :icon="category.icon" /></span>
         <span>{{ category.name }}</span>
@@ -82,7 +93,9 @@ const sections = computed(() => {
           <div v-for="product in ungrouped" :key="product.id" class="menu-product">
             <span class="menu-product-name">{{ product.name }}</span>
             <span class="has-text-grey">{{ product.size }} {{ product.getUnit()?.name }}</span>
-            <span class="menu-product-price has-text-weight-semibold">{{ $n(product.price / 100, 'currency') }}</span>
+            <span class="menu-product-price has-text-weight-semibold">{{
+              $n(product.price / 100, 'currency')
+            }}</span>
           </div>
         </div>
 
@@ -90,16 +103,20 @@ const sections = computed(() => {
           v-for="{ group, depth, products } in groups"
           :key="group.id"
           class="menu-block"
-          :style="{ paddingLeft: depth * 1 + 'em' }">
+          :style="{ paddingLeft: depth * 1 + 'em' }"
+        >
           <h2
             class="has-text-weight-bold has-text-primary"
-            :style="{ fontSize: Math.max(1.5 - depth * 0.25, 1) + 'em' }">
+            :style="{ fontSize: Math.max(1.5 - depth * 0.25, 1) + 'em' }"
+          >
             {{ group.name }}
           </h2>
           <div v-for="product in products" :key="product.id" class="menu-product">
             <span class="menu-product-name">{{ product.name }}</span>
             <span class="has-text-grey">{{ product.size }} {{ product.getUnit()?.name }}</span>
-            <span class="menu-product-price has-text-weight-semibold">{{ $n(product.price / 100, 'currency') }}</span>
+            <span class="menu-product-price has-text-weight-semibold">{{
+              $n(product.price / 100, 'currency')
+            }}</span>
           </div>
         </div>
       </div>

@@ -25,16 +25,16 @@
                   <div class="select is-fullwidth">
                     <select v-model="locationId">
                       <option :value="null" disabled>Select a location</option>
-                      <option v-for="loc in location$.all" :key="loc.id" :value="loc.id">{{ loc.name }}</option>
+                      <option v-for="loc in location$.all" :key="loc.id" :value="loc.id">
+                        {{ loc.name }}
+                      </option>
                     </select>
                   </div>
                 </div>
               </div>
               <div class="field">
                 <div class="control">
-                  <button class="button is-primary" :disabled="!canSave" @click="save">
-                    Save
-                  </button>
+                  <button class="button is-primary" :disabled="!canSave" @click="save">Save</button>
                 </div>
               </div>
             </div>

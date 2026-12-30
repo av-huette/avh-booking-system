@@ -1,4 +1,4 @@
-import { defineStore } from 'pinia'
+import { defineStore } from 'pinia';
 import { Booking } from '../composables/booking';
 import type { CartItem } from '../composables/cartItem';
 import type { BookingType } from '../composables/booking';
@@ -9,11 +9,10 @@ export const useBookingStore = defineStore('booking', {
   state: () => {
     return {
       bookings: [] as Booking[],
-      
-    }
+    };
   },
-  actions:{
-    addBooking(cartItems: CartItem[], account: Account, type: BookingType, reference?: Booking){
+  actions: {
+    addBooking(cartItems: CartItem[], account: Account, type: BookingType, reference?: Booking) {
       const timestamp = new Date(Date.now()).toISOString();
       let newBooking = new Booking({
         products: cartItems,
@@ -28,6 +27,6 @@ export const useBookingStore = defineStore('booking', {
       console.log(newBooking);
       // ToDo: add listener to store mutations to communicate with websocket
       // Let Websocket send mutations to the accounts, so that these will be patched automatically
-    }
-  }
+    },
+  },
 });

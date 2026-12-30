@@ -14,7 +14,8 @@ npm run format   # Format with Prettier
 
 ## Checks
 
-Before suggesting a commit, from the repository root: `make check-frontend` (runs `npm run build`: type check, then build).
+Before suggesting a commit, from the repository root: `make check-frontend` (runs `make lint-frontend`, which is `npm run lint`: ESLint and Prettier check; then `npm run build`: type check, then build).
+If the Prettier check fails, run `npm run format`.
 
 ## Environment
 

@@ -401,7 +401,7 @@ export class WebSocketClient {
         try {
           handler(data);
         } catch (error) {
-          console.error(`Error in ${event} handler:`, error);
+          console.error('Error in %s handler:', event, error);
         }
       });
     }

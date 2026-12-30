@@ -75,6 +75,7 @@ import { useLocationStore } from '../../store/LocationStore';
 import { useSettingStore } from '../../store/SettingStore';
 import { useRightsStore } from '../../store/RightsStore';
 import type { Product } from '../../composables/product';
+import { useTillStore } from '../../store/TillStore.ts';
 
 export default {
   components: {
@@ -98,7 +99,8 @@ export default {
       selectedCategory: 0 as number,
       search: "" as string,
       showHidden: false as boolean,
-      selectedLocationIds: [useSettingStore().locationId].filter((id) => id != null) as number[]
+      selectedLocationIds: useLocationStore().all.map(({id}) => id) as number[],
+      till$: useTillStore(),
     }
   },
   methods: {
@@ -125,8 +127,8 @@ export default {
     canSeeAllLocations(): boolean {
       return this.rights$.canSeeAllLocations;
     },
-    effectiveLocationIds(): (number | null)[] {
-      return this.canSeeAllLocations ? this.selectedLocationIds : [this.setting$.locationId];
+    effectiveLocationIds(): (number)[] {
+      return this.canSeeAllLocations ? this.selectedLocationIds : [this.till$.currentLocation?.id ?? 0];
     },
     baseProducts(): Product[] {
       let selectedAccountCategorys = [...new Set(this.account$.selected.map(a => a.category))] as number[];

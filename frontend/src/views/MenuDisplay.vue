@@ -8,12 +8,13 @@ import { useProductVisibilityStore } from '../store/ProductVisibilityStore'
 import { useCategoryStore } from '../store/CategoryStore'
 import { useProductGroupStore } from '../store/ProductGroupStore'
 import { useTillStore } from '../store/TillStore'
+import { useSettingStore } from '../store/SettingStore'
 
 const product$ = useProductStore()
 const visibility$ = useProductVisibilityStore()
 const category$ = useCategoryStore()
 const productGroup$ = useProductGroupStore()
-
+const setting$ = useSettingStore()
 const till$ = useTillStore()
 
 const compTitle = computed(() => {
@@ -21,7 +22,7 @@ const compTitle = computed(() => {
   return cT == -1 ? null : cT.value
 })
 
-const locationName = computed(() => setting$.currentLocation?.name)
+const locationName = computed(() => till$.currentLocation?.name)
 
 // A product is active if it has at least one visibility (at the current location)
 const activeProductIds = computed(() => new Set(

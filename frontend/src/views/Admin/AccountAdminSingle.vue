@@ -228,7 +228,7 @@ function startSave() {
     </div>
   </div>
 
-  <hr class="divider"></hr>
+  <hr class="divider" />
   <div class="columns">
     <div class="column is-3">Show Advanced Settings</div>
     <div class="column">
@@ -243,7 +243,7 @@ function startSave() {
     </div>
   </div>
 
-  <hr class="divider" v-if="showAdvanced"></hr>
+  <hr class="divider" v-if="showAdvanced" />
   <div class="columns">
     <div class="column is-3"></div>
     <div class="column">

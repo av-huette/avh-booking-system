@@ -6,7 +6,7 @@
           <button class="button" @click="cart$.removeFromCart(content.product)"><icon :icon="['fas', 'trash']" /></button>
         </p>
         <p class="control has-icons-left has-icons-right">
-          <input :value="content.quantity" @change="setQuant($event)" type="number" class="input"></input>
+          <input :value="content.quantity" @change="setQuant($event)" type="number" class="input" />
           <span class="icon is-left" @click="cart$.changeQuantity(content.product, -1)"><icon :icon="['fas', 'circle-minus']" /></span>
           <span class="icon is-right" @click="cart$.changeQuantity(content.product, 1)"><icon :icon="['fas', 'circle-plus']" /></span>
         </p>

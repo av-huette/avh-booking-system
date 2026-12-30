@@ -2,7 +2,7 @@
   <section class="fixed-grid has-1-cols-mobile has-3-cols-tablet">
     <div class="grid">
       <div style="position:absolute; z-index:-50; left:50%; transform: translateX(-50%); opacity:.6;">
-        <img v-if="organizationLogo != null" :src="organizationLogo"></img>
+        <img v-if="organizationLogo != null" :src="organizationLogo" />
       </div>
     <OrderViewer :allowEdit="true" :accounts="account$.selected" :totals="cart$.getTotals" :categoryTotals="cart$.totalsByCategory" :contents="cart$.cartItems" :location-name="till$.currentLocation?.name"/>
 

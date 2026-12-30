@@ -173,8 +173,10 @@ CREATE TABLE IF NOT EXISTS "order"
 (
     order_id   SERIAL PRIMARY KEY,
     account    INTEGER   NOT NULL,
+    location   INTEGER   NOT NULL,
     created_at TIMESTAMP NOT NULL DEFAULT NOW(),
-    FOREIGN KEY (account) REFERENCES account (account_id)
+    FOREIGN KEY (account) REFERENCES account (account_id),
+    FOREIGN KEY (location) REFERENCES location (location_id)
 );
 
 CREATE TABLE IF NOT EXISTS order_item

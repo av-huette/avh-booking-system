@@ -30,7 +30,7 @@ func resultRows() map[repo.TableName]any {
 	category.ID, category.Enabled = 1, true
 	location := models.CreateLocation("Bar")
 	location.ID = 1
-	order := models.CreateOrder(1)
+	order := models.CreateOrder(1, 1)
 	order.ID, order.CreatedAt = 1, createdAt
 	product := models.CreateProduct("Beer", 250, 1, 1, 500, 1, 1)
 	product.ID, product.CreatedAt = 1, createdAt

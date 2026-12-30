@@ -150,9 +150,9 @@ VALUES (1, 1, 5),
        (2, 2, 3),
        (3, 1, 2);
 
-INSERT INTO "order"(account)
-VALUES (1),
-       (2);
+INSERT INTO "order"(account, location)
+VALUES (1, 1),
+       (2, 2);
 
 INSERT INTO order_item(order_id, product, quantity, product_price)
 VALUES (1, 1, 2, 1800),

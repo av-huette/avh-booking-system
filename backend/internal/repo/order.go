@@ -49,10 +49,10 @@ func (m *OrderStore) GetByID(ctx context.Context, id int) (*models.Order, error)
 // Insert adds a new order to the database.
 func (m *OrderStore) Insert(ctx context.Context, order models.Order) (int, error) {
 	query := `
-        INSERT INTO "order" (account)
-        VALUES ($1)
+        INSERT INTO "order" (account, location)
+        VALUES ($1, $2)
         RETURNING order_id`
 	var id int
-	err := m.DB.QueryRow(ctx, query, order.AccountID).Scan(&id)
+	err := m.DB.QueryRow(ctx, query, order.AccountID, order.LocationID).Scan(&id)
 	return id, err
 }

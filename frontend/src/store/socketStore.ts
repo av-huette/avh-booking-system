@@ -19,12 +19,12 @@ export const useSocketStore = defineStore('notificationStore', {
       this.wsClient.send({ type: 'hello', content: msg });
     },
     addAccount(newAccount: Account) {
-      let payload = {
+      const payload = {
         operation: 'insert',
         table: 'account',
         values: newAccount,
       };
-      let msg = { type: 'mutation', payload: payload };
+      const msg = { type: 'mutation', payload: payload };
       //console.debug(msg)
       this.wsClient.send(msg);
     },
@@ -33,47 +33,47 @@ export const useSocketStore = defineStore('notificationStore', {
       const operation = 'update';
       const values = refAccount;
       const where = { account_id: refAccount.id?.toString() };
-      let payload = {
+      const payload = {
         operation: operation,
         table: table,
         where: where,
         values: values,
       };
-      let msg = { type: 'mutation', payload: payload };
+      const msg = { type: 'mutation', payload: payload };
       this.wsClient.send(msg);
     },
     addVisibility(newVisibility: ProductVisibility) {
-      let payload = {
+      const payload = {
         operation: 'insert',
         table: 'product_visibility',
         values: newVisibility,
       };
-      let msg = { type: 'mutation', payload: payload };
+      const msg = { type: 'mutation', payload: payload };
       //console.debug(msg)
       this.wsClient.send(msg);
     },
     removeVisibility(visId: number) {
-      let payload = {
+      const payload = {
         operation: 'delete',
         table: 'product_visibility',
         where: { product_visibility_id: visId.toString() },
       };
-      let msg = { type: 'mutation', payload: payload };
+      const msg = { type: 'mutation', payload: payload };
       //console.debug(msg)
       this.wsClient.send(msg);
     },
     addProduct(newProduct: Product) {
-      let payload = {
+      const payload = {
         operation: 'insert',
         table: 'product',
         values: newProduct,
       };
-      let msg = { type: 'mutation', payload: payload };
+      const msg = { type: 'mutation', payload: payload };
       //console.debug(msg)
       this.wsClient.send(msg);
     },
     updateProduct(product: Product) {
-      let payload = {
+      const payload = {
         operation: 'update',
         table: 'product',
         where: { product_id: product.id?.toString() },
@@ -82,7 +82,7 @@ export const useSocketStore = defineStore('notificationStore', {
       this.wsClient.send({ type: 'mutation', payload: payload });
     },
     deleteProductGroup(id: number) {
-      let payload = {
+      const payload = {
         operation: 'delete',
         table: 'product_group',
         where: { product_group_id: id.toString() },
@@ -90,7 +90,7 @@ export const useSocketStore = defineStore('notificationStore', {
       this.wsClient.send({ type: 'mutation', payload: payload });
     },
     addProductGroup(name: string, parentId: number | null) {
-      let payload = {
+      const payload = {
         operation: 'insert',
         table: 'product_group',
         values: { name: name, parent_id: parentId },
@@ -98,7 +98,7 @@ export const useSocketStore = defineStore('notificationStore', {
       this.wsClient.send({ type: 'mutation', payload: payload });
     },
     updateProductGroup(id: number, name: string, parentId: number | null) {
-      let payload = {
+      const payload = {
         operation: 'update',
         table: 'product_group',
         where: { product_group_id: id.toString() },
@@ -107,7 +107,7 @@ export const useSocketStore = defineStore('notificationStore', {
       this.wsClient.send({ type: 'mutation', payload: payload });
     },
     addUnit(name: string) {
-      let payload = {
+      const payload = {
         operation: 'insert',
         table: 'unit',
         values: { name: name },
@@ -115,7 +115,7 @@ export const useSocketStore = defineStore('notificationStore', {
       this.wsClient.send({ type: 'mutation', payload: payload });
     },
     updateUnit(id: number, name: string) {
-      let payload = {
+      const payload = {
         operation: 'update',
         table: 'unit',
         where: { unit_id: id.toString() },
@@ -124,7 +124,7 @@ export const useSocketStore = defineStore('notificationStore', {
       this.wsClient.send({ type: 'mutation', payload: payload });
     },
     addVat(rate: number, buKey: string) {
-      let payload = {
+      const payload = {
         operation: 'insert',
         table: 'vat',
         //ToDo: column name 'bu_key' to be agreed with Matthi, backend/DB column does not exist yet
@@ -133,7 +133,7 @@ export const useSocketStore = defineStore('notificationStore', {
       this.wsClient.send({ type: 'mutation', payload: payload });
     },
     updateVat(id: number, rate: number, buKey: string) {
-      let payload = {
+      const payload = {
         operation: 'update',
         table: 'vat',
         where: { vat_id: id.toString() },
@@ -143,7 +143,7 @@ export const useSocketStore = defineStore('notificationStore', {
       this.wsClient.send({ type: 'mutation', payload: payload });
     },
     addCategory(newCategory: { name: string; icon: [string, string]; type: string }) {
-      let payload = {
+      const payload = {
         operation: 'insert',
         table: 'category',
         values: {
@@ -153,11 +153,11 @@ export const useSocketStore = defineStore('notificationStore', {
           type: newCategory.type,
         },
       };
-      let msg = { type: 'mutation', payload: payload };
+      const msg = { type: 'mutation', payload: payload };
       this.wsClient.send(msg);
     },
     toggleAccountEnabled(id: number, enabled: boolean) {
-      let payload = {
+      const payload = {
         operation: 'update',
         table: 'account',
         where: { account_id: id.toString() },
@@ -166,7 +166,7 @@ export const useSocketStore = defineStore('notificationStore', {
       this.wsClient.send({ type: 'mutation', payload: payload });
     },
     toggleCategoryEnabled(id: number, enabled: boolean) {
-      let payload = {
+      const payload = {
         operation: 'update',
         table: 'category',
         where: { category_id: id.toString() },
@@ -175,7 +175,7 @@ export const useSocketStore = defineStore('notificationStore', {
       this.wsClient.send({ type: 'mutation', payload: payload });
     },
     updateCategory(cat: { id: number; name: string; icon: [string, string]; type: string }) {
-      let payload = {
+      const payload = {
         operation: 'update',
         table: 'category',
         where: { category_id: cat.id.toString() },
@@ -185,79 +185,79 @@ export const useSocketStore = defineStore('notificationStore', {
           type: cat.type,
         },
       };
-      let msg = { type: 'mutation', payload: payload };
+      const msg = { type: 'mutation', payload: payload };
       this.wsClient.send(msg);
     },
     queryCategories() {
-      let payload = {
+      const payload = {
         table: 'category',
       };
-      let msg = { type: 'query', payload: payload };
+      const msg = { type: 'query', payload: payload };
       //console.debug(msg)
       this.wsClient.send(msg);
     },
     queryAccounts() {
-      let payload = {
+      const payload = {
         table: 'account',
         sort: { column: 'nickname', order: 'asc' },
       };
-      let msg = { type: 'query', payload: payload };
+      const msg = { type: 'query', payload: payload };
       //console.debug(msg)
       this.wsClient.send(msg);
     },
     queryProductGroups() {
-      let payload = {
+      const payload = {
         table: 'product_group',
       };
-      let msg = { type: 'query', payload: payload };
+      const msg = { type: 'query', payload: payload };
       //console.debug(msg)
       this.wsClient.send(msg);
     },
     queryUnits() {
-      let payload = {
+      const payload = {
         table: 'unit',
       };
-      let msg = { type: 'query', payload: payload };
+      const msg = { type: 'query', payload: payload };
       //console.debug(msg)
       this.wsClient.send(msg);
     },
     queryVats() {
-      let payload = {
+      const payload = {
         table: 'vat',
       };
-      let msg = { type: 'query', payload: payload };
+      const msg = { type: 'query', payload: payload };
       //console.debug(msg)
       this.wsClient.send(msg);
     },
     queryProducts() {
-      let payload = {
+      const payload = {
         table: 'product',
       };
-      let msg = { type: 'query', payload: payload };
+      const msg = { type: 'query', payload: payload };
       //console.debug(msg)
       this.wsClient.send(msg);
     },
     queryLocations() {
-      let payload = {
+      const payload = {
         table: 'location',
       };
-      let msg = { type: 'query', payload: payload };
+      const msg = { type: 'query', payload: payload };
       //console.debug(msg)
       this.wsClient.send(msg);
     },
     queryProductVisibilities() {
-      let payload = {
+      const payload = {
         table: 'product_visibility',
       };
-      let msg = { type: 'query', payload: payload };
+      const msg = { type: 'query', payload: payload };
       //console.debug(msg)
       this.wsClient.send(msg);
     },
     queryRights() {
-      let payload = {
+      const payload = {
         table: 'rights',
       };
-      let msg = { type: 'query', payload: payload };
+      const msg = { type: 'query', payload: payload };
       this.wsClient.send(msg);
     },
     getAllFromDb() {

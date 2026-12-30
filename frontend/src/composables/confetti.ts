@@ -39,22 +39,22 @@ export const fireConfettiFromSides = () => {
 
 // Fireworks
 export const fireworks = () => {
-  var duration = 5 * 1000;
-  var animationEnd = Date.now() + duration;
-  var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+  const duration = 5 * 1000;
+  const animationEnd = Date.now() + duration;
+  const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
 
   function randomInRange(min: number, max: number) {
     return Math.random() * (max - min) + min;
   }
 
-  var interval = setInterval(function () {
-    var timeLeft = animationEnd - Date.now();
+  const interval = setInterval(function () {
+    const timeLeft = animationEnd - Date.now();
 
     if (timeLeft <= 0) {
       return clearInterval(interval);
     }
 
-    var particleCount = 50 * (timeLeft / duration);
+    const particleCount = 50 * (timeLeft / duration);
     // since particles fall down, start a bit higher than random
     confetti({
       ...defaults,
@@ -90,7 +90,7 @@ export const startSnow = () => {
 
   const frame = () => {
     const timeLeft = animationEnd - Date.now();
-    var ticks = Math.max(200, 500 * (timeLeft / duration));
+    const ticks = Math.max(200, 500 * (timeLeft / duration));
     skew = Math.max(0.8, skew - 0.001);
 
     // Create multiple snowflakes with different colors
@@ -132,11 +132,11 @@ export const stopSnow = () => {
 
 // Payment
 export const paymentConfetti = () => {
-  var scalar = 3;
-  var coin = confetti.shapeFromText({ text: '🪙', scalar });
-  var dollarSign = confetti.shapeFromText({ text: '💲', scalar });
+  const scalar = 3;
+  const coin = confetti.shapeFromText({ text: '🪙', scalar });
+  const dollarSign = confetti.shapeFromText({ text: '💲', scalar });
 
-  var defaults = {
+  const defaults = {
     spread: 360,
     ticks: 100,
     gravity: 0,
@@ -167,11 +167,11 @@ export const paymentConfetti = () => {
 
 // Booking
 export const bookingConfetti = () => {
-  var scalar = 5;
+  const scalar = 5;
   //var beers = confetti.shapeFromText({text: '🍻', scalar});
-  var beer = confetti.shapeFromText({ text: '🍺', scalar });
+  const beer = confetti.shapeFromText({ text: '🍺', scalar });
 
-  var defaults = {
+  const defaults = {
     spread: 0, // horizontal movement
     ticks: 200,
     gravity: 0, // horizontal movement
@@ -206,10 +206,10 @@ export const bookingConfetti = () => {
 }; // paymentConfetti
 
 export const huetteConfetti = () => {
-  var end = Date.now() + 5 * 1000;
+  const end = Date.now() + 5 * 1000;
 
   // go Buckeyes!
-  var colors = ['#73b7f6', '#ffffff'];
+  const colors = ['#73b7f6', '#ffffff'];
 
   (function frame() {
     confetti({

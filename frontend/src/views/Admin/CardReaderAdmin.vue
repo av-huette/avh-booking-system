@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
 import AdminLayout from '../../components/AdminLayout.vue';
-import Buttons from '../../composables/elements/Buttons.vue';
-import Button from '../../composables/elements/Button.vue';
+import ButtonGroup from '../../composables/elements/ButtonGroup.vue';
+import BaseButton from '../../composables/elements/BaseButton.vue';
 import { useLocationStore } from '../../store/LocationStore';
 
 interface CardReader {
@@ -122,16 +122,16 @@ function reset() {
     </div>
 
     <div class="is-flex is-align-items-center">
-      <Buttons>
-        <Button
+      <ButtonGroup>
+        <BaseButton
           :fa-icon="['fas', 'times']"
           icon-position="left"
           @click="reset"
           :disabled="!isDirty || saveStatus === 'pending'"
         >
           Zurücksetzen
-        </Button>
-        <Button
+        </BaseButton>
+        <BaseButton
           class="is-primary"
           @click="save"
           :fa-icon="['fas', 'save']"
@@ -139,8 +139,8 @@ function reset() {
           :disabled="!isDirty || saveStatus === 'pending'"
         >
           Speichern
-        </Button>
-      </Buttons>
+        </BaseButton>
+      </ButtonGroup>
       <span v-if="saveStatus === 'pending'" class="ml-3 icon has-text-grey">
         <icon :icon="['fas', 'spinner']" :spin="true" />
       </span>

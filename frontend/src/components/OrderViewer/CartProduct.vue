@@ -24,7 +24,7 @@
         >{{ content.product.name }} ({{ content.product.size }}
         {{ content.product.getUnit()?.name }})</span
       >
-      <span v-for="category in content.categories" class="tag category-tag">
+      <span v-for="category in content.categories" :key="category.id" class="tag category-tag">
         <span class="icon"><icon :icon="category.icon" /></span>
         <span>{{ category.name }}</span>
       </span>

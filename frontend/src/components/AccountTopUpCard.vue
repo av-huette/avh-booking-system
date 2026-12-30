@@ -32,20 +32,20 @@
         </div>
       </div>
 
-      <Buttons>
-        <Button
+      <ButtonGroup>
+        <BaseButton
           :fa-icon="['fas', 'list']"
           icon-position="left"
           title="List all Orders of this Account"
           @click="goToOrders"
         >
           List Orders
-        </Button>
+        </BaseButton>
 
-        <Button class="is-success" :fa-icon="['fas', 'coins']" icon-position="right">
+        <BaseButton class="is-success" :fa-icon="['fas', 'coins']" icon-position="right">
           Top up
-        </Button>
-      </Buttons>
+        </BaseButton>
+      </ButtonGroup>
     </div>
   </div>
 
@@ -136,8 +136,8 @@
 <script lang="ts">
 import { useAccountStore } from '../store/AccountStore';
 import { useCategoryStore } from '../store/CategoryStore';
-import Button from '../composables/elements/Button.vue';
-import Buttons from '../composables/elements/Buttons.vue';
+import BaseButton from '../composables/elements/BaseButton.vue';
+import ButtonGroup from '../composables/elements/ButtonGroup.vue';
 
 export default {
   data() {
@@ -147,8 +147,8 @@ export default {
     };
   },
   components: {
-    Button,
-    Buttons,
+    BaseButton,
+    ButtonGroup,
   },
   methods: {
     goToOrders() {
@@ -160,8 +160,8 @@ export default {
   },
   computed: {
     categoryIcon() {
-      let hasSelectedAccount = this.account$.selected.length > 0;
-      let undefindedCategoryIcon = ['fas', 'circle-info'];
+      const hasSelectedAccount = this.account$.selected.length > 0;
+      const undefindedCategoryIcon = ['fas', 'circle-info'];
       if (!hasSelectedAccount) {
         return undefindedCategoryIcon;
       }

@@ -16,7 +16,7 @@ export class AccountOption implements AccountOption {
   }
 
   public copy(): AccountOption {
-    let newAccountOption = new AccountOption(this);
+    const newAccountOption = new AccountOption(this);
     return newAccountOption;
   }
 

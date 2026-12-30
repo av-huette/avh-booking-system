@@ -19,7 +19,7 @@ export const useProductVisibilityStore = defineStore('product_visibility', {
       return this.visibilities.find((vis) => vis.id == id);
     },
     byProductId(id: number) {
-      let foundVis = this.visibilities.filter((vis) => {
+      const foundVis = this.visibilities.filter((vis) => {
         return vis.productId == id;
       });
       return foundVis;

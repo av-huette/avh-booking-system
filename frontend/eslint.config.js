@@ -12,6 +12,8 @@ export default defineConfigWithVueTs(
       '@typescript-eslint/no-explicit-any': 'warn',
       // Domain types are an interface and a class of the same name (see AGENTS.md, "Where code goes").
       '@typescript-eslint/no-unsafe-declaration-merging': 'off',
+      // The global FontAwesome component is used as <icon> in every template.
+      'vue/multi-word-component-names': ['error', { ignores: ['icon'] }],
     },
   },
   skipFormatting,

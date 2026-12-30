@@ -19,6 +19,7 @@
     </button>
     <button
       v-for="category in categories"
+      :key="category.id"
       class="tag is-hoverable"
       :class="selectedCategory == category.id ? 'is-primary' : ''"
       @click="selectCategory(category.id)"
@@ -35,6 +36,7 @@
     >
       <button
         v-for="location in location$.all"
+        :key="location.id"
         class="tag is-hoverable"
         :class="selectedLocationIds.includes(location.id!) ? 'is-primary' : ''"
         @click="toggleLocation(location.id!)"
@@ -156,7 +158,7 @@ export default {
         : [this.till$.currentLocation?.id ?? 0];
     },
     baseProducts(): Product[] {
-      let selectedAccountCategorys = [
+      const selectedAccountCategorys = [
         ...new Set(this.account$.selected.map((a) => a.category)),
       ] as number[];
       return this.product$.getBySearchAndCategory(

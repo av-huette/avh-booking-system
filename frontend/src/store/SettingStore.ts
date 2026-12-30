@@ -9,11 +9,11 @@ export const useSettingStore = defineStore('setting', {
   },
   actions: {
     get(key: string): Setting | -1 {
-      let foundSetting = this.settings.filter((set) => set.key == key)[0];
+      const foundSetting = this.settings.filter((set) => set.key == key)[0];
       return foundSetting == undefined || foundSetting.value == '' ? -1 : foundSetting;
     },
     set(key: string, value: string | ArrayBuffer | null) {
-      let newSetting = {
+      const newSetting = {
         key: key,
         value: value,
       } as Setting;
@@ -21,7 +21,7 @@ export const useSettingStore = defineStore('setting', {
       // After that, the WS should notify the Client of the change and the Change will trigger the
       // patchSettings Function automatically.
       // The WS does not yet have this behaviour, that is why this workaround is placed in the frontend.
-      let setArr = [] as Setting[];
+      const setArr = [] as Setting[];
       setArr.push(newSetting);
       this.patchSettings(setArr);
     },

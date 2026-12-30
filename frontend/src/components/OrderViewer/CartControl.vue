@@ -1,6 +1,6 @@
 <template>
-  <Buttons>
-    <Button
+  <ButtonGroup>
+    <BaseButton
       class="is-warning"
       @click="$emit('discardCart')"
       :title="$t('transaction.discardCartTooltip')"
@@ -8,9 +8,9 @@
       icon-position="left"
     >
       {{ $t('transaction.discardCart') }}
-    </Button>
+    </BaseButton>
 
-    <Button
+    <BaseButton
       v-if="!cart$.exceedsMaxDebt"
       class="is-primary"
       @click="checkoutOrder"
@@ -19,9 +19,9 @@
       icon-position="right"
     >
       {{ $t('transaction.bookNow') }}
-    </Button>
+    </BaseButton>
 
-    <Button
+    <BaseButton
       v-if="cart$.exceedsMaxDebt"
       class="is-danger"
       :title="$t('transaction.payNowTooltip')"
@@ -29,15 +29,15 @@
       icon-position="right"
     >
       {{ $t('transaction.payNow') }}
-    </Button>
-  </Buttons>
+    </BaseButton>
+  </ButtonGroup>
 
-  <Message class="is-danger hint" v-if="cart$.exceedsMaxDebt">
+  <MessageBox class="is-danger hint" v-if="cart$.exceedsMaxDebt">
     <icon :icon="['fas', 'warning']" />
     {{ $t('transaction.maxDebtExceeded') }} <br />
     <router-link to="/top-up">{{ $t('transaction.topUp') }}</router-link>
     {{ $t('transaction.orPayNow') }}
-  </Message>
+  </MessageBox>
 </template>
 
 <style scoped>
@@ -50,9 +50,9 @@
 <script lang="ts">
 import { useAccountStore } from '../../store/AccountStore';
 import { useCartStore } from '../../store/CartStore';
-import Button from '../../composables/elements/Button.vue';
-import Buttons from '../../composables/elements/Buttons.vue';
-import Message from '../../composables/elements/Message.vue';
+import BaseButton from '../../composables/elements/BaseButton.vue';
+import ButtonGroup from '../../composables/elements/ButtonGroup.vue';
+import MessageBox from '../../composables/elements/MessageBox.vue';
 import { useBookingStore } from '../../store/BookingStore';
 
 export default {
@@ -64,9 +64,9 @@ export default {
     };
   },
   components: {
-    Button,
-    Buttons,
-    Message,
+    BaseButton,
+    ButtonGroup,
+    MessageBox,
   },
   methods: {
     checkoutOrder() {

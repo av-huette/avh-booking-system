@@ -36,8 +36,8 @@ export class Booking implements Booking {
     let vat = 0;
 
     this.products.forEach((product) => {
-      let subTotal = product.price * product.quantity;
-      let subVat = subTotal * (product.vatRate / 100);
+      const subTotal = product.price * product.quantity;
+      const subVat = subTotal * (product.vatRate / 100);
       total += subTotal;
       vat += subVat;
     });

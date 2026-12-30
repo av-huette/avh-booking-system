@@ -18,6 +18,7 @@
         <tr
           :class="product$.selected == product ? 'is-primary' : ''"
           v-for="product in products"
+          :key="product.id"
           @click="product$.select(product)"
         >
           <td>{{ product.id }}</td>
@@ -50,15 +51,22 @@
             >
               <span class="icon"><icon :icon="['fas', 'eye-slash']" /></span>
             </span>
-            <button v-for="categoryId in visibility$.categoriesOf(product.id!)" class="tag">
+            <button
+              v-for="categoryId in visibility$.categoriesOf(product.id!)"
+              :key="categoryId"
+              class="tag"
+            >
               <span class="icon"><icon :icon="category$.byId(categoryId)?.icon" /></span>
               <span>{{ category$.byId(categoryId)?.name }}</span>
             </button>
           </td>
           <td>
-            <span v-for="locationId in visibility$.locationsOf(product.id!)" class="tag">{{
-              location$.byId(locationId)?.name
-            }}</span>
+            <span
+              v-for="locationId in visibility$.locationsOf(product.id!)"
+              :key="locationId"
+              class="tag"
+              >{{ location$.byId(locationId)?.name }}</span
+            >
           </td>
           <td>{{ $n(product.price / 100, 'currency') }}</td>
           <td>{{ product.getVat()?.rate }}%</td>

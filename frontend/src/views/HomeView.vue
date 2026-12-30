@@ -4,7 +4,7 @@ import { useSettingStore } from '../store/SettingStore';
 
 const setting$ = useSettingStore();
 const organizationName = computed(() => {
-  let cT = setting$.get('organizationName');
+  const cT = setting$.get('organizationName');
   if (cT == -1) {
     return 'Set an Organization Name in the Organization Settings';
   }
@@ -12,7 +12,7 @@ const organizationName = computed(() => {
 });
 
 const organizationSlogan = computed(() => {
-  let cT = setting$.get('organizationSlogan');
+  const cT = setting$.get('organizationSlogan');
   if (cT == -1) {
     return 'Set a Slogan in the Organization Settings';
   }

@@ -265,19 +265,19 @@ export class WebSocketClient {
           const result = message.payload as queryResult | queryResultList;
           switch (result.table) {
             case 'account': {
-              let newAccounts = [] as Account[];
+              const newAccounts = [] as Account[];
               newAccounts.push(result.data as Account);
               useAccountStore().patchAccounts(newAccounts);
               // TODO do stuff
               return;
             }
             case 'product_visibility': {
-              let newVisibilities = result.data as ProductVisibility[];
+              const newVisibilities = result.data as ProductVisibility[];
               useProductVisibilityStore().patchVisibilities(newVisibilities);
               return;
             }
             case 'product': {
-              let newProducts = [] as Product[];
+              const newProducts = [] as Product[];
               newProducts.push(result.data as Product);
               useProductStore().patchProducts(newProducts);
               return;

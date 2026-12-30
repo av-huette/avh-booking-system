@@ -16,8 +16,8 @@ function calcTotals(contents: CartItem[]): BookingTotals {
   let total = 0;
   let vat = 0;
   contents.forEach((cont) => {
-    let subTotal = cont.product.price * cont.quantity;
-    let subVat = subTotal - (subTotal / (cont.vatRate + 100)) * 100;
+    const subTotal = cont.product.price * cont.quantity;
+    const subVat = subTotal - (subTotal / (cont.vatRate + 100)) * 100;
     total += subTotal;
     vat += subVat;
   });
@@ -61,7 +61,7 @@ export const useCartStore = defineStore('cart', {
       });
       return result;
     },
-    exceedsMaxDebt(): Boolean {
+    exceedsMaxDebt(): boolean {
       const account$ = useAccountStore();
       if (account$.selected.length > 1) {
         return false;
@@ -75,14 +75,14 @@ export const useCartStore = defineStore('cart', {
   actions: {
     addToCart(product: Product, accounts: Account[] = useAccountStore().selected) {
       accounts.forEach((account) => {
-        let alreadySelected = this.cartItems.filter(
+        const alreadySelected = this.cartItems.filter(
           (cont) => cont.product.id == product.id && cont.account.id == account.id,
         );
         if (alreadySelected.length > 0) {
           alreadySelected[0].quantity++;
           return;
         }
-        let newCartItem = {
+        const newCartItem = {
           product: product,
           account: account,
           quantity: 1,

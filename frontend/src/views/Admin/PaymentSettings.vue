@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
 import AdminLayout from '../../components/AdminLayout.vue';
-import Buttons from '../../composables/elements/Buttons.vue';
-import Button from '../../composables/elements/Button.vue';
+import ButtonGroup from '../../composables/elements/ButtonGroup.vue';
+import BaseButton from '../../composables/elements/BaseButton.vue';
 
 // Dummy: values only live in this component until the backend table exists
 const saved = ref({ stripeEnabled: false, stripeApiKey: '' });
@@ -62,17 +62,17 @@ function reset() {
       <div class="column is-3"></div>
       <div class="column">
         <div class="is-flex is-align-items-center">
-          <Buttons>
-            <Button
+          <ButtonGroup>
+            <BaseButton
               :fa-icon="['fas', 'times']"
               icon-position="left"
               @click="reset"
               :disabled="!isDirty || saveStatus === 'pending'"
             >
               Zurücksetzen
-            </Button>
+            </BaseButton>
 
-            <Button
+            <BaseButton
               class="is-primary"
               @click="save"
               :fa-icon="['fas', 'save']"
@@ -80,8 +80,8 @@ function reset() {
               :disabled="!isDirty || saveStatus === 'pending'"
             >
               Speichern
-            </Button>
-          </Buttons>
+            </BaseButton>
+          </ButtonGroup>
           <span v-if="saveStatus === 'pending'" class="ml-3 icon has-text-grey">
             <icon :icon="['fas', 'spinner']" :spin="true" />
           </span>

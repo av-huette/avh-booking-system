@@ -11,8 +11,9 @@
       <div
         class="is-flex is-flex-direction-row is-flex-wrap-wrap is-align-content-flex-start is-gap-1"
       >
-        <Button
+        <BaseButton
           v-for="account in dict"
+          :key="account.id"
           @mousemove="changeSelectMode"
           @click="selectAccount($event, account)"
           :class="
@@ -21,7 +22,7 @@
           title="select account"
         >
           {{ account.getShortName() }}
-        </Button>
+        </BaseButton>
         <!-- <div v-for="account in dict" @mousemove="changeSelectMode" @click="selectAccount($event, account)" >
           <button class="button is-fullwidth" :class="account$.selected.includes(account) ? 'is-primary' : ''" title="select account">{{ account.getShortName() }}</button>
         </div> -->
@@ -63,7 +64,7 @@ import { useAccountStore } from '../../store/AccountStore';
 import type { PropType } from 'vue';
 import { useResizeObserver } from '@vueuse/core';
 import { useCartStore } from '../../store/CartStore';
-import Button from '../../composables/elements/Button.vue';
+import BaseButton from '../../composables/elements/BaseButton.vue';
 
 export interface dictionary {
   [key: string]: Account[];
@@ -86,10 +87,10 @@ export default {
   },
   computed: {
     accountsInOrder(): dictionary {
-      var dict: dictionary = {};
+      const dict: dictionary = {};
       this.accounts?.forEach((acc) => {
-        var char = acc.getShortName()[0].toUpperCase();
-        var charCode = char.charCodeAt(0);
+        let char = acc.getShortName()[0].toUpperCase();
+        const charCode = char.charCodeAt(0);
         if (charCode >= 65 && charCode <= 90) {
           // A-Z
         } else if (charCode >= 48 && charCode <= 57) {
@@ -108,7 +109,7 @@ export default {
     },
   },
   components: {
-    Button,
+    BaseButton,
   },
   methods: {
     selectAccount(e: MouseEvent, account: Account) {
@@ -132,9 +133,9 @@ export default {
       (e.target as HTMLElement).style.cursor = '';
     },
     onResize() {
-      let y = window.innerHeight;
-      let _y = this.resizeElement.getBoundingClientRect().top;
-      let dy = y - _y;
+      const y = window.innerHeight;
+      const _y = this.resizeElement.getBoundingClientRect().top;
+      const dy = y - _y;
       this.height = dy - 15;
     },
   },

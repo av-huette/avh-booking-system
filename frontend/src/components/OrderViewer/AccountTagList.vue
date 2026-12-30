@@ -7,7 +7,7 @@ defineEmits<{ unselect: [account: Account] }>();
 
 <template>
   <div class="selectedAccounts">
-    <div class="tag is-primary is-medium" v-for="account in props.accounts">
+    <div class="tag is-primary is-medium" v-for="account in props.accounts" :key="account.id">
       {{ account.getFullName() }}
       <button
         class="delete is-small"

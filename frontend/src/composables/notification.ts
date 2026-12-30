@@ -1,4 +1,4 @@
 export interface Notification {
   command: string;
-  data: {};
+  data: Record<string, unknown>;
 }

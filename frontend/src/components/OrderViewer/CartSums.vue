@@ -10,7 +10,11 @@ const props = defineProps<{
 
 <template>
   <template v-if="props.categoryTotals && props.categoryTotals.length > 1">
-    <div class="categorySum" v-for="catTotals in props.categoryTotals">
+    <div
+      class="categorySum"
+      v-for="(catTotals, index) in props.categoryTotals"
+      :key="catTotals.category?.id ?? 'none-' + index"
+    >
       <p class="cartSum">
         <span class="tag category-tag">
           <span class="icon"><icon :icon="catTotals.category?.icon" /></span>

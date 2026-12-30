@@ -52,7 +52,7 @@ export class Product implements Product {
   }
 
   public copy(): Product {
-    let newProduct = new Product(this);
+    const newProduct = new Product(this);
     return newProduct;
   }
 

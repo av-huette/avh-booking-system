@@ -7,8 +7,8 @@ import {
   StringToCategoryType,
 } from '../../composables/category';
 import { useCategoryStore } from '../../store/CategoryStore';
-import Buttons from '../../composables/elements/Buttons.vue';
-import Button from '../../composables/elements/Button.vue';
+import ButtonGroup from '../../composables/elements/ButtonGroup.vue';
+import BaseButton from '../../composables/elements/BaseButton.vue';
 import { useSocketStore } from '../../store/socketStore';
 import ErrorModal from '../../components/ErrorModal.vue';
 
@@ -175,11 +175,15 @@ function save() {
     <div class="column is-3"></div>
     <div class="column">
       <div class="is-flex is-align-items-center">
-        <Buttons>
-          <Button :fa-icon="['fas', 'times']" icon-position="left" @click="router.push(backRoute)">
+        <ButtonGroup>
+          <BaseButton
+            :fa-icon="['fas', 'times']"
+            icon-position="left"
+            @click="router.push(backRoute)"
+          >
             Cancel
-          </Button>
-          <Button
+          </BaseButton>
+          <BaseButton
             class="is-primary"
             @click="save"
             :fa-icon="['fas', 'save']"
@@ -187,8 +191,8 @@ function save() {
             :disabled="saveStatus === 'pending' || !name.trim() || !iconName.trim()"
           >
             {{ isEdit ? 'Speichern' : 'Erstellen' }}
-          </Button>
-        </Buttons>
+          </BaseButton>
+        </ButtonGroup>
         <span v-if="saveStatus === 'pending'" class="ml-3 icon has-text-grey">
           <icon :icon="['fas', 'spinner']" :spin="true" />
         </span>

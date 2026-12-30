@@ -14,7 +14,7 @@ export const useBookingStore = defineStore('booking', {
   actions: {
     addBooking(cartItems: CartItem[], account: Account, type: BookingType, reference?: Booking) {
       const timestamp = new Date(Date.now()).toISOString();
-      let newBooking = new Booking({
+      const newBooking = new Booking({
         products: cartItems,
         account: account,
         timestamp: timestamp,

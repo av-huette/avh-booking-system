@@ -48,7 +48,7 @@ export default {
       category$: useCategoryStore(),
       product$: useProductStore(),
       socket$: useSocketStore(),
-      burgerActive: false as Boolean,
+      burgerActive: false as boolean,
     };
   },
   methods: {

@@ -49,7 +49,7 @@ export class Account implements Account {
   }
 
   public copy(): Account {
-    let newAccount = new Account(this);
+    const newAccount = new Account(this);
     return newAccount;
   }
 

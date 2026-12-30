@@ -109,16 +109,16 @@ export const useProductStore = defineStore('product', {
       selectedAccountCategorys: number[],
       all?: boolean,
     ): Product[] {
-      let search = searchString.toLowerCase();
-      let byCategory = this.getByCategory(categoryId, selectedAccountCategorys, all);
-      let searchResults = byCategory.filter((prod) => prod.name.toLowerCase().includes(search));
+      const search = searchString.toLowerCase();
+      const byCategory = this.getByCategory(categoryId, selectedAccountCategorys, all);
+      const searchResults = byCategory.filter((prod) => prod.name.toLowerCase().includes(search));
       return searchResults;
     },
     select(p: Product) {
       this.selected = p;
     },
     byId(id: number | undefined): Product | undefined {
-      let foundProd = this.products.find((prod) => prod.id == id);
+      const foundProd = this.products.find((prod) => prod.id == id);
       return foundProd;
     },
     patchProducts(newProducts: Product[]) {

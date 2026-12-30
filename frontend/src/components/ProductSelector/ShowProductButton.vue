@@ -18,7 +18,7 @@
       <div
         class="is-flex is-flex-direction-row is-flex-wrap-wrap is-align-content-flex-start is-gap-1"
       >
-        <Button
+        <BaseButton
           v-for="group in childGroupsForSelectedGroup"
           :key="'group-' + group.id"
           @click="onGroupClick(group)"
@@ -26,8 +26,8 @@
         >
           {{ group.name }}
           <icon style="margin-left: 0.5em" :icon="['fas', 'list']" />
-        </Button>
-        <Button
+        </BaseButton>
+        <BaseButton
           v-for="product in productsForSelectedGroup"
           :key="product.id"
           @click="cart$.addToCart(product)"
@@ -37,7 +37,7 @@
           <span class="cartHint" v-if="cart$.productCartQuantity(product) != -1">{{
             cart$.productCartQuantity(product)
           }}</span>
-        </Button>
+        </BaseButton>
       </div>
     </div>
 
@@ -46,8 +46,11 @@
       <div
         class="is-flex is-flex-direction-row is-flex-wrap-wrap is-align-content-flex-start is-gap-1"
       >
-        <template v-for="product in dict">
-          <Button
+        <template
+          v-for="product in dict"
+          :key="(isProduct(product) ? 'product-' : 'group-') + product.id"
+        >
+          <BaseButton
             v-if="isProduct(product)"
             @click="cart$.addToCart(product)"
             title="select product"
@@ -56,16 +59,16 @@
             <span class="cartHint" v-if="cart$.productCartQuantity(product) != -1">{{
               cart$.productCartQuantity(product)
             }}</span>
-          </Button>
+          </BaseButton>
 
-          <Button
+          <BaseButton
             v-if="isProductGroup(product)"
             @click="onGroupClick(product)"
             title="select product group"
           >
             {{ product.name }}
             <icon style="margin-left: 0.5em" :icon="['fas', 'list']" />
-          </Button>
+          </BaseButton>
         </template>
       </div>
     </div>
@@ -145,7 +148,7 @@ import { useCartStore } from '../../store/CartStore';
 import { useAccountStore } from '../../store/AccountStore';
 import { useProductVisibilityStore } from '../../store/ProductVisibilityStore';
 import { useProductGroupStore } from '../../store/ProductGroupStore.ts';
-import Button from '../../composables/elements/Button.vue';
+import BaseButton from '../../composables/elements/BaseButton.vue';
 
 export default {
   data() {
@@ -166,7 +169,7 @@ export default {
     },
   },
   components: {
-    Button,
+    BaseButton,
   },
   computed: {
     processedProducts() {
@@ -269,9 +272,9 @@ export default {
       this.groupStack.push(group);
     },
     onResize() {
-      let y = window.innerHeight;
-      let _y = this.resizeElement.getBoundingClientRect().top;
-      let dy = y - _y;
+      const y = window.innerHeight;
+      const _y = this.resizeElement.getBoundingClientRect().top;
+      const dy = y - _y;
       this.height = dy - 15;
     },
   },

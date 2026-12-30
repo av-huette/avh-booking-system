@@ -19,6 +19,7 @@
     </button>
     <button
       v-for="category in categories"
+      :key="category.id"
       class="tag is-hoverable"
       :class="selectedCategory == category.id ? 'is-primary' : ''"
       @click="selectCategory(category.id)"

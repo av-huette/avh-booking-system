@@ -1,15 +1,15 @@
 <template>
   <AdminLayout area="account">
     <h1 class="title">Accounts</h1>
-    <Buttons :addons="true">
-      <Button
+    <ButtonGroup :addons="true">
+      <BaseButton
         icon-position="left"
         :fa-icon="['fas', 'user-plus']"
         @click="$router.push({ name: 'AccountAdminAdd' })"
       >
         Account hinzufügen
-      </Button>
-    </Buttons>
+      </BaseButton>
+    </ButtonGroup>
     <AccountSelector show="list" :all="true"></AccountSelector>
   </AdminLayout>
 </template>
@@ -17,8 +17,8 @@
 <script lang="ts">
 import AccountSelector from '../../components/AccountSelector/AccountSelector.vue';
 import AdminLayout from '../../components/AdminLayout.vue';
-import Button from '../../composables/elements/Button.vue';
-import Buttons from '../../composables/elements/Buttons.vue';
+import BaseButton from '../../composables/elements/BaseButton.vue';
+import ButtonGroup from '../../composables/elements/ButtonGroup.vue';
 
 export default {
   data() {
@@ -27,8 +27,8 @@ export default {
   components: {
     AccountSelector,
     AdminLayout,
-    Button,
-    Buttons,
+    BaseButton,
+    ButtonGroup,
   },
 };
 </script>

@@ -4,8 +4,8 @@ import { useRoute, useRouter } from 'vue-router';
 import { useAccountStore } from '../../store/AccountStore';
 import { useCategoryStore } from '../../store/CategoryStore';
 import { Account } from '../../composables/account';
-import Buttons from '../../composables/elements/Buttons.vue';
-import Button from '../../composables/elements/Button.vue';
+import ButtonGroup from '../../composables/elements/ButtonGroup.vue';
+import BaseButton from '../../composables/elements/BaseButton.vue';
 import { useSocketStore } from '../../store/socketStore';
 import ToggleSwitch from '../../composables/elements/ToggleSwitch.vue';
 import ErrorModal from '../../components/ErrorModal.vue';
@@ -209,6 +209,7 @@ function startSave() {
           <select v-model="account.category">
             <option
               v-for="category in category$.accountCategories"
+              :key="category.id"
               :value="category.id"
               class="has-icons-left"
             >
@@ -260,12 +261,12 @@ function startSave() {
     <div class="column is-3"></div>
     <div class="column">
       <div class="is-flex is-align-items-center">
-        <Buttons>
-          <Button :fa-icon="['fas', 'times']" icon-position="left" @click="router.go(-1)">
+        <ButtonGroup>
+          <BaseButton :fa-icon="['fas', 'times']" icon-position="left" @click="router.go(-1)">
             Cancel
-          </Button>
+          </BaseButton>
 
-          <Button
+          <BaseButton
             class="is-primary"
             @click="actionButtonClicked"
             :fa-icon="['fas', 'save']"
@@ -273,8 +274,8 @@ function startSave() {
             :disabled="saveStatus === 'pending'"
           >
             {{ actionButton }}
-          </Button>
-        </Buttons>
+          </BaseButton>
+        </ButtonGroup>
         <span v-if="saveStatus === 'pending'" class="ml-3 icon has-text-grey">
           <icon :icon="['fas', 'spinner']" :spin="true" />
         </span>

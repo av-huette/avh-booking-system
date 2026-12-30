@@ -40,9 +40,9 @@ export const useAccountStore = defineStore('account', {
       return enabledUsers.filter((acc) => acc.category == categoryId);
     },
     getBySearchAndCategory(searchString: string, categoryId: number, all?: boolean): Account[] {
-      let search = searchString.toLowerCase();
-      let byCategory = this.getByCategory(categoryId, all);
-      let searchResults = byCategory.filter((acc) => {
+      const search = searchString.toLowerCase();
+      const byCategory = this.getByCategory(categoryId, all);
+      const searchResults = byCategory.filter((acc) => {
         return (
           acc.firstName.toLowerCase().includes(search) ||
           acc.nickname?.toLowerCase().includes(search) ||
@@ -52,7 +52,7 @@ export const useAccountStore = defineStore('account', {
       return searchResults;
     },
     byId(id: number | undefined): Account | undefined {
-      let foundAcc = this.accounts.find((acc) => acc.id == id);
+      const foundAcc = this.accounts.find((acc) => acc.id == id);
       return foundAcc;
     },
     addAccount(newAccount: Account) {

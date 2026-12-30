@@ -179,16 +179,16 @@ const dateString = computed(() => {
   if (!props.timestamp) {
     return;
   }
-  let date = new Date(props.timestamp);
-  let dow = date.getDay();
-  let dows = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
-  let day = date.getDate();
-  let month = date.getMonth();
-  let year = date.getFullYear();
-  let hrs = date.getHours();
-  let mnts = date.getMinutes();
-  let scnds = date.getSeconds();
-  let result = `${dows[dow]} ${day.toString().length == 1 ? '0' + day : day}.${(month + 1).toString().length == 1 ? '0' + (month + 1) : month}.${year} - ${hrs}:${mnts}:${scnds}`;
+  const date = new Date(props.timestamp);
+  const dow = date.getDay();
+  const dows = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+  const day = date.getDate();
+  const month = date.getMonth();
+  const year = date.getFullYear();
+  const hrs = date.getHours();
+  const mnts = date.getMinutes();
+  const scnds = date.getSeconds();
+  const result = `${dows[dow]} ${day.toString().length == 1 ? '0' + day : day}.${(month + 1).toString().length == 1 ? '0' + (month + 1) : month}.${year} - ${hrs}:${mnts}:${scnds}`;
   return result;
 });
 </script>
@@ -197,7 +197,6 @@ const dateString = computed(() => {
 import { useAccountStore } from '../../store/AccountStore';
 import { useCartStore } from '../../store/CartStore';
 import CartList from './CartList.vue';
-import Message from '../../composables/elements/Message.vue';
 import AccountTagList from './AccountTagList.vue';
 import CartSums from './CartSums.vue';
 import CartControl from './CartControl.vue';
@@ -214,7 +213,6 @@ export default {
   },
   components: {
     CartList,
-    Message,
     AccountTagList,
     CartSums,
     CartControl,

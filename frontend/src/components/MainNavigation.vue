@@ -85,7 +85,7 @@ export default {
   components: { ThemeSelector },
   data() {
     return {
-      burgerActive: false as Boolean,
+      burgerActive: false as boolean,
     };
   },
   methods: {
